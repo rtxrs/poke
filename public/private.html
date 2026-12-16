@@ -18,331 +18,17 @@
         if (theme === 'dark') document.documentElement.classList.add('dark-side');
       })();
     </script>
-    <link rel="stylesheet" href="/main.css">
-    <link rel="stylesheet" href="style-base.css">
-    <link rel="stylesheet" href="style-private.css">
     <!-- 1. Include Vue.js library (Production Build) -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
 </head>
-<body class="dashboard-private">
+<body>
     <div id="header-placeholder"></div>
     <div id="subheader-placeholder"></div>
     <!-- This is the main container for our Vue app -->
     <div id="app" class="container-fluid px-4 py-4">
-        
-        <!-- Pokémon Detail Modal -->
-        <div id="modal-backdrop" v-if="selectedPokemon" @click.self="selectedPokemon = null">
-            <div id="modal-content" class="card">
-                <button id="modal-close-btn" @click="selectedPokemon = null">&times;</button>
-                
-                <div class="pokemon-modal-header">
-                    <div class="sprite-container" :style="createBackgroundStyle(selectedPokemon.typeColors)">
-                        <div v-if="selectedPokemon.pokemonDisplay.alignment === 1" class="vfx-layer shadow-aura"></div>
-                        <div v-if="selectedPokemon.pokemonDisplay.alignment === 2" class="vfx-layer purified-glow"></div>
-                        <div v-if="selectedPokemon.isLucky" class="vfx-layer lucky-glow"></div>
-                        <div v-if="selectedPokemon.pokemonDisplay.shiny" class="vfx-layer shiny-glint"></div>
-                        <img :src="selectedPokemon.sprite" :alt="selectedPokemon.nickname || selectedPokemon.name">
-                    </div>
-                    <div class="pokemon-info">
-                        <h2>
-                            {{ selectedPokemon.nickname || selectedPokemon.name }} |
-                            <span v-if="getPokemonTypes(selectedPokemon).length > 0">
-                                <template v-for="(type, index) in getPokemonTypes(selectedPokemon)">
-                                    <span class="type-text" :style="{ color: type.color }">{{ type.name }}</span>
-                                    <span v-if="index < getPokemonTypes(selectedPokemon).length - 1"> / </span>
-                                </template>
-                            </span>
-                            <span class="badges-container" v-html="getBadges(selectedPokemon, '', false)"></span>
-                        </h2>
-                        <div class="pokemon-stats-grid">
-                            <div><span>CP</span><strong>{{ selectedPokemon.cp }}</strong></div>
-                            <div><span>Level</span><strong>{{ getLevelFromCpm(selectedPokemon.cpMultiplier) }}</strong></div>
-                            <div><span>IV %</span><strong>{{ getIvPercent(selectedPokemon) }}%</strong></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pokemon-modal-body">
-                    <h4>IV Stats</h4>
-                    <div class="iv-stats">
-                        <div class="stat-bar-container">
-                            <span class="stat-label">Attack</span>
-                            <div class="stat-bar">
-                                <div class="stat-bar-fill" data-stat="attack"></div>
-                            </div>
-                            <span class="stat-value">{{ selectedPokemon.individualAttack }}/15</span>
-                        </div>
-                        <div class="stat-bar-container">
-                            <span class="stat-label">Defense</span>
-                            <div class="stat-bar">
-                                <div class="stat-bar-fill" data-stat="defense"></div>
-                            </div>
-                            <span class="stat-value">{{ selectedPokemon.individualDefense }}/15</span>
-                        </div>
-                        <div class="stat-bar-container">
-                            <span class="stat-label">Stamina</span>
-                            <div class="stat-bar">
-                                <div class="stat-bar-fill" data-stat="stamina"></div>
-                            </div>
-                            <span class="stat-value">{{ selectedPokemon.individualStamina }}/15</span>
-                        </div>
-                    </div>
-
-                    <h4>Combat</h4>
-                    <div class="grid-stats moves-grid">
-                        <div>
-                            <span>Fast Move</span>
-                            <strong class="inline-flex items-center gap-1">
-                                <img v-if="selectedPokemon.move1Type" :src="getMoveTypeIconUrl(selectedPokemon.move1Type)" :alt="selectedPokemon.move1Type" class="move-type-icon">
-                                <span>{{ displayMove(selectedPokemon.move1) }}</span>
-                            </strong>
-                        </div>
-                        <div>
-                            <span>Charged Move</span>
-                            <strong class="inline-flex items-center gap-1">
-                                <img v-if="selectedPokemon.move2Type" :src="getMoveTypeIconUrl(selectedPokemon.move2Type)" :alt="selectedPokemon.move2Type" class="move-type-icon">
-                                <span>{{ displayMove(selectedPokemon.move2) }}</span>
-                            </strong>
-                        </div>
-                        <div v-if="selectedPokemon.move3">
-                            <span>Charged Move 2</span>
-                            <strong class="inline-flex items-center gap-1">
-                                <img v-if="selectedPokemon.move3Type" :src="getMoveTypeIconUrl(selectedPokemon.move3Type)" :alt="selectedPokemon.move3Type" class="move-type-icon">
-                                <span>{{ displayMove(selectedPokemon.move3) }}</span>
-                            </strong>
-                        </div>
-                        <!-- Calculated DPS -->
-                        <div v-if="calculateDps(selectedPokemon)">
-                            <span>DPS (Cycle)</span>
-                            <div style="display: flex; flex-direction: column; gap: 4px; font-size: 0.9em;">
-                                <strong v-if="calculateDps(selectedPokemon).move2">
-                                    M1 + M2: {{ calculateDps(selectedPokemon).move2.toFixed(2) }}
-                                </strong>
-                                <strong v-if="calculateDps(selectedPokemon).move3">
-                                    M1 + M3: {{ calculateDps(selectedPokemon).move3.toFixed(2) }}
-                                </strong>
-                            </div>
-                        </div>
-                    </div>
-
-                    <h4>Details</h4>
-                    <div class="grid-stats">
-                        <div><span>Height</span><strong>{{ selectedPokemon.heightM.toFixed(2) }} m</strong></div>
-                        <div><span>Weight</span><strong>{{ selectedPokemon.weightKg.toFixed(2) }} kg</strong></div>
-                        <div><span>Caught</span><strong>{{ new Date(selectedPokemon.creationTimeMs).toLocaleDateString() }}</strong></div>
-                        <div v-if="selectedPokemon.tradedTimeMs > 0"><span>Traded</span><strong>{{ new Date(selectedPokemon.tradedTimeMs).toLocaleDateString() }}</strong></div>
-                        <div v-if="selectedPokemon.hasMegaEvolved"><span>Mega Evolved</span><strong>Yes</strong></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Cleanup Modal -->
-        <div id="cleanup-modal-backdrop" v-if="showCleanupModal" @click.self="closeCleanupModal()">
-            <div id="cleanup-modal-content" class="card">
-                <button id="cleanup-modal-close-btn" @click="closeCleanupModal()">&times;</button>
-                <div class="summary-header">
-                    <h2>Pokemon Cleanup</h2>
-                    <div class="cleanup-controls">
-                        <button class="btn-secondary btn-sm" @click="copyDuplicatesTrashString()" title="Copy search string for duplicate species to transfer">Copy Duplicates String</button>
-                        <label class="checkbox-label">
-                            <input type="checkbox" v-model="groupSubstitutes">
-                            Group by Form/Costume
-                        </label>
-                        <input type="text" id="cleanup-search-bar" placeholder="Filter duplicates..." v-model="cleanupSearchQuery">
-                    </div>
-                </div>
-
-                <!-- Sub-Grouped View -->
-                <div v-if="groupSubstitutes" class="cleanup-scroll-container">
-                    <div v-for="species in formGroupedCleanupData" :key="species.speciesName" class="cleanup-row">
-                        <div class="cleanup-row-header">
-                            <h4>{{ species.speciesName }} ({{ species.count }})</h4>
-                        </div>
-                        <div class="pokemon-row-scroll">
-                            <template v-for="formGroup in species.forms">
-                                <div v-if="formGroup.pokemons.length > 1" class="form-group-wrapper">
-                                    <h5 class="form-group-header">{{ formGroup.displayName }}</h5>
-                                    <div class="form-group-box">
-                                        <div v-for="p in formGroup.pokemons" :key="p.id" :class="['pokemon-card', { 'no-image': isLiteMode || !p.sprite }]" @click="openPokemonModal(p)">
-                                            <div class="pokemon-image-container" :style="createBackgroundStyle(p.typeColors)">
-                                                <img :src="p.sprite" :alt="p.nickname || p.name" loading="lazy">
-                                            </div>
-                                            <p class="pokemon-name">
-                                                <span :class="{'lite-name-span': isLiteMode}" :style="isLiteMode ? createBackgroundStyle(p.typeColors) : ''">{{ p.nickname || p.name }}</span>
-                                                <br v-if="getBadges(p, '', true)">
-                                                <span v-html="getBadges(p, '', true)"></span>
-                                            </p>
-                                            <p class="pokemon-cp">CP {{ p.cp }}</p>
-                                            <div class="iv-bar-container">
-                                                <div class="iv-bar" :style="{ width: getIvPercent(p) + '%', backgroundColor: getIvColor(getIvPercent(p)) }"></div>
-                                            </div>
-                                            <small>{{ getIvPercent(p) }}% ({{ p.individualAttack }}/{{ p.individualDefense }}/{{ p.individualStamina }})</small>
-                                        </div>
-                                    </div>
-                                </div>
-                            </template>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Default View -->
-                <div v-else class="cleanup-scroll-container">
-                    <div v-for="(group, index) in defaultCleanupData" :key="index" class="cleanup-row">
-                        <div class="cleanup-row-header">
-                            <h4>{{ group[0].name }} ({{ group.length }})</h4>
-                        </div>
-                        <div class="pokemon-row-scroll">
-                            <div v-for="p in group" :key="p.id" :class="['pokemon-card', { 'no-image': isLiteMode || !p.sprite }]" @click="openPokemonModal(p)">
-                                <div class="pokemon-image-container" :style="createBackgroundStyle(p.typeColors)">
-                                    <img :src="p.sprite" :alt="p.nickname || p.name" loading="lazy">
-                                </div>
-                                <p class="pokemon-name">
-                                    <span :class="{'lite-name-span': isLiteMode}" :style="isLiteMode ? createBackgroundStyle(p.typeColors) : ''">{{ p.nickname || p.name }}</span>
-                                    <br v-if="getBadges(p, '', true)">
-                                    <span v-html="getBadges(p, '', true)"></span>
-                                </p>
-                                <p class="pokemon-cp">CP {{ p.cp }}</p>
-                                <div class="iv-bar-container">
-                                    <div class="iv-bar" :style="{ width: getIvPercent(p) + '%', backgroundColor: getIvColor(getIvPercent(p)) }"></div>
-                                </div>
-                                <small>{{ getIvPercent(p) }}% ({{ p.individualAttack }}/{{ p.individualDefense }}/{{ p.individualStamina }})</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Trash String Generator Modal -->
-        <div id="trash-modal-backdrop" v-if="showTrashModal" @click.self="showTrashModal = false">
-            <div id="trash-modal-content" class="card trash-modal-redesign">
-                <button id="trash-modal-close-btn" class="modal-close-btn" @click="showTrashModal = false">&times;</button>
-                
-                <div class="summary-header">
-                    <h2>Trash String Generator</h2>
-                </div>
-
-                <div class="trash-scroll-container">
-                    <p class="description">
-                        Define what you want to <strong>KEEP</strong>. The generated string will select everything else (Trash).
-                    </p>
-
-                    <!-- Section 1: Attributes (Checkboxes) -->
-                    <div class="config-section">
-                        <h3>Attributes</h3>
-                        <div class="checkbox-grid">
-                            <label class="checkbox-card" :class="{ active: trashConfig.keepShiny }">
-                                <input type="checkbox" v-model="trashConfig.keepShiny"> <span>Shiny</span>
-                            </label>
-                            <label class="checkbox-card" :class="{ active: trashConfig.keepLucky }">
-                                <input type="checkbox" v-model="trashConfig.keepLucky"> <span>Lucky</span>
-                            </label>
-                            <label class="checkbox-card" :class="{ active: trashConfig.keepShadow }">
-                                <input type="checkbox" v-model="trashConfig.keepShadow"> <span>Shadow</span>
-                            </label>
-                            <label class="checkbox-card" :class="{ active: trashConfig.keepPurified }">
-                                <input type="checkbox" v-model="trashConfig.keepPurified"> <span>Purified</span>
-                            </label>
-                            <label class="checkbox-card" :class="{ active: trashConfig.keepLegendary }">
-                                <input type="checkbox" v-model="trashConfig.keepLegendary"> <span>Legendary</span>
-                            </label>
-                            <label class="checkbox-card" :class="{ active: trashConfig.keepCostume }">
-                                <input type="checkbox" v-model="trashConfig.keepCostume"> <span>Costume</span>
-                            </label>
-                            <label class="checkbox-card" :class="{ active: trashConfig.keepFavorite }">
-                                <input type="checkbox" v-model="trashConfig.keepFavorite"> <span>Favorite</span>
-                            </label>
-                            <label class="checkbox-card" :class="{ active: trashConfig.keepBackground }">
-                                <input type="checkbox" v-model="trashConfig.keepBackground"> <span>Background</span>
-                            </label>
-                            <label class="checkbox-card" :class="{ active: trashConfig.keepXXSXXL }">
-                                <input type="checkbox" v-model="trashConfig.keepXXSXXL"> <span>XXS / XXL</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Section 2: Stats & IVs -->
-                    <div class="config-section">
-                        <h3>IV Stats</h3>
-                        <div class="stats-row">
-                            <label class="checkbox-card wide" :class="{ active: trashConfig.keep4Star }">
-                                <input type="checkbox" v-model="trashConfig.keep4Star"> <span>Keep 100% IV (4*)</span>
-                            </label>
-                            <label class="checkbox-card wide" :class="{ active: trashConfig.keepNundo }">
-                                <input type="checkbox" v-model="trashConfig.keepNundo"> <span>Keep 0% IV (Nundo)</span>
-                            </label>
-                        </div>
-                        <div class="input-group with-check">
-                            <label class="checkbox-card input-check" :class="{ active: trashConfig.useMinIv }">
-                                <input type="checkbox" v-model="trashConfig.useMinIv"> <span>Keep IV >=</span>
-                            </label>
-                            <div class="number-input-wrapper" :class="{ disabled: !trashConfig.useMinIv }">
-                                <input type="number" v-model.number="trashConfig.minIvPercent" min="0" max="100" :disabled="!trashConfig.useMinIv">
-                                <span class="suffix">%</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Section 3: PvP Ranks -->
-                    <div class="config-section">
-                        <h3>PvP Ranks (Keep Top X)</h3>
-                        <div class="rank-inputs">
-                            <div class="input-group with-check">
-                                <label class="rank-label gl checkbox-card rank-check" :class="{ active: trashConfig.useRankGL }">
-                                    <input type="checkbox" v-model="trashConfig.useRankGL"> Great League
-                                </label>
-                                <div class="number-input-wrapper" :class="{ disabled: !trashConfig.useRankGL }">
-                                    <span class="prefix">#</span>
-                                    <input type="number" v-model.number="trashConfig.keepRankGL" min="1" max="4096" :disabled="!trashConfig.useRankGL">
-                                </div>
-                            </div>
-                            <div class="input-group with-check">
-                                <label class="rank-label ul checkbox-card rank-check" :class="{ active: trashConfig.useRankUL }">
-                                    <input type="checkbox" v-model="trashConfig.useRankUL"> Ultra League
-                                </label>
-                                <div class="number-input-wrapper" :class="{ disabled: !trashConfig.useRankUL }">
-                                    <span class="prefix">#</span>
-                                    <input type="number" v-model.number="trashConfig.keepRankUL" min="1" max="4096" :disabled="!trashConfig.useRankUL">
-                                </div>
-                            </div>
-                            <div class="input-group with-check">
-                                <label class="rank-label ml checkbox-card rank-check" :class="{ active: trashConfig.useRankML }">
-                                    <input type="checkbox" v-model="trashConfig.useRankML"> Master League
-                                </label>
-                                <div class="number-input-wrapper" :class="{ disabled: !trashConfig.useRankML }">
-                                    <span class="prefix">#</span>
-                                    <input type="number" v-model.number="trashConfig.keepRankML" min="1" max="4096" :disabled="!trashConfig.useRankML">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Actions -->
-                    <div class="trash-actions">
-                        <button class="btn-primary large" @click="generateTrashString">Generate Search Strings</button>
-                    </div>
-
-                    <!-- Results -->
-                    <div v-if="generatedTrashStrings.length > 0" class="trash-results">
-                        <div v-for="(str, index) in generatedTrashStrings" :key="index" class="string-block">
-                            <div class="string-header">
-                                <span class="badge-type">{{ str.desc }}</span>
-                                <span class="count-badge">{{ str.count }}</span>
-                            </div>
-                            <div class="string-content">
-                                <textarea readonly :value="str.text" rows="2" @click="$event.target.select()"></textarea>
-                                <button class="btn-copy" @click="copyToClipboard(str.text)">Copy</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div v-if="loading" class="loading-overlay">
-            <div class="loading-spinner"></div>
-            <p class="loading-message">Loading player data...</p>
+        <div v-if="loading" class="d-flex flex-column flex-align-center flex-justify-center py-10">
+            <div data-role="activity" data-type="ring" data-style="color"></div>
+            <p class="mt-3 fg-gray">Loading player data...</p>
         </div>
 
         <main v-else>
@@ -850,42 +536,138 @@
             </section>
         </main>
 
-        <!-- Cleanup Modal -->
-        <div id="cleanup-modal-backdrop" v-if="showCleanupModal" @click.self="showCleanupModal = false">
-            <div id="cleanup-modal-content" class="card">
-                <button id="cleanup-modal-close-btn" class="modal-close-btn" @click="showCleanupModal = false">&times;</button>
-                <div class="summary-header">
-                    <h2>Pokémon Cleanup</h2>
-                    <div class="toggle-container">
-                        <label>
-                            <input type="checkbox" v-model="groupSubstitutes"> Group by Form
-                        </label>
+        <!-- Hidden Vue Modal Host (mounted into Metro.dialog.create() on demand) -->
+        <div class="d-none">
+            <!-- 1. Pokémon Detail Modal -->
+            <div ref="pokemonModalRef" v-if="selectedPokemon" class="p-2" style="max-height: 75vh; overflow-y: auto;">
+                <div class="d-flex flex-align-center gap-3 mb-4 p-3" :style="createBackgroundStyle(selectedPokemon.typeColors)" style="border-radius: 6px;">
+                    <img v-if="!isLiteMode" :src="selectedPokemon.sprite" :alt="selectedPokemon.nickname || selectedPokemon.name" style="width: 72px; height: 72px; object-fit: contain;">
+                    <div>
+                        <div class="h5 text-bold m-0">{{ selectedPokemon.nickname || selectedPokemon.name }}</div>
+                        <div v-if="getPokemonTypes(selectedPokemon).length > 0" class="text-small mt-1">
+                            <template v-for="(type, index) in getPokemonTypes(selectedPokemon)" :key="type.name">
+                                <span class="px-2 py-0 fg-white text-bold" :style="{ backgroundColor: type.color, borderRadius: '3px' }">{{ type.name }}</span>
+                                <span v-if="index < getPokemonTypes(selectedPokemon).length - 1" class="mx-1">/</span>
+                            </template>
+                        </div>
+                        <div class="mt-2 d-flex flex-wrap" v-html="getBadges(selectedPokemon, '', false)"></div>
                     </div>
                 </div>
 
+                <div class="row mb-4">
+                    <div class="cell-4">
+                        <div class="p-2 border bd-default text-center">
+                            <div class="text-small fg-gray">CP</div>
+                            <div class="text-bold h5 m-0">{{ selectedPokemon.cp }}</div>
+                        </div>
+                    </div>
+                    <div class="cell-4">
+                        <div class="p-2 border bd-default text-center">
+                            <div class="text-small fg-gray">Level</div>
+                            <div class="text-bold h5 m-0">{{ getLevelFromCpm(selectedPokemon.cpMultiplier) }}</div>
+                        </div>
+                    </div>
+                    <div class="cell-4">
+                        <div class="p-2 border bd-default text-center">
+                            <div class="text-small fg-gray">IV %</div>
+                            <div class="text-bold h5 m-0">{{ getIvPercent(selectedPokemon) }}%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="text-bold mb-2">IV Stats</h6>
+                <div class="mb-4">
+                    <div class="mb-2">
+                        <div class="d-flex flex-justify-between text-small mb-1"><span class="text-bold">Attack</span><strong>{{ selectedPokemon.individualAttack }}/15</strong></div>
+                        <div class="bg-lightGray w-100" style="height: 8px; border-radius: 4px; overflow: hidden;">
+                            <div :class="selectedPokemon.individualAttack === 15 ? 'bg-red' : 'bg-amber'" :style="{ width: (selectedPokemon.individualAttack / 15 * 100) + '%', height: '100%' }"></div>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="d-flex flex-justify-between text-small mb-1"><span class="text-bold">Defense</span><strong>{{ selectedPokemon.individualDefense }}/15</strong></div>
+                        <div class="bg-lightGray w-100" style="height: 8px; border-radius: 4px; overflow: hidden;">
+                            <div :class="selectedPokemon.individualDefense === 15 ? 'bg-red' : 'bg-amber'" :style="{ width: (selectedPokemon.individualDefense / 15 * 100) + '%', height: '100%' }"></div>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="d-flex flex-justify-between text-small mb-1"><span class="text-bold">Stamina</span><strong>{{ selectedPokemon.individualStamina }}/15</strong></div>
+                        <div class="bg-lightGray w-100" style="height: 8px; border-radius: 4px; overflow: hidden;">
+                            <div :class="selectedPokemon.individualStamina === 15 ? 'bg-red' : 'bg-amber'" :style="{ width: (selectedPokemon.individualStamina / 15 * 100) + '%', height: '100%' }"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="text-bold mb-2">Combat</h6>
+                <table class="table striped compact mb-4">
+                    <tbody>
+                        <tr>
+                            <td class="text-bold">Fast Move</td>
+                            <td class="text-right">
+                                <img v-if="selectedPokemon.move1Type" :src="getMoveTypeIconUrl(selectedPokemon.move1Type)" :alt="selectedPokemon.move1Type" class="mr-1" style="width: 16px; height: 16px; vertical-align: middle;">
+                                <strong>{{ displayMove(selectedPokemon.move1) }}</strong>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-bold">Charged Move</td>
+                            <td class="text-right">
+                                <img v-if="selectedPokemon.move2Type" :src="getMoveTypeIconUrl(selectedPokemon.move2Type)" :alt="selectedPokemon.move2Type" class="mr-1" style="width: 16px; height: 16px; vertical-align: middle;">
+                                <strong>{{ displayMove(selectedPokemon.move2) }}</strong>
+                            </td>
+                        </tr>
+                        <tr v-if="selectedPokemon.move3">
+                            <td class="text-bold">Charged Move 2</td>
+                            <td class="text-right">
+                                <img v-if="selectedPokemon.move3Type" :src="getMoveTypeIconUrl(selectedPokemon.move3Type)" :alt="selectedPokemon.move3Type" class="mr-1" style="width: 16px; height: 16px; vertical-align: middle;">
+                                <strong>{{ displayMove(selectedPokemon.move3) }}</strong>
+                            </td>
+                        </tr>
+                        <tr v-if="calculateDps(selectedPokemon)">
+                            <td class="text-bold">DPS (Cycle)</td>
+                            <td class="text-right text-small">
+                                <div v-if="calculateDps(selectedPokemon).move2">M1 + M2: <strong>{{ calculateDps(selectedPokemon).move2.toFixed(2) }}</strong></div>
+                                <div v-if="calculateDps(selectedPokemon).move3">M1 + M3: <strong>{{ calculateDps(selectedPokemon).move3.toFixed(2) }}</strong></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h6 class="text-bold mb-2">Details</h6>
+                <table class="table striped compact m-0">
+                    <tbody>
+                        <tr><td class="text-bold">Height</td><td class="text-right">{{ selectedPokemon.heightM.toFixed(2) }} m</td></tr>
+                        <tr><td class="text-bold">Weight</td><td class="text-right">{{ selectedPokemon.weightKg.toFixed(2) }} kg</td></tr>
+                        <tr><td class="text-bold">Caught</td><td class="text-right">{{ new Date(selectedPokemon.creationTimeMs).toLocaleDateString() }}</td></tr>
+                        <tr v-if="selectedPokemon.tradedTimeMs > 0"><td class="text-bold">Traded</td><td class="text-right">{{ new Date(selectedPokemon.tradedTimeMs).toLocaleDateString() }}</td></tr>
+                        <tr v-if="selectedPokemon.hasMegaEvolved"><td class="text-bold">Mega Evolved</td><td class="text-right">Yes</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 2. Consolidated Cleanup Modal -->
+            <div ref="cleanupModalRef" v-if="showCleanupModal" class="p-2" style="max-height: 75vh; overflow-y: auto;">
+                <div class="d-flex flex-wrap flex-align-center gap-2 mb-3">
+                    <button type="button" class="button small outline" @click="copyDuplicatesTrashString()" title="Copy search string for duplicate species to transfer">Copy Duplicates String</button>
+                    <label class="d-flex flex-align-center gap-1 c-pointer">
+                        <input type="checkbox" v-model="groupSubstitutes">
+                        <span class="text-small text-bold">Group by Form/Costume</span>
+                    </label>
+                    <input type="text" id="cleanup-search-bar" class="metro-input flex-grow" placeholder="Filter duplicates..." v-model="cleanupSearchQuery">
+                </div>
+
                 <!-- Sub-Grouped View (Grouped by Form / Costume) -->
-                <div v-if="groupSubstitutes" class="cleanup-scroll-container">
-                    <details v-for="species in formGroupedCleanupData" :key="species.speciesName" class="cleanup-accordion card mb-3">
-                        <summary class="cleanup-accordion-header">
-                            <div class="flex items-center gap-3">
-                                <div v-if="!isLiteMode && species.forms[0]?.pokemons[0]?.sprite" class="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0" :style="createBackgroundStyle(species.forms[0]?.pokemons[0]?.typeColors)">
-                                    <img :src="species.forms[0]?.pokemons[0]?.sprite" :alt="species.speciesName" class="w-6 h-6 object-contain" />
-                                </div>
-                                <span class="font-bold text-base">{{ species.speciesName }}</span>
-                                <span class="badge badge-neutral text-xs">{{ species.count }} duplicates</span>
+                <div v-if="groupSubstitutes">
+                    <details v-for="species in formGroupedCleanupData" :key="species.speciesName" class="card w-100 mb-2">
+                        <summary class="card-header d-flex flex-justify-between flex-align-center c-pointer">
+                            <div class="d-flex flex-align-center gap-2">
+                                <img v-if="!isLiteMode && species.forms[0]?.pokemons[0]?.sprite" :src="species.forms[0]?.pokemons[0]?.sprite" :alt="species.speciesName" style="width: 28px; height: 28px; object-fit: contain;" />
+                                <span class="text-bold">{{ species.speciesName }}</span>
+                                <span class="px-2 py-0 text-small bg-gray fg-white" style="border-radius: 3px;">{{ species.count }} duplicates</span>
                             </div>
-                            <span class="accordion-arrow">▼</span>
                         </summary>
-                        <div class="cleanup-table-wrapper p-3">
+                        <div class="card-content p-2">
                             <template v-for="formGroup in species.forms" :key="formGroup.displayName">
-                                <details v-if="formGroup.pokemons.length > 1" class="cleanup-sub-accordion mb-2">
-                                    <summary class="cleanup-sub-accordion-header">
-                                        <div class="flex items-center gap-2">
-                                            <span class="font-semibold text-sm text-primary">🎭 {{ formGroup.displayName }}</span>
-                                            <span class="badge badge-sm badge-ghost text-xs">({{ formGroup.pokemons.length }} items)</span>
-                                        </div>
-                                        <span class="accordion-arrow">▼</span>
-                                    </summary>
+                                <details v-if="formGroup.pokemons.length > 1" class="mb-2 border bd-default p-2">
+                                    <summary class="c-pointer text-bold text-small">🎭 {{ formGroup.displayName }} ({{ formGroup.pokemons.length }} items)</summary>
                                     <div class="pt-2">
                                         <grid-component :pokemons="formGroup.pokemons" :is-lite-mode="isLiteMode" @pokemon-clicked="openPokemonModal($event)"></grid-component>
                                     </div>
@@ -896,110 +678,101 @@
                 </div>
 
                 <!-- Default View (Grouped by Pokemon ID) -->
-                <div v-else class="cleanup-scroll-container">
-                    <details v-for="(group, index) in defaultCleanupData" :key="index" class="cleanup-accordion card mb-3">
-                        <summary class="cleanup-accordion-header">
-                            <div class="flex items-center gap-3">
-                                <div v-if="!isLiteMode && group[0]?.sprite" class="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0" :style="createBackgroundStyle(group[0]?.typeColors)">
-                                    <img :src="group[0]?.sprite" :alt="group[0].name" class="w-6 h-6 object-contain" />
-                                </div>
-                                <span class="font-bold text-base">#{{ group[0].pokemonId }} {{ group[0].name }}</span>
-                                <span class="badge badge-neutral text-xs">{{ group.length }} duplicates</span>
+                <div v-else>
+                    <details v-for="(group, index) in defaultCleanupData" :key="index" class="card w-100 mb-2">
+                        <summary class="card-header d-flex flex-justify-between flex-align-center c-pointer">
+                            <div class="d-flex flex-align-center gap-2">
+                                <img v-if="!isLiteMode && group[0]?.sprite" :src="group[0]?.sprite" :alt="group[0].name" style="width: 28px; height: 28px; object-fit: contain;" />
+                                <span class="text-bold">#{{ group[0].pokemonId }} {{ group[0].name }}</span>
+                                <span class="px-2 py-0 text-small bg-gray fg-white" style="border-radius: 3px;">{{ group.length }} duplicates</span>
                             </div>
-                            <span class="accordion-arrow">▼</span>
                         </summary>
-                        <div class="cleanup-table-wrapper p-3">
+                        <div class="card-content p-2">
                             <grid-component :pokemons="group" :is-lite-mode="isLiteMode" @pokemon-clicked="openPokemonModal($event)"></grid-component>
                         </div>
                     </details>
                 </div>
             </div>
-        </div>
 
-        <!-- Trash String Generator Modal -->
-        <div id="trash-modal-backdrop" v-if="showTrashModal" @click.self="showTrashModal = false">
-            <div id="trash-modal-content" class="card trash-modal-redesign">
-                <button id="trash-modal-close-btn" class="modal-close-btn" @click="showTrashModal = false">&times;</button>
-                
-                <div class="summary-header">
-                    <h2>Trash String Generator</h2>
+            <!-- 3. Consolidated Trash String Generator Modal -->
+            <div ref="trashModalRef" v-if="showTrashModal" class="p-2" style="max-height: 75vh; overflow-y: auto;">
+                <div class="d-flex flex-align-center flex-justify-between mb-3">
+                    <span class="text-small fg-gray">Define what to <strong>KEEP</strong>. Generated strings select everything else.</span>
+                    <button type="button" class="button small outline" @click="applyTrashPreset('strict')">✨ Strict Keeper Preset</button>
                 </div>
 
-                <div class="trash-scroll-container">
-                    <div class="trash-presets-bar">
-                        <span class="preset-label">Quick Presets:</span>
-                        <button class="btn-preset" @click="applyTrashPreset('strict')">✨ Strict Keeper (90%+ IV & Top PvP)</button>
+                <h6 class="text-bold mb-2">Transfer Exemption Rules (Keepers)</h6>
+                <div class="row mb-3">
+                    <div class="cell-6 cell-md-4 mb-2"><label class="d-flex flex-align-center gap-1 c-pointer"><input type="checkbox" v-model="trashConfig.keepShiny"> ✨ Shiny</label></div>
+                    <div class="cell-6 cell-md-4 mb-2"><label class="d-flex flex-align-center gap-1 c-pointer"><input type="checkbox" v-model="trashConfig.keepLucky"> 🍀 Lucky</label></div>
+                    <div class="cell-6 cell-md-4 mb-2"><label class="d-flex flex-align-center gap-1 c-pointer"><input type="checkbox" v-model="trashConfig.keepShadow"> 👤 Shadow</label></div>
+                    <div class="cell-6 cell-md-4 mb-2"><label class="d-flex flex-align-center gap-1 c-pointer"><input type="checkbox" v-model="trashConfig.keepPurified"> ✝️ Purified</label></div>
+                    <div class="cell-6 cell-md-4 mb-2"><label class="d-flex flex-align-center gap-1 c-pointer"><input type="checkbox" v-model="trashConfig.keepLegendary"> 👑 Legendary / Mythical</label></div>
+                    <div class="cell-6 cell-md-4 mb-2"><label class="d-flex flex-align-center gap-1 c-pointer"><input type="checkbox" v-model="trashConfig.keepCostume"> 🎩 Costume</label></div>
+                    <div class="cell-6 cell-md-4 mb-2"><label class="d-flex flex-align-center gap-1 c-pointer"><input type="checkbox" v-model="trashConfig.keepFavorite"> ⭐ Favorite</label></div>
+                    <div class="cell-6 cell-md-4 mb-2"><label class="d-flex flex-align-center gap-1 c-pointer"><input type="checkbox" v-model="trashConfig.keepBackground"> 🌌 Location Card</label></div>
+                    <div class="cell-6 cell-md-4 mb-2"><label class="d-flex flex-align-center gap-1 c-pointer"><input type="checkbox" v-model="trashConfig.keepXXSXXL"> 📏 XXS / XXL</label></div>
+                    <div class="cell-6 cell-md-4 mb-2"><label class="d-flex flex-align-center gap-1 c-pointer"><input type="checkbox" v-model="trashConfig.keep4Star"> 💯 100% IV (4*)</label></div>
+                    <div class="cell-6 cell-md-4 mb-2"><label class="d-flex flex-align-center gap-1 c-pointer"><input type="checkbox" v-model="trashConfig.keepNundo"> 0️⃣ 0% IV (0*)</label></div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="cell-12 cell-md-6 mb-2">
+                        <label class="d-flex flex-align-center gap-2">
+                            <input type="checkbox" v-model="trashConfig.useMinIv">
+                            <span class="text-small text-bold">Min IV %:</span>
+                            <input type="number" min="0" max="100" v-model.number="trashConfig.minIvPercent" :disabled="!trashConfig.useMinIv" class="metro-input" style="width: 90px;">
+                        </label>
                     </div>
-
-                    <div class="trash-config-panel">
-                        <h4 class="panel-subtitle">Transfer Exemption Rules (Keepers)</h4>
-                        <div class="trash-checkbox-grid">
-                            <label><input type="checkbox" v-model="trashConfig.keepShiny"> ✨ Shiny</label>
-                            <label><input type="checkbox" v-model="trashConfig.keepLucky"> 🍀 Lucky</label>
-                            <label><input type="checkbox" v-model="trashConfig.keepShadow"> 👤 Shadow</label>
-                            <label><input type="checkbox" v-model="trashConfig.keepPurified"> ✝️ Purified</label>
-                            <label><input type="checkbox" v-model="trashConfig.keepLegendary"> 👑 Legendary / Mythical</label>
-                            <label><input type="checkbox" v-model="trashConfig.keepCostume"> 🎩 Costume</label>
-                            <label><input type="checkbox" v-model="trashConfig.keepFavorite"> ⭐ Favorite</label>
-                            <label><input type="checkbox" v-model="trashConfig.keepBackground"> 🌌 Location Card</label>
-                            <label><input type="checkbox" v-model="trashConfig.keepXXSXXL"> 📏 XXS / XXL</label>
-                            <label><input type="checkbox" v-model="trashConfig.keep4Star"> 💯 100% IV (4*)</label>
-                            <label><input type="checkbox" v-model="trashConfig.keepNundo"> 0️⃣ 0% IV (0*)</label>
-                        </div>
-
-                        <div class="trash-thresholds-grid">
-                            <div class="threshold-item">
-                                <label><input type="checkbox" v-model="trashConfig.useMinIv"> Min IV % Keeper:</label>
-                                <input type="number" min="0" max="100" v-model.number="trashConfig.minIvPercent" class="number-input"> %
-                            </div>
-                            <div class="threshold-item">
-                                <label><input type="checkbox" v-model="trashConfig.useRankGL"> Keep Great League Top:</label>
-                                <input type="number" min="1" max="500" v-model.number="trashConfig.keepRankGL" class="number-input">
-                            </div>
-                            <div class="threshold-item">
-                                <label><input type="checkbox" v-model="trashConfig.useRankUL"> Keep Ultra League Top:</label>
-                                <input type="number" min="1" max="500" v-model.number="trashConfig.keepRankUL" class="number-input">
-                            </div>
-                            <div class="threshold-item">
-                                <label><input type="checkbox" v-model="trashConfig.useRankML"> Keep Master League Top:</label>
-                                <input type="number" min="1" max="500" v-model.number="trashConfig.keepRankML" class="number-input">
-                            </div>
-                        </div>
-
-                        <div class="generate-btn-wrapper">
-                            <button class="btn-primary btn-generate" @click="generateTrashString">Generate Search String</button>
-                        </div>
+                    <div class="cell-12 cell-md-6 mb-2">
+                        <label class="d-flex flex-align-center gap-2">
+                            <input type="checkbox" v-model="trashConfig.useRankGL">
+                            <span class="text-small text-bold">Great Top:</span>
+                            <input type="number" min="1" max="4096" v-model.number="trashConfig.keepRankGL" :disabled="!trashConfig.useRankGL" class="metro-input" style="width: 90px;">
+                        </label>
                     </div>
+                    <div class="cell-12 cell-md-6 mb-2">
+                        <label class="d-flex flex-align-center gap-2">
+                            <input type="checkbox" v-model="trashConfig.useRankUL">
+                            <span class="text-small text-bold">Ultra Top:</span>
+                            <input type="number" min="1" max="4096" v-model.number="trashConfig.keepRankUL" :disabled="!trashConfig.useRankUL" class="metro-input" style="width: 90px;">
+                        </label>
+                    </div>
+                    <div class="cell-12 cell-md-6 mb-2">
+                        <label class="d-flex flex-align-center gap-2">
+                            <input type="checkbox" v-model="trashConfig.useRankML">
+                            <span class="text-small text-bold">Master Top:</span>
+                            <input type="number" min="1" max="4096" v-model.number="trashConfig.keepRankML" :disabled="!trashConfig.useRankML" class="metro-input" style="width: 90px;">
+                        </label>
+                    </div>
+                </div>
 
-                    <div v-if="generatedTrashStrings.length > 0" class="trash-results-panel">
-                        <h4 class="panel-subtitle">Generated Search Strings</h4>
-                        <div v-for="(res, idx) in generatedTrashStrings" :key="idx" class="trash-result-card">
-                            <div class="result-card-header">
-                                <span class="result-desc">{{ res.desc }}</span>
-                                <span class="result-count">{{ res.count }}</span>
-                            </div>
-                            <textarea readonly class="trash-textarea">{{ res.text }}</textarea>
-                            <button class="btn-secondary btn-sm" @click="copyToClipboard(res.text)">Copy to Clipboard</button>
+                <button type="button" class="button primary w-100" @click="generateTrashString">Generate Search String</button>
+
+                <div v-if="generatedTrashStrings.length > 0" class="mt-4">
+                    <h6 class="text-bold mb-2">Generated Search Strings</h6>
+                    <div v-for="(res, idx) in generatedTrashStrings" :key="idx" class="card w-100 mb-3">
+                        <div class="card-header d-flex flex-justify-between flex-align-center">
+                            <span class="text-bold text-small">{{ res.desc }}</span>
+                            <span class="px-2 py-0 text-small bg-cyan fg-white" style="border-radius: 3px;">{{ res.count }}</span>
+                        </div>
+                        <div class="card-content p-3">
+                            <textarea readonly class="metro-input w-100 mb-2" rows="2" :value="res.text" @click="$event.target.select()"></textarea>
+                            <button type="button" class="button small outline" @click="copyToClipboard(res.text)">Copy to Clipboard</button>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Team Builder Modal -->
-        <div id="team-builder-modal-backdrop" v-if="showTeamBuilderModal" @click.self="closeTeamBuilderModal()">
-            <div id="team-builder-modal-content" class="card" :class="{ 'max-mode-active': battleMode === 'max' }">
-                <button id="team-builder-modal-close-btn" @click="closeTeamBuilderModal()">&times;</button>
-                
-                <!-- Mode Tabs -->
-                <div class="modal-tabs">
-                    <button :class="{ active: teamBuilderMode === 'raid' }" @click="teamBuilderMode = 'raid'">Raid Boss</button>
-                    <button :class="{ active: teamBuilderMode === 'max_battle_list' }" @click="teamBuilderMode = 'max_battle_list'">Max Battles</button>
-                    <button :class="{ active: teamBuilderMode === 'custom' }" @click="teamBuilderMode = 'custom'">Custom Team</button>
+            <!-- 4. Team Builder Modal -->
+            <div ref="teamBuilderModalRef" v-if="showTeamBuilderModal" class="p-2" style="max-height: 75vh; overflow-y: auto;">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <button type="button" :class="teamBuilderMode === 'raid' ? 'button small primary' : 'button small outline'" @click="teamBuilderMode = 'raid'">Raid Boss</button>
+                    <button type="button" :class="teamBuilderMode === 'max_battle_list' ? 'button small primary' : 'button small outline'" @click="teamBuilderMode = 'max_battle_list'">Max Battles</button>
+                    <button type="button" :class="teamBuilderMode === 'custom' ? 'button small primary' : 'button small outline'" @click="teamBuilderMode = 'custom'">Custom Team</button>
                 </div>
 
-                <!-- Raid Boss Selector -->
-                <div v-if="teamBuilderMode === 'raid'" class="summary-header">
+                <div v-if="teamBuilderMode === 'raid'" class="mb-3">
                     <raid-boss-selector
                         :raid-bosses="raidBosses"
                         :selected-raid-boss="selectedRaidBoss"
@@ -1009,8 +782,7 @@
                     </raid-boss-selector>
                 </div>
 
-                <!-- Max Boss Selector -->
-                <div v-if="teamBuilderMode === 'max_battle_list'" class="summary-header">
+                <div v-if="teamBuilderMode === 'max_battle_list'" class="mb-3">
                     <max-boss-selector
                         :max-battles="maxBattles"
                         :selected-max-boss="selectedMaxBoss"
@@ -1020,93 +792,67 @@
                     </max-boss-selector>
                 </div>
 
-                <!-- Custom Team Selector -->
-                <div v-if="teamBuilderMode === 'custom'" class="summary-header custom-team-selector">
-                    <div class="team-builder-options">
-                            <div class="segmented-control">
-                                <button :class="{ active: battleMode === 'standard' }" @click="battleMode = 'standard'">Standard</button>
-                                <button :class="{ active: battleMode === 'max' }" @click="battleMode = 'max'">MAX Battles</button>
-                            </div>
-                        </div>
-                    <div class="custom-enemy-input-wrapper">
-                        <input type="text" list="pokedex-list" v-model="customEnemyInput" @change="addCustomEnemy" @keyup.enter="addCustomEnemy" placeholder="Select up to 6 Enemy Pokémon" />
+                <div v-if="teamBuilderMode === 'custom'" class="mb-3">
+                    <div class="d-flex flex-wrap gap-2 mb-2">
+                        <button type="button" :class="battleMode === 'standard' ? 'button small primary' : 'button small outline'" @click="battleMode = 'standard'">Standard</button>
+                        <button type="button" :class="battleMode === 'max' ? 'button small primary' : 'button small outline'" @click="battleMode = 'max'">MAX Battles</button>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <input type="text" class="metro-input flex-grow" list="pokedex-list" v-model="customEnemyInput" @change="addCustomEnemy" @keyup.enter="addCustomEnemy" placeholder="Select up to 6 Enemy Pokémon" />
                         <datalist id="pokedex-list">
                             <option v-for="name in allPokedexNames" :value="name"></option>
                         </datalist>
-                        <button class="btn-add-enemy" @click="addCustomEnemy">Add</button>
-                    </div>
-                    <div class="custom-enemy-display">
-                        <!-- This area is now handled by the result tabs below -->
+                        <button type="button" class="button small primary" @click="addCustomEnemy">Add</button>
                     </div>
                 </div>
 
-                <!-- Combined Results/Enemy Tabs -->
-                <div class="modal-tabs result-tabs" v-if="(teamBuilderMode === 'custom' && customEnemies.length > 0) || (teamBuilderMode === 'raid' && selectedRaidBoss) || (teamBuilderMode === 'max_battle_list' && selectedMaxBoss)">
-                    <!-- Overall Tab (Custom Mode Only) -->
-                    <button v-if="teamBuilderMode === 'custom' && customEnemies.length > 1" :class="{ active: activeTeamBuilderTab === 'Overall' }" @click="activeTeamBuilderTab = 'Overall'">
+                <div class="d-flex flex-wrap gap-2 my-3" v-if="(teamBuilderMode === 'custom' && customEnemies.length > 0) || (teamBuilderMode === 'raid' && selectedRaidBoss) || (teamBuilderMode === 'max_battle_list' && selectedMaxBoss)">
+                    <button type="button" v-if="teamBuilderMode === 'custom' && customEnemies.length > 1" :class="activeTeamBuilderTab === 'Overall' ? 'button small primary' : 'button small outline'" @click="activeTeamBuilderTab = 'Overall'">
                         Overall
                     </button>
-                    
-                    <!-- Enemy Tabs (Custom Mode) -->
                     <template v-if="teamBuilderMode === 'custom'">
-                        <button v-for="(enemy, index) in customEnemies" :key="enemy.id" 
-                                :class="{ active: activeTeamBuilderTab === enemy.names.English }" 
-                                @click="activeTeamBuilderTab = enemy.names.English" 
-                                :style="createBackgroundStyle(enemy.typeColors)"
-                                class="enemy-tab">
+                        <button type="button" v-for="(enemy, index) in customEnemies" :key="enemy.id"
+                                :class="activeTeamBuilderTab === enemy.names.English ? 'button small primary' : 'button small outline'"
+                                @click="activeTeamBuilderTab = enemy.names.English"
+                                :style="createBackgroundStyle(enemy.typeColors)">
                             {{ enemy.names.English }}
-                            <span class="remove-tab-btn" @click.stop="removeCustomEnemy(index)">&times;</span>
+                            <span class="ml-1" @click.stop="removeCustomEnemy(index)">&times;</span>
                         </button>
                     </template>
-
-                    <!-- Boss Tab (Raid Mode) -->
-                    <template v-if="teamBuilderMode === 'raid'">
-                        <button v-if="selectedRaidBoss"
-                                :class="{ active: true }"
-                                :style="createBackgroundStyle(raidBosses.find(b => b.id === selectedRaidBoss)?.typeColors || [])" class="enemy-tab">
+                    <template v-if="teamBuilderMode === 'raid' && selectedRaidBoss">
+                        <span class="px-3 py-1 text-small text-bold fg-white" :style="createBackgroundStyle(raidBosses.find(b => b.id === selectedRaidBoss)?.typeColors || [])" style="border-radius: 4px;">
                             {{ raidBosses.find(b => b.id === selectedRaidBoss)?.names.English }}
-                        </button>
+                        </span>
                     </template>
-
-                    <!-- Boss Tab (Max Battle Mode) -->
-                    <template v-if="teamBuilderMode === 'max_battle_list'">
-                        <button v-if="selectedMaxBoss"
-                                :class="{ active: true }"
-                                :style="createBackgroundStyle(maxBattles.find(b => b.id === selectedMaxBoss)?.typeColors || [])" class="enemy-tab">
+                    <template v-if="teamBuilderMode === 'max_battle_list' && selectedMaxBoss">
+                        <span class="px-3 py-1 text-small text-bold fg-white" :style="createBackgroundStyle(maxBattles.find(b => b.id === selectedMaxBoss)?.typeColors || [])" style="border-radius: 4px;">
                             {{ maxBattles.find(b => b.id === selectedMaxBoss)?.names.English }}
-                        </button>
+                        </span>
                     </template>
                 </div>
 
-                <div class="team-builder-suggestions-container">
-                    <grid-component :pokemons="activeTabSuggestions" :is-lite-mode="isLiteMode" @pokemon-clicked="openPokemonModal($event)"></grid-component>
-                </div>
+                <grid-component :pokemons="activeTabSuggestions" :is-lite-mode="isLiteMode" @pokemon-clicked="openPokemonModal($event)"></grid-component>
             </div>
-        </div>
-        
-        <!-- Avatar Selection Modal -->
-        <div id="avatar-modal-backdrop" v-if="showAvatarModal" @click.self="showAvatarModal = false">
-            <div id="avatar-modal-content" class="card">
-                <div class="modal-header">
-                    <h2>Select Avatar</h2>
-                    <div style="display: flex; gap: 10px; align-items: center;">
-                        <button class="btn-primary" @click="saveAvatar" :disabled="savingAvatar">
-                            {{ savingAvatar ? 'Saving...' : 'Save Selection' }}
-                        </button>
-                        <button class="close-btn" @click="showAvatarModal = false">&times;</button>
-                    </div>
+
+            <!-- 5. Avatar Selection Modal -->
+            <div ref="avatarModalRef" v-if="showAvatarModal" class="p-2">
+                <div class="d-flex flex-justify-end mb-3">
+                    <button type="button" class="button primary" @click="saveAvatar" :disabled="savingAvatar">
+                        {{ savingAvatar ? 'Saving...' : 'Save Selection' }}
+                    </button>
                 </div>
-                <div class="modal-body avatar-grid-container" @scroll="handleAvatarScroll">
-                    <div class="avatar-grid">
-                        <div v-for="id in visibleAvatars" :key="id" 
-                             class="avatar-item" 
-                             :class="{ selected: pendingAvatarId == id }"
-                             @click="selectAvatar(id)">
-                            <img :src="`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/${id}.png`" loading="lazy" :alt="`Pokemon ${id}`">
-                            <span class="avatar-id">#{{ id }}</span>
+                <div style="max-height: 60vh; overflow-y: auto;" @scroll="handleAvatarScroll">
+                    <div class="row">
+                        <div v-for="id in visibleAvatars" :key="id" class="cell-4 cell-sm-3 cell-md-2 mb-2">
+                            <div class="card w-100 m-0 p-2 text-center c-pointer"
+                                 :class="pendingAvatarId == id ? 'bd-cyan border-2' : ''"
+                                 @click="selectAvatar(id)">
+                                <img :src="`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/${id}.png`" loading="lazy" :alt="`Pokemon ${id}`" class="mx-auto" style="width: 56px; height: 56px; object-fit: contain;">
+                                <div class="text-small text-bold mt-1">#{{ id }}</div>
+                            </div>
                         </div>
                     </div>
-                    <div v-if="loadingAvatars" class="loading-spinner-small">Loading...</div>
+                    <div v-if="loadingAvatars" class="text-center py-3 fg-gray">Loading...</div>
                 </div>
             </div>
         </div>
