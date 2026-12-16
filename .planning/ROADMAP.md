@@ -10,7 +10,7 @@ This 6-phase vertical-slice roadmap migrates the entire `poke` multi-page fronte
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
-- [ ] **Phase 1: Metro UI v5 Foundation, CSP & Shared Navigation Shell** - Configure Express CSP for `cdn.metroui.org.ua`, OS auto-detect + theme switcher, Vite build inputs, and Metro UI header/subheader partials
+- [x] **Phase 1: Metro UI v5 Foundation, CSP & Shared Navigation Shell** - Configure Express CSP for `cdn.metroui.org.ua`, OS auto-detect + theme switcher, Vite build inputs, and Metro UI header/subheader partials
 - [ ] **Phase 2: Auth & Health Check Pages** - Migrate `login.html`, `register.html`, and `health-check.html` to pure Metro UI v5 components
 - [ ] **Phase 3: Public Dashboard Migration** - Migrate `index.html` global leaderboards, player detail modals, and live events/raids/max battles to pure Metro UI v5
 - [ ] **Phase 4: Private Dashboard Core & Inventory** - Migrate `private.html` shell, search/filter controls, tabs, and Pokémon inventory cards to pure Metro UI v5
@@ -33,8 +33,8 @@ This 6-phase vertical-slice roadmap migrates the entire `poke` multi-page fronte
 **Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: Express CSP, Vite multi-page config & Metro UI v5 CDN injection
-- [ ] 01-02: Metro UI v5 shared navigation shell, OS-aware theme switcher & Lite Mode
+- [x] 01-01: Express CSP, Vite multi-page config & Metro UI v5 CDN injection
+- [x] 01-02: Metro UI v5 shared navigation shell, OS-aware theme switcher & Lite Mode
 
 ### Phase 2: Auth & Health Check Pages
 **Goal**: Migrate `public/login.html`, `public/register.html`, and `public/health-check.html` to pure Metro UI v5 with zero custom CSS.
@@ -103,7 +103,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Metro UI v5 Foundation, CSP & Shared Navigation Shell | 0/2 | Planned | - |
+| 1. Metro UI v5 Foundation, CSP & Shared Navigation Shell | 2/2 | Complete | 2026-12-16 |
 | 2. Auth & Health Check Pages | 0/TBD | Not started | - |
 | 3. Public Dashboard Migration | 0/TBD | Not started | - |
 | 4. Private Dashboard Core & Inventory | 0/TBD | Not started | - |

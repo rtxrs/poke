@@ -9,10 +9,10 @@ Requirements for the Metro UI v5 frontend migration. Each maps to a roadmap phas
 
 ### Foundation & Theme
 
-- [ ] **FND-01**: Express CSP headers in `server.ts` allow loading Metro UI v5 CSS, JS, and icon fonts from `https://cdn.metroui.org.ua` without console violations.
-- [ ] **FND-02**: Shared navigation shell (`public/components/header.html`, `public/components/subheader.html`, `public/scripts/loadHeader.ts`) renders using Metro UI v5 app-bar and navigation components across all pages.
-- [ ] **FND-03**: Every page auto-detects OS light/dark preference on first visit (applying `.dark-side` when dark) and provides a working Metro UI theme switcher persisted in `localStorage` without `<meta name="metroui:theme">` conflict.
-- [ ] **FND-04**: All 5 HTML pages load Metro UI v5 from `https://cdn.metroui.org.ua/current/` and `public/health-check.html` is registered in `vite.config.ts` build inputs.
+- [x] **FND-01**: Express CSP headers in `server.ts` allow loading Metro UI v5 CSS, JS, and icon fonts from `https://cdn.metroui.org.ua` without console violations.
+- [x] **FND-02**: Shared navigation shell (`public/components/header.html`, `public/components/subheader.html`, `public/scripts/loadHeader.ts`) renders using Metro UI v5 app-bar and navigation components across all pages.
+- [x] **FND-03**: Every page auto-detects OS light/dark preference on first visit (applying `.dark-side` when dark) and provides a working Metro UI theme switcher persisted in `localStorage` without `<meta name="metroui:theme">` conflict.
+- [x] **FND-04**: All 5 HTML pages load Metro UI v5 from `https://cdn.metroui.org.ua/current/` and `public/health-check.html` is registered in `vite.config.ts` build inputs.
 
 ### Auth & Health Pages
 
@@ -67,10 +67,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FND-01 | Phase 1 | Pending |
-| FND-02 | Phase 1 | Pending |
-| FND-03 | Phase 1 | Pending |
-| FND-04 | Phase 1 | Pending |
+| FND-01 | Phase 1 | Complete |
+| FND-02 | Phase 1 | Complete |
+| FND-03 | Phase 1 | Complete |
+| FND-04 | Phase 1 | Complete |
 | AUTH-01 | Phase 2 | Pending |
 | AUTH-02 | Phase 2 | Pending |
 | AUTH-03 | Phase 2 | Pending |
