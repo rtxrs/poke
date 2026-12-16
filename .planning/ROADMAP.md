@@ -110,7 +110,10 @@ Plans:
   1. All 10 legacy CSS files in `public/` (`main.css`, `style*.css`) are deleted and no HTML/TS file references them.
   2. `tailwindcss`, `@tailwindcss/vite`, `daisyui`, and `src/App.vue` are removed from `package.json`, `vite.config.ts`, and `src/`.
   3. `pnpm build` (`tsc && vite build`) and `pnpm test` (Vitest) exit 0 with no missing asset or CSS errors.
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 06-01-PLAN.md — Delete all 10 legacy CSS files, remove Tailwind/DaisyUI/@vitejs/plugin-vue & src/App.vue, clean vite.config.ts, and verify build, tests, and production server HTTP smoke check
 
 ## Progress
 
@@ -124,4 +127,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 3. Public Dashboard Migration | 2/2 | Complete | 2026-12-16 |
 | 4. Private Dashboard Core & Inventory | 2/2 | Complete | 2026-12-16 |
 | 5. Private Dashboard Modals, PvP & Preferences | 2/2 | Complete | 2026-12-16 |
-| 6. Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup | 0/TBD | Not started | - |
+| 6. Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup | 0/1 | Planned | - |
