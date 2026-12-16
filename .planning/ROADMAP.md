@@ -12,7 +12,7 @@ This 6-phase vertical-slice roadmap migrates the entire `poke` multi-page fronte
 
 - [x] **Phase 1: Metro UI v5 Foundation, CSP & Shared Navigation Shell** - Configure Express CSP for `cdn.metroui.org.ua`, OS auto-detect + theme switcher, Vite build inputs, and Metro UI header/subheader partials
 - [x] **Phase 2: Auth & Health Check Pages** - Migrate `login.html`, `register.html`, and `health-check.html` to pure Metro UI v5 components
-- [ ] **Phase 3: Public Dashboard Migration** - Migrate `index.html` global leaderboards, player detail modals, and live events/raids/max battles to pure Metro UI v5
+- [x] **Phase 3: Public Dashboard Migration** - Migrate `index.html` global leaderboards, player detail modals, and live events/raids/max battles to pure Metro UI v5
 - [ ] **Phase 4: Private Dashboard Core & Inventory** - Migrate `private.html` shell, search/filter controls, tabs, and Pokémon inventory cards to pure Metro UI v5
 - [ ] **Phase 5: Private Dashboard Modals, PvP & Preferences** - Migrate detail dialogs, PvP rank tables, user preferences switches, and action toasts in `private.html`
 - [ ] **Phase 6: Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup** - Delete all 10 custom CSS files, remove Tailwind/DaisyUI and `src/App.vue`, and verify clean `pnpm build` and `pnpm test`
@@ -65,8 +65,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: Migrate index.html, rankings.ts, and public.ts to Metro UI v5
-- [ ] 03-02: Migrate events.ts compact list, chronological modal table, and detail modal to Metro UI v5
+- [x] 03-01: Migrate index.html, rankings.ts, and public.ts to Metro UI v5
+- [x] 03-02: Migrate events.ts compact list, chronological modal table, and detail modal to Metro UI v5
 
 ### Phase 4: Private Dashboard Core & Inventory
 **Goal**: Migrate the `public/private.html` shell, toolbar, filter/sort controls, view tabs, and Pokémon inventory cards to pure Metro UI v5 while keeping Vue 3 reactivity intact.
@@ -113,7 +113,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 |-------|----------------|--------|-----------|
 | 1. Metro UI v5 Foundation, CSP & Shared Navigation Shell | 2/2 | Complete | 2026-12-16 |
 | 2. Auth & Health Check Pages | 2/2 | Complete | 2026-12-16 |
-| 3. Public Dashboard Migration | 0/2 | Planned | - |
+| 3. Public Dashboard Migration | 2/2 | Complete | 2026-12-16 |
 | 4. Private Dashboard Core & Inventory | 0/TBD | Not started | - |
 | 5. Private Dashboard Modals, PvP & Preferences | 0/TBD | Not started | - |
 | 6. Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup | 0/TBD | Not started | - |

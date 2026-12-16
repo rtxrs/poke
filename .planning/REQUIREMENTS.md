@@ -22,9 +22,9 @@ Requirements for the Metro UI v5 frontend migration. Each maps to a roadmap phas
 
 ### Public Dashboard
 
-- [ ] **PUB-01**: Global leaderboards (Strongest, Rarest, Recent) on `public/index.html` render with pure Metro UI v5 tabs, cards/grids, and badges.
-- [ ] **PUB-02**: Player detail modals/views on `public/index.html` render with pure Metro UI v5 dialogs/panels and Pokémon entries.
-- [ ] **PUB-03**: Live events, Raid Bosses, and Max Battles on `public/index.html` render with pure Metro UI v5 layout, card, and badge components.
+- [x] **PUB-01**: Global leaderboards (Strongest, Rarest, Recent) on `public/index.html` render with pure Metro UI v5 tabs, cards/grids, and badges.
+- [x] **PUB-02**: Player detail modals/views on `public/index.html` render with pure Metro UI v5 dialogs/panels and Pokémon entries.
+- [x] **PUB-03**: Live events, Raid Bosses, and Max Battles on `public/index.html` render with pure Metro UI v5 layout, card, and badge components.
 
 ### Private Dashboard — Core & Inventory
 
@@ -74,9 +74,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUTH-01 | Phase 2 | Complete |
 | AUTH-02 | Phase 2 | Complete |
 | AUTH-03 | Phase 2 | Complete |
-| PUB-01 | Phase 3 | Pending |
-| PUB-02 | Phase 3 | Pending |
-| PUB-03 | Phase 3 | Pending |
+| PUB-01 | Phase 3 | Complete |
+| PUB-02 | Phase 3 | Complete |
+| PUB-03 | Phase 3 | Complete |
 | PRIV-01 | Phase 4 | Pending |
 | PRIV-02 | Phase 4 | Pending |
 | PRIV-03 | Phase 4 | Pending |
