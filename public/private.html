@@ -28,7 +28,7 @@
     <div id="header-placeholder"></div>
     <div id="subheader-placeholder"></div>
     <!-- This is the main container for our Vue app -->
-    <div id="app" class="container">
+    <div id="app" class="container-fluid px-4 py-4">
         
         <!-- Pokémon Detail Modal -->
         <div id="modal-backdrop" v-if="selectedPokemon" @click.self="selectedPokemon = null">
@@ -348,331 +348,445 @@
         <main v-else>
             <!-- Character Tab -->
             <section id="character-section" v-show="activeTab === 'character'">
-                <div class="dashboard-grid">
+                <div class="row">
                     <!-- Left Column -->
-                    <div class="left-column">
-                        <section class="card" id="trainer-summary">
-                            <h2>Trainer Summary</h2>
-                            <div class="trainer-info">
-                                <div class="team-logo-wrapper" @click="openAvatarModal">
-                                    <div class="team-logo" :style="{ backgroundColor: teamColor }">
-                                        <img :src="currentAvatarUrl" alt="Character">
+                    <div class="cell-12 cell-lg-4 mb-4">
+                        <section class="card w-100 mb-4" id="trainer-summary">
+                            <div class="card-header">
+                                <div class="text-bold h5 m-0">Trainer Summary</div>
+                            </div>
+                            <div class="card-content p-4">
+                                <div class="d-flex flex-align-center gap-3 mb-3">
+                                    <div class="c-pointer pos-relative d-flex flex-align-center flex-justify-center" @click="openAvatarModal" :style="{ backgroundColor: teamColor, width: '64px', height: '64px', borderRadius: '50%', overflow: 'hidden' }" title="Change Avatar">
+                                        <img :src="currentAvatarUrl" alt="Character" style="width: 100%; height: 100%; object-fit: cover;">
                                     </div>
-                                    <div class="edit-overlay">
-                                        <span>✏️</span>
+                                    <div>
+                                        <div class="text-bold h4 m-0">Lv. {{ player?.level || 1 }}</div>
+                                        <div class="text-small fg-gray">{{ xpProgressText }}</div>
                                     </div>
                                 </div>
-                                <div><strong>Lv. {{ player?.level || 1 }}</strong></div>
-                            </div>
-                            <div class="xp-bar-container">
-                                <div class="xp-bar" :style="{ width: xpPercentage + '%' }"></div>
-                            </div>
-                            <p class="xp-text">{{ xpProgressText }}</p>
-                            <div class="grid-stats">
-                                <div><span>Stardust</span><strong>{{ stardust.toLocaleString() }}</strong></div>
-                                <div><span>PokéCoins</span><strong>{{ pokecoins.toLocaleString() }}</strong></div>
-                                <div><span>Pokémon Caught</span><strong>{{ (player?.numPokemonCaptured || 0).toLocaleString() }}</strong></div>
-                                <div><span>Pokédex Entries</span><strong>{{ (player?.numUniquePokedexEntries || 0).toLocaleString() }}</strong></div>
-                                <div><span>Distance Walked</span><strong>{{ parseFloat(player?.kmWalked || 0).toFixed(2) }} km</strong></div>
-                                <div><span>PokéStops Visited</span><strong>{{ (player?.pokeStopVisits || 0).toLocaleString() }}</strong></div>
+                                <div class="bg-lightGray w-100 mb-4" style="height: 8px; border-radius: 4px; overflow: hidden;">
+                                    <div class="bg-green" :style="{ width: xpPercentage + '%', height: '100%' }"></div>
+                                </div>
+                                <div class="row">
+                                    <div class="cell-6 mb-2">
+                                        <div class="p-2 border bd-default">
+                                            <div class="text-small fg-gray">Stardust</div>
+                                            <div class="text-bold">{{ stardust.toLocaleString() }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="cell-6 mb-2">
+                                        <div class="p-2 border bd-default">
+                                            <div class="text-small fg-gray">PokéCoins</div>
+                                            <div class="text-bold">{{ pokecoins.toLocaleString() }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="cell-6 mb-2">
+                                        <div class="p-2 border bd-default">
+                                            <div class="text-small fg-gray">Pokémon Caught</div>
+                                            <div class="text-bold">{{ (player?.numPokemonCaptured || 0).toLocaleString() }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="cell-6 mb-2">
+                                        <div class="p-2 border bd-default">
+                                            <div class="text-small fg-gray">Pokédex Entries</div>
+                                            <div class="text-bold">{{ (player?.numUniquePokedexEntries || 0).toLocaleString() }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="cell-6 mb-2">
+                                        <div class="p-2 border bd-default">
+                                            <div class="text-small fg-gray">Distance Walked</div>
+                                            <div class="text-bold">{{ parseFloat(player?.kmWalked || 0).toFixed(2) }} km</div>
+                                        </div>
+                                    </div>
+                                    <div class="cell-6 mb-2">
+                                        <div class="p-2 border bd-default">
+                                            <div class="text-small fg-gray">PokéStops Visited</div>
+                                            <div class="text-bold">{{ (player?.pokeStopVisits || 0).toLocaleString() }}</div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </section>
 
-                        <section class="card" id="item-summary">
-                            <div class="summary-header">
-                                <h2>Item Bag</h2>
-                                <button class="btn-secondary" @click="itemsExpanded = !itemsExpanded">
+                        <section class="card w-100" id="item-summary">
+                            <div class="card-header d-flex flex-justify-between flex-align-center">
+                                <div class="text-bold h5 m-0">Item Bag</div>
+                                <button type="button" class="button small outline" @click="itemsExpanded = !itemsExpanded">
                                     {{ itemsExpanded ? 'Collapse' : 'Expand All' }}
                                 </button>
                             </div>
-                            <!-- Collapsed View -->
-                            <div v-if="!itemsExpanded" class="item-summary-collapsed">
-                                <p><strong>Poké Balls:</strong> {{ totalPokeBalls.toLocaleString() }}</p>
-                                <p><strong>Potions:</strong> {{ totalPotions.toLocaleString() }}</p>
-                                <p><strong>Revives:</strong> {{ totalRevives.toLocaleString() }}</p>
-                            </div>
-                            <!-- Expanded View -->
-                            <div v-else>
-                                <template v-for="category in itemCategoryOrder" :key="category">
-                                    <div v-if="groupedItems[category]">
-                                        <h3 class="item-category-header">{{ category }}</h3>
-                                        <div class="item-grid-container">
-                                            <div v-for="item in groupedItems[category]" :key="item.itemName" class="item-card">
-                                                <img :src="getItemSprite(item.item)" :alt="item.itemName" loading="lazy" onerror="this.style.display='none'">
-                                                <span class="item-count-badge">{{ item.count }}</span>
+                            <div class="card-content p-4">
+                                <div v-if="!itemsExpanded">
+                                    <div class="d-flex flex-justify-between py-1 border-bottom bd-default"><span>Poké Balls</span><strong>{{ totalPokeBalls.toLocaleString() }}</strong></div>
+                                    <div class="d-flex flex-justify-between py-1 border-bottom bd-default"><span>Potions</span><strong>{{ totalPotions.toLocaleString() }}</strong></div>
+                                    <div class="d-flex flex-justify-between py-1"><span>Revives</span><strong>{{ totalRevives.toLocaleString() }}</strong></div>
+                                </div>
+                                <div v-else>
+                                    <template v-for="category in itemCategoryOrder" :key="category">
+                                        <div v-if="groupedItems[category]" class="mb-3">
+                                            <div class="text-bold text-small text-upper fg-gray mb-2">{{ category }}</div>
+                                            <div class="row">
+                                                <div v-for="item in groupedItems[category]" :key="item.itemName" class="cell-4 cell-sm-3 mb-2">
+                                                    <div class="p-2 border bd-default text-center">
+                                                        <img :src="getItemSprite(item.item)" :alt="item.itemName" class="mx-auto" style="width: 32px; height: 32px; object-fit: contain;" loading="lazy" onerror="this.style.display='none'">
+                                                        <div class="text-small text-bold mt-1">{{ item.count }}</div>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </template>
+                                    </template>
+                                </div>
                             </div>
                         </section>
                     </div>
 
                     <!-- Right Column -->
-                    <div class="right-column">
-                        <section class="card" id="pokemon-summary">
-                            <div class="summary-header">
-                                <h2>Pokémon Highlights</h2>
+                    <div class="cell-12 cell-lg-8 mb-4">
+                        <section class="card w-100" id="pokemon-summary">
+                            <div class="card-header">
+                                <div class="text-bold h5 m-0">Pokémon Highlights</div>
                             </div>
-                            <grid-component :pokemons="highlights" :is-lite-mode="isLiteMode" @pokemon-clicked="openPokemonModal($event)"></grid-component>
+                            <div class="card-content p-3">
+                                <grid-component :pokemons="highlights" :is-lite-mode="isLiteMode" @pokemon-clicked="openPokemonModal($event)"></grid-component>
+                            </div>
                         </section>
                     </div>
                 </div>
             </section>
 
             <!-- Pokemon Tab -->
-            <section id="pokemon-section" v-show="activeTab === 'pokemon'" class="card">
-                <div class="summary-header">
-                    <h2>My Pokémon ({{ filteredPokemon.length }})</h2>
+            <section id="pokemon-section" v-show="activeTab === 'pokemon'" class="card w-100 mb-4">
+                <div class="card-header">
+                    <div class="text-bold h5 m-0">My Pokémon ({{ filteredPokemon.length }})</div>
                 </div>
-                <div class="sort-bar">
-                    <!-- Search with Autocomplete Dropdown -->
-                    <div class="search-input-container">
-                        <input type="text" id="search-bar" 
-                               placeholder="Search: shiny, electric, !legendary, pvp, @fire, etc." 
-                               v-model="searchQuery"
-                               @focus="isSearchFocused = true"
-                               @blur="hideSuggestionsWithDelay"
-                               @keydown="handleSearchKeydown"
-                               autocomplete="off">
-                        
-                        <div v-if="isSearchFocused && autocompleteSuggestions.length > 0" class="search-autocomplete-dropdown">
-                            <div v-for="(item, idx) in autocompleteSuggestions" :key="item.value"
-                                 class="autocomplete-item"
-                                 :class="{ active: selectedSuggestionIndex === idx }"
-                                 @mousedown.prevent="applySuggestion(item.value)">
-                                <span class="badge-cat" :class="item.category">{{ item.category }}</span>
-                                <span class="item-value">{{ item.value }}</span>
-                                <span class="item-desc">{{ item.desc }}</span>
+                <div class="card-content p-4">
+                    <div class="row mb-4 flex-align-end">
+                        <div class="cell-12 cell-md-7 mb-2 pos-relative">
+                            <input type="text" id="search-bar" class="metro-input w-100"
+                                   placeholder="Search: shiny, electric, !legendary, pvp, @fire, etc."
+                                   v-model="searchQuery"
+                                   @focus="isSearchFocused = true"
+                                   @blur="hideSuggestionsWithDelay"
+                                   @keydown="handleSearchKeydown"
+                                   autocomplete="off">
+                            <div v-if="isSearchFocused && autocompleteSuggestions.length > 0" class="pos-absolute w-100 bg-default border bd-default shadow-2 z-10" style="top: 100%; left: 0; max-height: 260px; overflow-y: auto;">
+                                <div v-for="(item, idx) in autocompleteSuggestions" :key="item.value"
+                                     class="d-flex flex-align-center flex-justify-between px-3 py-2 border-bottom bd-default c-pointer"
+                                     :class="{ 'bg-lightCyan fg-dark': selectedSuggestionIndex === idx }"
+                                     @mousedown.prevent="applySuggestion(item.value)">
+                                    <div>
+                                        <span class="px-2 py-0 mr-2 text-small bg-cyan fg-white" style="border-radius: 3px;">{{ item.category }}</span>
+                                        <span class="text-bold">{{ item.value }}</span>
+                                    </div>
+                                    <span class="text-small fg-gray">{{ item.desc }}</span>
+                                </div>
                             </div>
                         </div>
+                        <div class="cell-12 cell-md-5 mb-2 d-flex gap-2 flex-align-center">
+                            <label for="sort-by" class="text-bold text-small" style="white-space: nowrap;">Sort by:</label>
+                            <select id="sort-by" class="metro-input" v-model="sortKey">
+                                <option value="caughtTime">Caught Time</option>
+                                <option value="cp">Combat Power</option>
+                                <option value="pokedex">Pokédex #</option>
+                                <option value="name">Name</option>
+                            </select>
+                            <button type="button" id="sort-direction" class="button outline" @click="toggleSortDirection" style="white-space: nowrap;">
+                                {{ sortDirection === 'desc' ? '▼ Desc' : '▲ Asc' }}
+                            </button>
+                        </div>
                     </div>
-                    <div class="sort-controls">
-                        <label for="sort-by">Sort by:</label>
-                        <select id="sort-by" v-model="sortKey">
-                            <option value="caughtTime">Caught Time</option>
-                            <option value="cp">Combat Power</option>
-                            <option value="pokedex">Pokédex #</option>
-                            <option value="name">Name</option>
-                        </select>
-                        <button id="sort-direction" @click="toggleSortDirection">{{ sortDirection === 'desc' ? '▼ Desc' : '▲ Asc' }}</button>
-                    </div>
+                    <grid-component :pokemons="filteredPokemon" :is-lite-mode="isLiteMode" @pokemon-clicked="openPokemonModal($event)"></grid-component>
                 </div>
-                <grid-component :pokemons="filteredPokemon" :is-lite-mode="isLiteMode" @pokemon-clicked="openPokemonModal($event)"></grid-component>
             </section>
 
             <!-- Pokedex Tab -->
-            <section id="pokedex-section" v-show="activeTab === 'pokedex'" class="card">
-                <div class="summary-header">
-                    <h2>Pokédex</h2>
-                    <div class="segmented-control">
-                        <button :class="{ active: pokedexMode === 'normal' }" @click="pokedexMode = 'normal'">Normal</button>
-                        <button :class="{ active: pokedexMode === 'completionist' }" @click="pokedexMode = 'completionist'">Completionist</button>
+            <section id="pokedex-section" v-show="activeTab === 'pokedex'" class="card w-100 mb-4">
+                <div class="card-header d-flex flex-justify-between flex-align-center">
+                    <div class="text-bold h5 m-0">Pokédex</div>
+                    <div class="d-flex gap-2">
+                        <button type="button" :class="pokedexMode === 'normal' ? 'button small primary' : 'button small outline'" @click="pokedexMode = 'normal'">Normal</button>
+                        <button type="button" :class="pokedexMode === 'completionist' ? 'button small primary' : 'button small outline'" @click="pokedexMode = 'completionist'">Completionist</button>
                     </div>
                 </div>
-                
-                <div class="pokedex-grid">
-                    <div v-for="entry in pokedexDisplayData" :key="entry.uniqueId" class="pokedex-card" :class="{ 'caught': entry.isCaught, 'uncaught': !entry.isCaught }">
-                        <div class="pokemon-image-container">
-                            <img :src="entry.sprite" :alt="entry.name" loading="lazy">
+                <div class="card-content p-3">
+                    <div class="row">
+                        <div v-for="entry in pokedexDisplayData" :key="entry.uniqueId" class="cell-6 cell-sm-4 cell-md-3 cell-lg-2 mb-3">
+                            <div class="card w-100 h-100 m-0 p-2 text-center" :style="!entry.isCaught ? 'opacity: 0.45;' : ''">
+                                <div class="p-2" :style="isLiteMode ? createBackgroundStyle(entry.typeColors) : ''">
+                                    <img v-if="!isLiteMode" :src="entry.sprite" :alt="entry.name" class="mx-auto" style="width: 56px; height: 56px; object-fit: contain;" loading="lazy">
+                                </div>
+                                <div class="text-bold text-small text-ellipsis mt-1" :title="entry.name">{{ entry.name }}</div>
+                                <div class="text-small fg-gray">#{{ entry.dexNr }}</div>
+                            </div>
                         </div>
-                        <p class="pokemon-name" :style="isLiteMode ? createBackgroundStyle(entry.typeColors) : ''">{{ entry.name }}</p>
-                        <small class="dex-nr">#{{ entry.dexNr }}</small>
                     </div>
                 </div>
             </section>
 
             <!-- Statistics Tab -->
             <section id="statistics-section" v-show="activeTab === 'statistics'">
-                <div class="stats-grid">
-                    <!-- 1. IV Distribution (Histogram) -->
-                    <div class="stat-card card">
-                        <h4>IV Distribution</h4>
-                        <div class="chart-placeholder bar-chart">
-                            <div v-for="bucket in stats_ivDistribution" class="bar" :style="{ height: `${bucket.height}%` }"><span class="label">{{ bucket.label }}</span></div>
-                        </div>
-                    </div>
-
-                    <!-- 2. Perfect vs. Nundo Counts (Bar Chart) -->
-                    <div class="stat-card card">
-                        <h4>Perfect (100%) vs Nundo (0%)</h4>
-                        <div class="chart-placeholder bar-chart-horizontal">
-                            <div class="bar-h-container">
-                                <div class="bar-h" :style="{ width: `${stats_perfectNundo.perfectPerc || 1}%`, backgroundColor: '#e74c3c' }"></div>
-                                <span class="label">Perfect ({{ stats_perfectNundo.perfect }})</span>
-                            </div>
-                            <div class="bar-h-container">
-                                <div class="bar-h" :style="{ width: `${stats_perfectNundo.nundoPerc || 1}%`, backgroundColor: '#34495e' }"></div>
-                                <span class="label">Nundo ({{ stats_perfectNundo.nundo }})</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 3. Shiny Collection Rate (Donut Chart) -->
-                    <div class="stat-card card">
-                        <h4>Shiny Collection Rate</h4>
-                        <div class="chart-placeholder donut-chart-container">
-                            <div class="donut-chart" :style="{ background: `conic-gradient(#d4af37 0% ${stats_shinyRate.percent}%, var(--chart-track) ${stats_shinyRate.percent}% 100%)` }">
-                                <div class="donut-hole">
-                                    <span>{{ stats_shinyRate.percent }}%</span>
-                                    <small>{{ stats_shinyRate.shinyCount }} / {{ stats_shinyRate.totalCount }}</small>
+                <div class="row">
+                    <!-- 1. IV Distribution -->
+                    <div class="cell-12 cell-md-6 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header"><div class="text-bold h5 m-0">IV Distribution</div></div>
+                            <div class="card-content p-4">
+                                <div v-for="bucket in stats_ivDistribution" :key="bucket.label" class="mb-2">
+                                    <div class="d-flex flex-justify-between text-small mb-1">
+                                        <span class="text-bold">{{ bucket.label }}</span>
+                                        <span>{{ Math.round(bucket.height) }}%</span>
+                                    </div>
+                                    <div class="bg-lightGray w-100" style="height: 8px; border-radius: 4px; overflow: hidden;">
+                                        <div class="bg-cyan" :style="{ width: bucket.height + '%', height: '100%' }"></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 4. NEW: Elemental Type Breakdown -->
-                    <div class="stat-card card">
-                        <h4>Type Distribution</h4>
-                        <div class="type-distribution-grid">
-                            <div v-for="t in stats_typeDistribution" :key="t.name" class="type-dist-bar" :style="{ '--type-color': t.color }">
-                                <div class="type-header">
-                                    <span class="type-pill" :style="{ backgroundColor: t.color }">{{ t.name }}</span>
-                                    <span class="type-count">{{ t.count }} ({{ t.percent }}%)</span>
+                    <!-- 2. Perfect vs. Nundo Counts -->
+                    <div class="cell-12 cell-md-6 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header"><div class="text-bold h5 m-0">Perfect (100%) vs Nundo (0%)</div></div>
+                            <div class="card-content p-4">
+                                <div class="mb-3">
+                                    <div class="d-flex flex-justify-between text-small mb-1">
+                                        <span class="text-bold">Perfect (100%)</span>
+                                        <span>{{ stats_perfectNundo.perfect }}</span>
+                                    </div>
+                                    <div class="bg-lightGray w-100" style="height: 12px; border-radius: 6px; overflow: hidden;">
+                                        <div class="bg-red" :style="{ width: (stats_perfectNundo.perfectPerc || 1) + '%', height: '100%' }"></div>
+                                    </div>
                                 </div>
-                                <div class="type-bar-bg">
-                                    <div class="type-bar-fill" :style="{ width: t.percent + '%', backgroundColor: t.color }"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 5. NEW: PvP League Preparedness -->
-                    <div class="stat-card card">
-                        <h4>PvP League Preparedness</h4>
-                        <div class="pvp-stat-boxes">
-                            <div class="pvp-stat-box gl">
-                                <h5>Great League (≤1500)</h5>
-                                <div class="pvp-ranks-count">
-                                    <span><strong>Top 10:</strong> {{ stats_pvpPreparedness.glTop10 }}</span>
-                                    <span><strong>Top 50:</strong> {{ stats_pvpPreparedness.glTop50 }}</span>
-                                </div>
-                            </div>
-                            <div class="pvp-stat-box ul">
-                                <h5>Ultra League (≤2500)</h5>
-                                <div class="pvp-ranks-count">
-                                    <span><strong>Top 10:</strong> {{ stats_pvpPreparedness.ulTop10 }}</span>
-                                    <span><strong>Top 50:</strong> {{ stats_pvpPreparedness.ulTop50 }}</span>
-                                </div>
-                            </div>
-                            <div class="pvp-stat-box ml">
-                                <h5>Master League</h5>
-                                <div class="pvp-ranks-count">
-                                    <span><strong>Top 10:</strong> {{ stats_pvpPreparedness.mlTop10 }}</span>
-                                    <span><strong>Top 50:</strong> {{ stats_pvpPreparedness.mlTop50 }}</span>
+                                <div>
+                                    <div class="d-flex flex-justify-between text-small mb-1">
+                                        <span class="text-bold">Nundo (0%)</span>
+                                        <span>{{ stats_perfectNundo.nundo }}</span>
+                                    </div>
+                                    <div class="bg-lightGray w-100" style="height: 12px; border-radius: 6px; overflow: hidden;">
+                                        <div class="bg-darkGray" :style="{ width: (stats_perfectNundo.nundoPerc || 1) + '%', height: '100%' }"></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 6. NEW: Combat Powerhouses Showcase -->
-                    <div class="stat-card card">
-                        <h4>Top Combat Powerhouses</h4>
-                        <div class="powerhouse-list">
-                            <div v-for="p in stats_topPowerhouses" :key="p.id" class="powerhouse-row" @click="openPokemonModal(p)">
-                                <img :src="p.sprite" :alt="p.name" class="powerhouse-sprite" loading="lazy">
-                                <div class="powerhouse-details">
-                                    <strong>{{ p.nickname || p.name }}</strong>
-                                    <small>CP {{ p.cp }} | IV {{ getIvPercent(p) }}%</small>
+                    <!-- 3. Shiny Collection Rate -->
+                    <div class="cell-12 cell-md-6 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header"><div class="text-bold h5 m-0">Shiny Collection Rate</div></div>
+                            <div class="card-content p-4 d-flex flex-align-center gap-4">
+                                <div class="d-flex flex-align-center flex-justify-center" :style="{ width: '96px', height: '96px', borderRadius: '50%', background: `conic-gradient(#d4af37 0% ${stats_shinyRate.percent}%, #e5e7eb ${stats_shinyRate.percent}% 100%)`, flexShrink: 0 }">
+                                    <div class="bg-default d-flex flex-align-center flex-justify-center text-bold" style="width: 64px; height: 64px; border-radius: 50%;">
+                                        {{ stats_shinyRate.percent }}%
+                                    </div>
                                 </div>
-                                <span class="badge perfect-badge" v-if="getIvPercentAsNumber(p) === 100">100%</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 7. NEW: Resource Investment Estimator -->
-                    <div class="stat-card card">
-                        <h4>Resource Investment Estimates</h4>
-                        <div class="investment-summary">
-                            <div class="invest-item">
-                                <span class="invest-label">Top Candidates to Lvl 40</span>
-                                <div class="invest-value">
-                                    <span>✨ {{ stats_investmentEstimator.stardustTo40.toLocaleString() }} Stardust</span>
-                                    <span>🍬 {{ stats_investmentEstimator.candyTo40.toLocaleString() }} Candy</span>
-                                </div>
-                            </div>
-                            <div class="invest-item">
-                                <span class="invest-label">Top Candidates to Lvl 50</span>
-                                <div class="invest-value">
-                                    <span>✨ {{ stats_investmentEstimator.stardustTo50.toLocaleString() }} Stardust</span>
-                                    <span>🍬 {{ stats_investmentEstimator.xlCandyTo50.toLocaleString() }} XL Candy</span>
+                                <div>
+                                    <div class="h4 text-bold m-0">{{ stats_shinyRate.shinyCount }} / {{ stats_shinyRate.totalCount }}</div>
+                                    <div class="text-small fg-gray">Shiny Pokémon in storage</div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 8. Lucky Pokémon Percentage (Gauge/Pie Chart) -->
-                    <div class="stat-card card">
-                        <h4>Lucky Pokémon Rate</h4>
-                        <div class="chart-placeholder pie-chart-container">
-                            <div class="pie-chart" :style="{ background: `conic-gradient(#FFD700 0% ${stats_luckyRate.percent}%, var(--chart-track) ${stats_luckyRate.percent}% 100%)` }"></div>
-                            <div class="pie-legend legend-lucky">
-                                <span>Lucky ({{ stats_luckyRate.luckyCount }})</span>
-                                <span>Not Lucky ({{ stats_luckyRate.tradedCount - stats_luckyRate.luckyCount }})</span>
+                    <!-- 4. Type Distribution -->
+                    <div class="cell-12 cell-md-6 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header"><div class="text-bold h5 m-0">Type Distribution</div></div>
+                            <div class="card-content p-4">
+                                <div v-for="t in stats_typeDistribution" :key="t.name" class="mb-2">
+                                    <div class="d-flex flex-justify-between text-small mb-1">
+                                        <span class="px-2 py-0 fg-white text-bold" :style="{ backgroundColor: t.color, borderRadius: '3px' }">{{ t.name }}</span>
+                                        <span>{{ t.count }} ({{ t.percent }}%)</span>
+                                    </div>
+                                    <div class="bg-lightGray w-100" style="height: 6px; border-radius: 3px; overflow: hidden;">
+                                        <div :style="{ width: t.percent + '%', height: '100%', backgroundColor: t.color }"></div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 9. Legendary & Mythical Ratio (Pie Chart) -->
-                    <div class="stat-card card">
-                        <h4>Legendary & Mythical Ratio</h4>
-                        <div class="chart-placeholder pie-chart-container">
-                            <div class="pie-chart" :style="{ background: `conic-gradient(#8E44AD 0% ${stats_legendaryRatio.percent}%, var(--chart-track) ${stats_legendaryRatio.percent}% 100%)` }"></div>
-                            <div class="pie-legend legend-legendary">
-                                <span>Lgnd/Mythic ({{ stats_legendaryRatio.legendaryMythicalCount }})</span>
-                                <span>Regular ({{ stats_legendaryRatio.totalCount - stats_legendaryRatio.legendaryMythicalCount }})</span>
+                    <!-- 5. PvP League Preparedness -->
+                    <div class="cell-12 cell-md-6 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header"><div class="text-bold h5 m-0">PvP League Preparedness</div></div>
+                            <div class="card-content p-4">
+                                <div class="row">
+                                    <div class="cell-12 cell-sm-4 mb-2">
+                                        <div class="p-3 border bd-default text-center">
+                                            <div class="text-bold text-small fg-blue mb-1">Great (≤1500)</div>
+                                            <div class="text-small">Top 10: <strong>{{ stats_pvpPreparedness.glTop10 }}</strong></div>
+                                            <div class="text-small">Top 50: <strong>{{ stats_pvpPreparedness.glTop50 }}</strong></div>
+                                        </div>
+                                    </div>
+                                    <div class="cell-12 cell-sm-4 mb-2">
+                                        <div class="p-3 border bd-default text-center">
+                                            <div class="text-bold text-small fg-amber mb-1">Ultra (≤2500)</div>
+                                            <div class="text-small">Top 10: <strong>{{ stats_pvpPreparedness.ulTop10 }}</strong></div>
+                                            <div class="text-small">Top 50: <strong>{{ stats_pvpPreparedness.ulTop50 }}</strong></div>
+                                        </div>
+                                    </div>
+                                    <div class="cell-12 cell-sm-4 mb-2">
+                                        <div class="p-3 border bd-default text-center">
+                                            <div class="text-bold text-small fg-violet mb-1">Master</div>
+                                            <div class="text-small">Top 10: <strong>{{ stats_pvpPreparedness.mlTop10 }}</strong></div>
+                                            <div class="text-small">Top 50: <strong>{{ stats_pvpPreparedness.mlTop50 }}</strong></div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 10. CP Distribution (Histogram) -->
-                    <div class="stat-card card">
-                        <h4>CP Distribution</h4>
-                        <div class="chart-placeholder bar-chart">
-                            <div v-for="bucket in stats_cpDistribution" class="bar" :style="{ height: `${bucket.height}%`, backgroundColor: '#2ecc71' }"><span class="label">{{ bucket.label }}</span></div>
-                        </div>
-                    </div>
-
-                    <!-- 11. Pokémon by Capture Year (Bar Chart) -->
-                    <div class="stat-card card">
-                        <h4>Pokémon by Capture Year</h4>
-                        <div class="chart-placeholder bar-chart">
-                            <div v-for="year in stats_captureByYear" class="bar" :style="{ height: `${year.height}%`, backgroundColor: '#9b59b6' }"><span class="label">{{ year.label }}</span></div>
-                        </div>
-                    </div>
-
-                    <!-- 12. Top 10 Most Common Species (Horizontal Bar Chart) -->
-                    <div class="stat-card card">
-                        <h4>Most Common Pokémon</h4>
-                        <div class="chart-placeholder bar-chart-horizontal">
-                            <div v-for="p in stats_mostCommon" class="bar-h-container">
-                                <div class="bar-h" :style="{ width: `${p.width || 1}%` }"></div>
-                                <span class="label">{{ p.name }} ({{p.count}})</span>
+                    <!-- 6. Top Combat Powerhouses -->
+                    <div class="cell-12 cell-md-6 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header"><div class="text-bold h5 m-0">Top Combat Powerhouses</div></div>
+                            <div class="card-content p-0">
+                                <table class="table striped row-hover compact m-0">
+                                    <tbody>
+                                        <tr v-for="p in stats_topPowerhouses" :key="p.id" class="c-pointer" @click="openPokemonModal(p)">
+                                            <td style="width: 44px;"><img :src="p.sprite" :alt="p.name" style="width: 32px; height: 32px; object-fit: contain;" loading="lazy"></td>
+                                            <td class="text-bold">{{ p.nickname || p.name }}</td>
+                                            <td class="text-right text-small">CP {{ p.cp }} | {{ getIvPercent(p) }}%</td>
+                                            <td class="text-right" style="width: 56px;"><span v-if="getIvPercentAsNumber(p) === 100" class="px-2 py-0 text-small bg-red fg-white" style="border-radius: 3px;">100%</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 13. Pokémon by Acquisition Type (Pie Chart) -->
-                    <div class="stat-card card">
-                        <h4>Acquisition Type</h4>
-                        <div class="chart-placeholder pie-chart-container">
-                            <div class="pie-chart" :style="{ background: `conic-gradient(#2ecc71 0% ${stats_acquisitionType.wildEnd}%, #3498db ${stats_acquisitionType.wildEnd}% ${stats_acquisitionType.hatchedEnd}%, #e74c3c ${stats_acquisitionType.hatchedEnd}% ${stats_acquisitionType.raidEnd}%, #9b59b6 ${stats_acquisitionType.raidEnd}% 100%)` }"></div>
-                            <div class="pie-legend legend-acq">
-                                <span>Wild ({{ stats_acquisitionType.wild }})</span>
-                                <span>Hatched ({{ stats_acquisitionType.hatched }})</span>
-                                <span>Raid ({{ stats_acquisitionType.raid }})</span>
-                                <span>Trade ({{ stats_acquisitionType.trade }})</span>
+                    <!-- 7. Resource Investment Estimates -->
+                    <div class="cell-12 cell-md-6 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header"><div class="text-bold h5 m-0">Resource Investment Estimates</div></div>
+                            <div class="card-content p-0">
+                                <table class="table striped compact m-0">
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-bold">Top Candidates to Lvl 40</td>
+                                            <td class="text-right text-small">✨ {{ stats_investmentEstimator.stardustTo40.toLocaleString() }} Stardust · 🍬 {{ stats_investmentEstimator.candyTo40.toLocaleString() }} Candy</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-bold">Top Candidates to Lvl 50</td>
+                                            <td class="text-right text-small">✨ {{ stats_investmentEstimator.stardustTo50.toLocaleString() }} Stardust · 🍬 {{ stats_investmentEstimator.xlCandyTo50.toLocaleString() }} XL</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 14. Mega Evolution History (Icon Grid) -->
-                    <div class="stat-card card">
-                        <h4>Mega-Evolved Species ({{ stats_megaEvolvedList.length }})</h4>
-                        <div class="chart-placeholder icon-grid-container">
-                            <div class="mega-icon-grid">
-                                <div v-for="p in stats_megaEvolvedList" :key="p.id" class="mega-icon">
-                                    <img :src="p.sprite" :alt="`Pokemon ID ${p.id}`" loading="lazy">
+                    <!-- 8. Lucky Pokémon Rate -->
+                    <div class="cell-12 cell-md-6 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header"><div class="text-bold h5 m-0">Lucky Pokémon Rate</div></div>
+                            <div class="card-content p-4 d-flex flex-align-center gap-4">
+                                <div :style="{ width: '80px', height: '80px', borderRadius: '50%', background: `conic-gradient(#FFD700 0% ${stats_luckyRate.percent}%, #e5e7eb ${stats_luckyRate.percent}% 100%)`, flexShrink: 0 }"></div>
+                                <div class="d-flex flex-column gap-1">
+                                    <span class="px-2 py-1 text-small bg-yellow fg-dark" style="border-radius: 4px;">Lucky ({{ stats_luckyRate.luckyCount }})</span>
+                                    <span class="px-2 py-1 text-small bg-lightGray fg-dark" style="border-radius: 4px;">Not Lucky ({{ stats_luckyRate.tradedCount - stats_luckyRate.luckyCount }})</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 9. Legendary & Mythical Ratio -->
+                    <div class="cell-12 cell-md-6 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header"><div class="text-bold h5 m-0">Legendary & Mythical Ratio</div></div>
+                            <div class="card-content p-4 d-flex flex-align-center gap-4">
+                                <div :style="{ width: '80px', height: '80px', borderRadius: '50%', background: `conic-gradient(#8E44AD 0% ${stats_legendaryRatio.percent}%, #e5e7eb ${stats_legendaryRatio.percent}% 100%)`, flexShrink: 0 }"></div>
+                                <div class="d-flex flex-column gap-1">
+                                    <span class="px-2 py-1 text-small bg-violet fg-white" style="border-radius: 4px;">Lgnd/Mythic ({{ stats_legendaryRatio.legendaryMythicalCount }})</span>
+                                    <span class="px-2 py-1 text-small bg-lightGray fg-dark" style="border-radius: 4px;">Regular ({{ stats_legendaryRatio.totalCount - stats_legendaryRatio.legendaryMythicalCount }})</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 10. CP Distribution -->
+                    <div class="cell-12 cell-md-6 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header"><div class="text-bold h5 m-0">CP Distribution</div></div>
+                            <div class="card-content p-4">
+                                <div v-for="bucket in stats_cpDistribution" :key="bucket.label" class="mb-2">
+                                    <div class="d-flex flex-justify-between text-small mb-1">
+                                        <span class="text-bold">{{ bucket.label }}</span>
+                                        <span>{{ Math.round(bucket.height) }}%</span>
+                                    </div>
+                                    <div class="bg-lightGray w-100" style="height: 8px; border-radius: 4px; overflow: hidden;">
+                                        <div class="bg-green" :style="{ width: bucket.height + '%', height: '100%' }"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 11. Pokémon by Capture Year -->
+                    <div class="cell-12 cell-md-6 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header"><div class="text-bold h5 m-0">Pokémon by Capture Year</div></div>
+                            <div class="card-content p-4">
+                                <div v-for="year in stats_captureByYear" :key="year.label" class="mb-2">
+                                    <div class="d-flex flex-justify-between text-small mb-1">
+                                        <span class="text-bold">{{ year.label }}</span>
+                                        <span>{{ Math.round(year.height) }}%</span>
+                                    </div>
+                                    <div class="bg-lightGray w-100" style="height: 8px; border-radius: 4px; overflow: hidden;">
+                                        <div class="bg-violet" :style="{ width: year.height + '%', height: '100%' }"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 12. Most Common Pokémon -->
+                    <div class="cell-12 cell-md-6 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header"><div class="text-bold h5 m-0">Most Common Pokémon</div></div>
+                            <div class="card-content p-4">
+                                <div v-for="p in stats_mostCommon" :key="p.name" class="mb-2">
+                                    <div class="d-flex flex-justify-between text-small mb-1">
+                                        <span class="text-bold">{{ p.name }}</span>
+                                        <span>{{ p.count }}</span>
+                                    </div>
+                                    <div class="bg-lightGray w-100" style="height: 8px; border-radius: 4px; overflow: hidden;">
+                                        <div class="bg-orange" :style="{ width: (p.width || 1) + '%', height: '100%' }"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 13. Acquisition Type -->
+                    <div class="cell-12 cell-md-6 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header"><div class="text-bold h5 m-0">Acquisition Type</div></div>
+                            <div class="card-content p-4 d-flex flex-align-center gap-4">
+                                <div :style="{ width: '80px', height: '80px', borderRadius: '50%', background: `conic-gradient(#2ecc71 0% ${stats_acquisitionType.wildEnd}%, #3498db ${stats_acquisitionType.wildEnd}% ${stats_acquisitionType.hatchedEnd}%, #e74c3c ${stats_acquisitionType.hatchedEnd}% ${stats_acquisitionType.raidEnd}%, #9b59b6 ${stats_acquisitionType.raidEnd}% 100%)`, flexShrink: 0 }"></div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 text-small bg-green fg-white" style="border-radius: 4px;">Wild ({{ stats_acquisitionType.wild }})</span>
+                                    <span class="px-2 py-1 text-small bg-blue fg-white" style="border-radius: 4px;">Hatched ({{ stats_acquisitionType.hatched }})</span>
+                                    <span class="px-2 py-1 text-small bg-red fg-white" style="border-radius: 4px;">Raid ({{ stats_acquisitionType.raid }})</span>
+                                    <span class="px-2 py-1 text-small bg-violet fg-white" style="border-radius: 4px;">Trade ({{ stats_acquisitionType.trade }})</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 14. Mega-Evolved Species -->
+                    <div class="cell-12 cell-md-6 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header"><div class="text-bold h5 m-0">Mega-Evolved Species ({{ stats_megaEvolvedList.length }})</div></div>
+                            <div class="card-content p-4">
+                                <div class="d-flex flex-wrap gap-2">
+                                    <div v-for="p in stats_megaEvolvedList" :key="p.id" class="p-1 border bd-default">
+                                        <img :src="p.sprite" :alt="`Pokemon ID ${p.id}`" style="width: 40px; height: 40px; object-fit: contain;" loading="lazy">
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -680,59 +794,56 @@
                 </div>
             </section>
 
-            <!-- Tools Tab (Redesigned Command Hub) -->
+            <!-- Tools Tab -->
             <section id="tools-section" v-show="activeTab === 'tools'">
-                <div class="tools-hub-grid">
+                <div class="row">
                     <!-- Tool 1: Pokemon Cleanup -->
-                    <div class="tool-hub-card card">
-                        <div class="tool-card-header">
-                            <div class="tool-icon">🧹</div>
-                            <div class="tool-titles">
-                                <h3>Pokémon Cleanup</h3>
-                                <span class="tool-badge badge-dup" v-if="duplicateCount > 0">{{ duplicateCount }} Duplicate Groups</span>
+                    <div class="cell-12 cell-md-4 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header d-flex flex-justify-between flex-align-center">
+                                <div class="text-bold h5 m-0">🧹 Pokémon Cleanup</div>
+                                <span v-if="duplicateCount > 0" class="px-2 py-1 text-small bg-amber fg-dark" style="border-radius: 4px;">{{ duplicateCount }} Duplicate Groups</span>
                             </div>
-                        </div>
-                        <p class="tool-description">
-                            Scan your storage for duplicate Pokémon species, forms, and costumes. Compare IVs and easily manage transfers.
-                        </p>
-                        <div class="tool-card-actions">
-                            <button class="btn-primary" @click="openCleanupModal()">Launch Cleanup</button>
-                            <button class="btn-secondary" @click="copyDuplicatesTrashString()" title="Copy search string for duplicate species">Copy Duplicates String</button>
+                            <div class="card-content p-4">
+                                <p class="m-0 fg-gray">Scan your storage for duplicate Pokémon species, forms, and costumes. Compare IVs and easily manage transfers.</p>
+                            </div>
+                            <div class="card-footer d-flex flex-wrap gap-2">
+                                <button type="button" class="button primary" @click="openCleanupModal()">Launch Cleanup</button>
+                                <button type="button" class="button outline" @click="copyDuplicatesTrashString()" title="Copy search string for duplicate species">Copy Duplicates String</button>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Tool 2: Trash String Generator -->
-                    <div class="tool-hub-card card">
-                        <div class="tool-card-header">
-                            <div class="tool-icon">🗑️</div>
-                            <div class="tool-titles">
-                                <h3>Trash String Generator</h3>
-                                <span class="tool-badge badge-active">Search Rules</span>
+                    <div class="cell-12 cell-md-4 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header d-flex flex-justify-between flex-align-center">
+                                <div class="text-bold h5 m-0">🗑️ Trash String Generator</div>
+                                <span class="px-2 py-1 text-small bg-green fg-white" style="border-radius: 4px;">Search Rules</span>
                             </div>
-                        </div>
-                        <p class="tool-description">
-                            Generate precise Pokémon GO search strings to select non-essential Pokémon for mass transfer based on custom keep rules.
-                        </p>
-                        <div class="tool-card-actions">
-                            <button class="btn-primary" @click="showTrashModal = true">Configure Rules</button>
-                            <button class="btn-secondary" @click="applyTrashPreset('strict')">Quick Strict Preset</button>
+                            <div class="card-content p-4">
+                                <p class="m-0 fg-gray">Generate precise Pokémon GO search strings to select non-essential Pokémon for mass transfer based on custom keep rules.</p>
+                            </div>
+                            <div class="card-footer d-flex flex-wrap gap-2">
+                                <button type="button" class="button primary" @click="showTrashModal = true">Configure Rules</button>
+                                <button type="button" class="button outline" @click="applyTrashPreset('strict')">Quick Strict Preset</button>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Tool 3: Raid Team Builder -->
-                    <div class="tool-hub-card card">
-                        <div class="tool-card-header">
-                            <div class="tool-icon">⚔️</div>
-                            <div class="tool-titles">
-                                <h3>Raid Team Builder</h3>
-                                <span class="tool-badge badge-raid">{{ raidBosses.length }} Raid Bosses</span>
+                    <div class="cell-12 cell-md-4 mb-4">
+                        <div class="card w-100 h-100 m-0">
+                            <div class="card-header d-flex flex-justify-between flex-align-center">
+                                <div class="text-bold h5 m-0">⚔️ Raid Team Builder</div>
+                                <span class="px-2 py-1 text-small bg-red fg-white" style="border-radius: 4px;">{{ raidBosses.length }} Raid Bosses</span>
                             </div>
-                        </div>
-                        <p class="tool-description">
-                            Calculate optimal counter teams from your Pokémon storage against current Raid Bosses, Max Battles, or custom enemies.
-                        </p>
-                        <div class="tool-card-actions">
-                            <button class="btn-primary" @click="openTeamBuilderModal()">Open Team Builder</button>
+                            <div class="card-content p-4">
+                                <p class="m-0 fg-gray">Calculate optimal counter teams from your Pokémon storage against current Raid Bosses, Max Battles, or custom enemies.</p>
+                            </div>
+                            <div class="card-footer d-flex flex-wrap gap-2">
+                                <button type="button" class="button primary" @click="openTeamBuilderModal()">Open Team Builder</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1001,12 +1112,14 @@
         </div>
         
         <!-- PvP Progress Bar -->
-        <div id="pvp-progress-container" class="floating-footer-progress">
-            <div id="pvp-progress-bar" class="progress-bar"></div>
+        <div id="pvp-progress-container" class="pos-fixed w-100 z-top bg-lightGray" style="bottom: 0; left: 0; height: 4px;">
+            <div id="pvp-progress-bar" class="bg-cyan" style="height: 100%; width: 0%;"></div>
         </div>
 
         <!-- Scroll to Top Button -->
-        <button id="scroll-to-top-btn" :class="{ visible: showScrollTop }" @click="scrollToTop">↑</button>
+        <button type="button" id="scroll-to-top-btn" class="button cycle primary pos-fixed z-top" :class="{ 'd-none': !showScrollTop }" style="bottom: 24px; right: 24px;" @click="scrollToTop" aria-label="Scroll to top">
+            <span class="mif-arrow-up"></span>
+        </button>
 
     </div> <!-- Close #app -->
 
