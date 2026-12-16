@@ -5,112 +5,127 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const renderCronStatus = (cronData) => {
         if (!cronData) {
-            cronSummaryCard.innerHTML = '<p>Cron status is not available.</p>';
+            cronSummaryCard.innerHTML = '<div class="remark warning">Cron status is not available.</div>';
             return;
         }
 
-        let statusClass = 'not-run';
+        let badgeClass = 'bg-gray fg-white';
         let statusText = cronData.status;
         if (cronData.status.startsWith('Success')) {
-            statusClass = 'success';
+            badgeClass = 'bg-green fg-white';
             statusText = `✅ ${cronData.status}`;
         } else if (cronData.status === 'Failed') {
-            statusClass = 'failed';
+            badgeClass = 'bg-red fg-white';
             statusText = '❌ Failed';
         } else if (cronData.status === 'Running') {
-            statusClass = 'running';
+            badgeClass = 'bg-cyan fg-white';
             statusText = '🏃 Running';
         }
 
         cronSummaryCard.innerHTML = `
-            <div class="cron-status ${statusClass}">${statusText}</div>
-            <div class="cron-details">
-                <p><strong>Last Run:</strong> ${cronData.lastRun ? new Date(cronData.lastRun).toLocaleString() : 'N/A'}</p>
-                <p>Next scheduled run is at the top of the hour.</p>
+            <div class="card w-100 p-4 text-center">
+                <div class="mb-3">
+                    <span class="d-inline-block px-4 py-2 text-bold ${badgeClass}">${statusText}</span>
+                </div>
+                <p class="m-1"><strong>Last Run:</strong> ${cronData.lastRun ? new Date(cronData.lastRun).toLocaleString() : 'N/A'}</p>
+                <p class="m-1 fg-gray">Next scheduled run is at the top of the hour.</p>
             </div>
         `;
     };
 
     const renderFileStatus = (data) => {
-        container.innerHTML = ''; // Clear loading message
+        container.innerHTML = '';
 
         for (const [key, value] of Object.entries(data)) {
-            if (key === 'cron' || key === 'raidboss') continue; // Skip cron and raidboss data here
+            if (key === 'cron' || key === 'raidboss') continue;
 
             const card = document.createElement('div');
-            card.className = 'health-card';
+            card.className = 'card w-100 mb-4';
 
-            const title = document.createElement('h2');
-            title.textContent = value.file || key;
-            card.appendChild(title);
+            const header = document.createElement('div');
+            header.className = 'card-header';
+            header.innerHTML = `<div class="text-bold h5 m-0">${value.file || key}</div>`;
+            card.appendChild(header);
+
+            const content = document.createElement('div');
+            content.className = 'card-content p-0';
+
+            const tableWrap = document.createElement('div');
+            tableWrap.className = 'overflow-x-auto';
 
             const table = document.createElement('table');
-            table.className = 'hash-table';
+            table.className = 'table striped row-border m-0';
 
             let statusText = '';
             let statusClass = '';
 
-            // Special handling for Max Battles (no hashes)
             if (key === 'max_battles') {
                 if (value.status === 'Success') {
                     statusText = '✅ Updated Successfully';
-                    statusClass = 'status-ok';
+                    statusClass = 'fg-green text-bold';
                 } else if (value.status === 'Failed') {
                     statusText = '❌ Update Failed';
-                    statusClass = 'status-mismatch';
+                    statusClass = 'fg-red text-bold';
                 } else {
                     statusText = value.status || 'Unknown';
-                    statusClass = 'status-missing';
+                    statusClass = 'fg-amber text-bold';
                 }
 
                 table.innerHTML = `
-                    <tr>
-                        <td><strong>Status</strong></td>
-                        <td class="${statusClass}"><strong>${statusText}</strong></td>
-                    </tr>
-                    <tr>
-                        <td>Last Checked</td>
-                        <td>${value.lastChecked ? new Date(value.lastChecked).toLocaleString() : 'N/A'}</td>
-                    </tr>
+                    <tbody>
+                        <tr>
+                            <td><strong>Status</strong></td>
+                            <td class="${statusClass}">${statusText}</td>
+                        </tr>
+                        <tr>
+                            <td>Last Checked</td>
+                            <td>${value.lastChecked ? new Date(value.lastChecked).toLocaleString() : 'N/A'}</td>
+                        </tr>
+                    </tbody>
                 `;
             } else {
-                // Standard Hash Comparison
                 if (!value.localHash) {
                     statusText = '⚠️ Local file not found';
-                    statusClass = 'status-missing';
+                    statusClass = 'fg-amber text-bold';
                 } else if (value.remoteHash && value.localHash.toLowerCase() === value.remoteHash.toLowerCase()) {
                     statusText = '✅ Hashes match';
-                    statusClass = 'status-ok';
+                    statusClass = 'fg-green text-bold';
                 } else {
                     statusText = '❌ Hashes do not match';
-                    statusClass = 'status-mismatch';
+                    statusClass = 'fg-red text-bold';
                 }
 
                 table.innerHTML = `
-                    <tr>
-                        <th>Source</th>
-                        <th>Hash</th>
-                    </tr>
-                    <tr>
-                        <td>Remote</td>
-                        <td>${value.remoteHash || 'N/A'}</td>
-                    </tr>
-                    <tr>
-                        <td>Local</td>
-                        <td>${value.localHash || 'N/A'}</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Status</strong></td>
-                        <td class="${statusClass}"><strong>${statusText}</strong></td>
-                    </tr>
-                     <tr>
-                        <td>Last Checked</td>
-                        <td>${value.lastChecked ? new Date(value.lastChecked).toLocaleString() : 'N/A'}</td>
-                    </tr>
+                    <thead>
+                        <tr>
+                            <th>Source</th>
+                            <th>Hash</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Remote</td>
+                            <td><code class="text-break">${value.remoteHash || 'N/A'}</code></td>
+                        </tr>
+                        <tr>
+                            <td>Local</td>
+                            <td><code class="text-break">${value.localHash || 'N/A'}</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Status</strong></td>
+                            <td class="${statusClass}">${statusText}</td>
+                        </tr>
+                        <tr>
+                            <td>Last Checked</td>
+                            <td>${value.lastChecked ? new Date(value.lastChecked).toLocaleString() : 'N/A'}</td>
+                        </tr>
+                    </tbody>
                 `;
             }
 
-            card.appendChild(table);
+            tableWrap.appendChild(table);
+            content.appendChild(tableWrap);
+            card.appendChild(content);
             container.appendChild(card);
         }
     };
@@ -127,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
             renderFileStatus(data);
         })
         .catch(error => {
-            container.innerHTML = `<p style="color: red;">Failed to load health check data: ${error.message}</p>`;
+            container.innerHTML = `<div class="remark alert">Failed to load health check data: ${error.message}</div>`;
             cronSummaryCard.innerHTML = '';
             console.error('Error fetching health check data:', error);
         });
