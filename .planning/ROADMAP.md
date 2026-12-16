@@ -78,7 +78,11 @@ Plans:
   1. Summary stats, search input, filter/sort controls, and view toggles in `public/private.html` use pure Metro UI v5 controls bound to `public/scripts/private-vue.ts`.
   2. Pokémon inventory cards display CP, IVs, shiny/shadow/costume/lucky indicators, and type tags using only Metro UI v5 utility/component classes.
   3. Navigation between Pokémon storage, PvP rankings, Raid counters, and Pokédex/checklist views uses Metro UI v5 tabs/navigation without breaking Vue state.
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 04-01: Migrate private.html core activeTab sections and floating controls to Metro UI v5
+- [ ] 04-02: Migrate private-vue.ts GridComponent, badges, and type backgrounds to Metro UI v5
 
 ### Phase 5: Private Dashboard Modals, PvP & Preferences
 **Goal**: Migrate all interactive dialogs, PvP rank tables, user preference controls, and toast notifications in `public/private.html` to pure Metro UI v5.
@@ -114,6 +118,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 1. Metro UI v5 Foundation, CSP & Shared Navigation Shell | 2/2 | Complete | 2026-12-16 |
 | 2. Auth & Health Check Pages | 2/2 | Complete | 2026-12-16 |
 | 3. Public Dashboard Migration | 2/2 | Complete | 2026-12-16 |
-| 4. Private Dashboard Core & Inventory | 0/TBD | Not started | - |
+| 4. Private Dashboard Core & Inventory | 0/2 | Planned | - |
 | 5. Private Dashboard Modals, PvP & Preferences | 0/TBD | Not started | - |
 | 6. Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup | 0/TBD | Not started | - |
