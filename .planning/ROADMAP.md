@@ -62,7 +62,11 @@ Plans:
   1. Global leaderboards (Strongest, Rarest, Recent) render cleanly in Metro UI v5 tabs, cards/grids, and badges.
   2. Clicking a player opens a Metro UI v5 dialog/panel displaying their public Pokémon entries without custom CSS.
   3. Live events, Raid Bosses, and Max Battles render using Metro UI v5 layout, card, and badge components.
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 03-01: Migrate index.html, rankings.ts, and public.ts to Metro UI v5
+- [ ] 03-02: Migrate events.ts compact list, chronological modal table, and detail modal to Metro UI v5
 
 ### Phase 4: Private Dashboard Core & Inventory
 **Goal**: Migrate the `public/private.html` shell, toolbar, filter/sort controls, view tabs, and Pokémon inventory cards to pure Metro UI v5 while keeping Vue 3 reactivity intact.
@@ -109,7 +113,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 |-------|----------------|--------|-----------|
 | 1. Metro UI v5 Foundation, CSP & Shared Navigation Shell | 2/2 | Complete | 2026-12-16 |
 | 2. Auth & Health Check Pages | 2/2 | Complete | 2026-12-16 |
-| 3. Public Dashboard Migration | 0/TBD | Not started | - |
+| 3. Public Dashboard Migration | 0/2 | Planned | - |
 | 4. Private Dashboard Core & Inventory | 0/TBD | Not started | - |
 | 5. Private Dashboard Modals, PvP & Preferences | 0/TBD | Not started | - |
 | 6. Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup | 0/TBD | Not started | - |
