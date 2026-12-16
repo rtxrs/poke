@@ -16,9 +16,9 @@ Requirements for the Metro UI v5 frontend migration. Each maps to a roadmap phas
 
 ### Auth & Health Pages
 
-- [ ] **AUTH-01**: `public/login.html` renders with pure Metro UI v5 form controls, buttons, and alerts while preserving `/auth/login`.
-- [ ] **AUTH-02**: `public/register.html` renders with pure Metro UI v5 form controls and validation feedback while preserving `/auth/register`.
-- [ ] **AUTH-03**: `public/health-check.html` renders with pure Metro UI v5 cards, badges, and tables while preserving `public/scripts/health-check.ts`.
+- [x] **AUTH-01**: `public/login.html` renders with pure Metro UI v5 form controls, buttons, and alerts while preserving `/auth/login`.
+- [x] **AUTH-02**: `public/register.html` renders with pure Metro UI v5 form controls and validation feedback while preserving `/auth/register`.
+- [x] **AUTH-03**: `public/health-check.html` renders with pure Metro UI v5 cards, badges, and tables while preserving `public/scripts/health-check.ts`.
 
 ### Public Dashboard
 
@@ -71,9 +71,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FND-02 | Phase 1 | Complete |
 | FND-03 | Phase 1 | Complete |
 | FND-04 | Phase 1 | Complete |
-| AUTH-01 | Phase 2 | Pending |
-| AUTH-02 | Phase 2 | Pending |
-| AUTH-03 | Phase 2 | Pending |
+| AUTH-01 | Phase 2 | Complete |
+| AUTH-02 | Phase 2 | Complete |
+| AUTH-03 | Phase 2 | Complete |
 | PUB-01 | Phase 3 | Pending |
 | PUB-02 | Phase 3 | Pending |
 | PUB-03 | Phase 3 | Pending |

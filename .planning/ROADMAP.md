@@ -11,7 +11,7 @@ This 6-phase vertical-slice roadmap migrates the entire `poke` multi-page fronte
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
 - [x] **Phase 1: Metro UI v5 Foundation, CSP & Shared Navigation Shell** - Configure Express CSP for `cdn.metroui.org.ua`, OS auto-detect + theme switcher, Vite build inputs, and Metro UI header/subheader partials
-- [ ] **Phase 2: Auth & Health Check Pages** - Migrate `login.html`, `register.html`, and `health-check.html` to pure Metro UI v5 components
+- [x] **Phase 2: Auth & Health Check Pages** - Migrate `login.html`, `register.html`, and `health-check.html` to pure Metro UI v5 components
 - [ ] **Phase 3: Public Dashboard Migration** - Migrate `index.html` global leaderboards, player detail modals, and live events/raids/max battles to pure Metro UI v5
 - [ ] **Phase 4: Private Dashboard Core & Inventory** - Migrate `private.html` shell, search/filter controls, tabs, and Pokémon inventory cards to pure Metro UI v5
 - [ ] **Phase 5: Private Dashboard Modals, PvP & Preferences** - Migrate detail dialogs, PvP rank tables, user preferences switches, and action toasts in `private.html`
@@ -49,8 +49,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: Migrate login.html, login.ts, and register.html to Metro UI v5
-- [ ] 02-02: Migrate health-check.html and health-check.ts to Metro UI v5
+- [x] 02-01: Migrate login.html, login.ts, and register.html to Metro UI v5
+- [x] 02-02: Migrate health-check.html and health-check.ts to Metro UI v5
 
 ### Phase 3: Public Dashboard Migration
 **Goal**: Migrate `public/index.html` and its DOM-rendering scripts (`public.ts`, `events.ts`, `rankings.ts`) to pure Metro UI v5 components.
@@ -108,7 +108,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Metro UI v5 Foundation, CSP & Shared Navigation Shell | 2/2 | Complete | 2026-12-16 |
-| 2. Auth & Health Check Pages | 0/2 | Planned | - |
+| 2. Auth & Health Check Pages | 2/2 | Complete | 2026-12-16 |
 | 3. Public Dashboard Migration | 0/TBD | Not started | - |
 | 4. Private Dashboard Core & Inventory | 0/TBD | Not started | - |
 | 5. Private Dashboard Modals, PvP & Preferences | 0/TBD | Not started | - |
