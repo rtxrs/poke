@@ -14,7 +14,7 @@ This 6-phase vertical-slice roadmap migrates the entire `poke` multi-page fronte
 - [x] **Phase 2: Auth & Health Check Pages** - Migrate `login.html`, `register.html`, and `health-check.html` to pure Metro UI v5 components
 - [x] **Phase 3: Public Dashboard Migration** - Migrate `index.html` global leaderboards, player detail modals, and live events/raids/max battles to pure Metro UI v5
 - [x] **Phase 4: Private Dashboard Core & Inventory** - Migrate `private.html` shell, search/filter controls, tabs, and Pokémon inventory cards to pure Metro UI v5
-- [ ] **Phase 5: Private Dashboard Modals, PvP & Preferences** - Migrate detail dialogs, PvP rank tables, user preferences switches, and action toasts in `private.html`
+- [x] **Phase 5: Private Dashboard Modals, PvP & Preferences** - Migrate detail dialogs, PvP rank tables, user preferences switches, and action toasts in `private.html`
 - [ ] **Phase 6: Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup** - Delete all 10 custom CSS files, remove Tailwind/DaisyUI and `src/App.vue`, and verify clean `pnpm build` and `pnpm test`
 
 ## Phase Details
@@ -97,8 +97,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 05-01: Remove legacy CSS links and migrate all 5 modals in private.html to Metro UI v5
-- [ ] 05-02: Wire Metro.dialog.create(), Metro.toast.create(), and boss selectors in private-vue.ts
+- [x] 05-01: Remove legacy CSS links and migrate all 5 modals in private.html to Metro UI v5
+- [x] 05-02: Wire Metro.dialog.create(), Metro.toast.create(), and boss selectors in private-vue.ts
 
 ### Phase 6: Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup
 **Goal**: Remove all 10 legacy custom CSS files, uninstall Tailwind/DaisyUI, delete `src/App.vue`, and verify clean TypeScript/Vite builds and Vitest unit tests.
@@ -123,5 +123,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 2. Auth & Health Check Pages | 2/2 | Complete | 2026-12-16 |
 | 3. Public Dashboard Migration | 2/2 | Complete | 2026-12-16 |
 | 4. Private Dashboard Core & Inventory | 2/2 | Complete | 2026-12-16 |
-| 5. Private Dashboard Modals, PvP & Preferences | 0/2 | Planned | - |
+| 5. Private Dashboard Modals, PvP & Preferences | 2/2 | Complete | 2026-12-16 |
 | 6. Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup | 0/TBD | Not started | - |

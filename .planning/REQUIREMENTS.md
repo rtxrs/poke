@@ -34,9 +34,9 @@ Requirements for the Metro UI v5 frontend migration. Each maps to a roadmap phas
 
 ### Private Dashboard — Modals, PvP & Preferences
 
-- [ ] **PMOD-01**: Pokémon detail dialogs (moves, IV breakdown, PvP league ranks from `public/scripts/pvp-worker.ts`, counters) render with pure Metro UI v5 dialogs, tables, and progress bars.
-- [ ] **PMOD-02**: Dashboard preferences UI uses Metro UI v5 switches/inputs persisted via `/api/user/preferences`.
-- [ ] **PMOD-03**: User actions (sync/refresh, copy search strings, filter presets) use Metro UI v5 buttons, dropdowns, and toasts/notifications.
+- [x] **PMOD-01**: Pokémon detail dialogs (moves, IV breakdown, PvP league ranks from `public/scripts/pvp-worker.ts`, counters) render with pure Metro UI v5 dialogs, tables, and progress bars.
+- [x] **PMOD-02**: Dashboard preferences UI uses Metro UI v5 switches/inputs persisted via `/api/user/preferences`.
+- [x] **PMOD-03**: User actions (sync/refresh, copy search strings, filter presets) use Metro UI v5 buttons, dropdowns, and toasts/notifications.
 
 ### Legacy CSS & Build Cleanup
 
@@ -80,9 +80,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PRIV-01 | Phase 4 | Complete |
 | PRIV-02 | Phase 4 | Complete |
 | PRIV-03 | Phase 4 | Complete |
-| PMOD-01 | Phase 5 | Pending |
-| PMOD-02 | Phase 5 | Pending |
-| PMOD-03 | Phase 5 | Pending |
+| PMOD-01 | Phase 5 | Complete |
+| PMOD-02 | Phase 5 | Complete |
+| PMOD-03 | Phase 5 | Complete |
 | CLN-01 | Phase 6 | Pending |
 | CLN-02 | Phase 6 | Pending |
 | CLN-03 | Phase 6 | Pending |
