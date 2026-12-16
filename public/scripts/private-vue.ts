@@ -439,22 +439,23 @@ const RaidBossSelector = {
         };
     },
     template: `
-        <div class="raid-boss-selector">
-            <div v-for="(bosses, level) in groupedBosses" :key="level" class="raid-boss-group">
-                <h3 class="raid-boss-level-title">{{ level.replace('_', ' ').toUpperCase() }}</h3>
-                <div class="raid-boss-icons">
+        <div class="w-100">
+            <div v-for="(bosses, level) in groupedBosses" :key="level" class="mb-3">
+                <div class="text-bold text-small text-upper fg-gray mb-2">{{ level.replace('_', ' ').toUpperCase() }}</div>
+                <div class="d-flex flex-wrap gap-2">
                     <template v-for="boss in bosses" :key="boss.id">
                         <div v-if="!isLiteMode"
-                             class="pokemon-image-container"
-                             :class="{ selected: boss.id === selectedRaidBoss }"
+                             class="card m-0 p-1 c-pointer"
+                             :class="boss.id === selectedRaidBoss ? 'bd-cyan border-2' : ''"
                              :style="createBackgroundStyle(boss.typeColors)"
                              @click="$emit('boss-selected', boss.id)">
-                            <img :src="getBossImage(boss)" :alt="boss.names.English">
+                            <img :src="getBossImage(boss)" :alt="boss.names.English" style="width: 48px; height: 48px; object-fit: contain;">
                         </div>
                         <span v-else
-                              class="lite-name-span clickable-boss"
-                              :class="{ selected: boss.id === selectedRaidBoss }"
+                              class="px-2 py-1 text-small c-pointer fg-white"
+                              :class="boss.id === selectedRaidBoss ? 'bd-cyan border-2 text-bold' : ''"
                               :style="createBackgroundStyle(boss.typeColors)"
+                              style="border-radius: 4px;"
                               @click="$emit('boss-selected', boss.id)">
                             {{ boss.names.English }}
                         </span>
@@ -497,22 +498,23 @@ const MaxBossSelector = {
         };
     },
     template: `
-        <div class="raid-boss-selector">
-            <div v-for="(bosses, level) in groupedBosses" :key="level" class="raid-boss-group">
-                <h3 class="raid-boss-level-title">{{ level.replace('tier', 'TIER ') }}</h3>
-                <div class="raid-boss-icons">
+        <div class="w-100">
+            <div v-for="(bosses, level) in groupedBosses" :key="level" class="mb-3">
+                <div class="text-bold text-small text-upper fg-gray mb-2">{{ level.replace('tier', 'TIER ') }}</div>
+                <div class="d-flex flex-wrap gap-2">
                     <template v-for="boss in bosses" :key="boss.id">
                         <div v-if="!isLiteMode"
-                             class="pokemon-image-container"
-                             :class="{ selected: boss.id === selectedMaxBoss }"
+                             class="card m-0 p-1 c-pointer"
+                             :class="boss.id === selectedMaxBoss ? 'bd-cyan border-2' : ''"
                              :style="createBackgroundStyle(boss.typeColors)"
                              @click="$emit('boss-selected', boss.id)">
-                            <img :src="getBossImage(boss)" :alt="boss.names.English">
+                            <img :src="getBossImage(boss)" :alt="boss.names.English" style="width: 48px; height: 48px; object-fit: contain;">
                         </div>
                         <span v-else
-                              class="lite-name-span clickable-boss"
-                              :class="{ selected: boss.id === selectedMaxBoss }"
+                              class="px-2 py-1 text-small c-pointer fg-white"
+                              :class="boss.id === selectedMaxBoss ? 'bd-cyan border-2 text-bold' : ''"
                               :style="createBackgroundStyle(boss.typeColors)"
+                              style="border-radius: 4px;"
                               @click="$emit('boss-selected', boss.id)">
                             {{ boss.names.English }}
                         </span>
@@ -560,6 +562,57 @@ createApp({
         });
 
         const selectedPokemon = ref(null);
+        const pokemonModalRef = ref(null);
+        const cleanupModalRef = ref(null);
+        const trashModalRef = ref(null);
+        const teamBuilderModalRef = ref(null);
+        const avatarModalRef = ref(null);
+
+        const showToast = (message, cls = 'success') => {
+            if (window.Metro && window.Metro.toast && typeof window.Metro.toast.create === 'function') {
+                window.Metro.toast.create(message, null, 3000, cls);
+            } else {
+                console.log(`[Toast:${cls}]`, message);
+            }
+        };
+
+        const bindMetroDialog = (stateRef, elRef, getTitle, width = 760, resetValue = false) => {
+            let activeDialog = null;
+            let originalParent = null;
+
+            watch(stateRef, async (val) => {
+                if (val) {
+                    await Vue.nextTick();
+                    const el = elRef.value;
+                    if (!el || !window.Metro || !window.Metro.dialog || typeof window.Metro.dialog.create !== 'function') return;
+                    if (activeDialog) {
+                        window.Metro.dialog.close(activeDialog);
+                        activeDialog = null;
+                    }
+                    originalParent = el.parentNode;
+                    activeDialog = window.Metro.dialog.create({
+                        title: getTitle(val),
+                        content: el,
+                        width,
+                        overlayClickClose: true,
+                        closeButton: true,
+                        onClose: () => {
+                            if (originalParent && el.parentNode !== originalParent) {
+                                originalParent.appendChild(el);
+                            }
+                            activeDialog = null;
+                            if (stateRef.value !== resetValue) {
+                                stateRef.value = resetValue;
+                            }
+                        }
+                    });
+                } else if (activeDialog && window.Metro && window.Metro.dialog) {
+                    const dlg = activeDialog;
+                    activeDialog = null;
+                    window.Metro.dialog.close(dlg);
+                }
+            });
+        };
         const moveMap = ref({});
         const costumeIdMap = ref({});
         const pvpDataVersion = ref(0);
@@ -1363,12 +1416,13 @@ pokemons.sort((a, b) => {
                     currentAvatarId.value = pendingAvatarId.value;
                     account.value.preferences = data.preferences;
                     showAvatarModal.value = false;
+                    showToast('Avatar preference saved!', 'success');
                 } else {
-                    alert('Failed to save avatar preference.');
+                    showToast('Failed to save avatar preference.', 'alert');
                 }
             } catch (e) {
                 console.error("Save avatar error:", e);
-                alert('An error occurred while saving.');
+                showToast('An error occurred while saving.', 'alert');
             } finally {
                 savingAvatar.value = false;
             }
@@ -2067,15 +2121,15 @@ pokemons.sort((a, b) => {
 
         const copyDuplicatesTrashString = () => {
             if (!defaultCleanupData.value || defaultCleanupData.value.length === 0) {
-                alert('No duplicate Pokémon found to copy!');
+                showToast('No duplicate Pokémon found to copy!', 'warning');
                 return;
             }
             const speciesIds = defaultCleanupData.value.map(group => group[0].pokemonId);
             const searchStr = '#' + speciesIds.join(',');
             navigator.clipboard.writeText(searchStr).then(() => {
-                alert(`Copied duplicate search string to clipboard: ${searchStr}`);
-            }).catch(err => {
-                alert(`Duplicate search string: ${searchStr}`);
+                showToast(`Copied duplicate search string: ${searchStr}`, 'success');
+            }).catch(() => {
+                showToast(`Duplicate search string: ${searchStr}`, 'info');
             });
         };
 
@@ -2094,6 +2148,7 @@ pokemons.sort((a, b) => {
                 trashConfig.value.keepRankUL = 25;
                 trashConfig.value.useRankML = true;
                 trashConfig.value.keepRankML = 25;
+                showToast('Strict Keeper preset applied!', 'info');
             }
             showTrashModal.value = true;
         };
@@ -2194,7 +2249,9 @@ pokemons.sort((a, b) => {
 
         const copyToClipboard = (text) => {
             navigator.clipboard.writeText(text).then(() => {
-                alert('Copied to clipboard!');
+                showToast('Copied to clipboard!', 'success');
+            }).catch(() => {
+                showToast('Failed to copy to clipboard.', 'alert');
             });
         };
 
@@ -2566,7 +2623,14 @@ pokemons.sort((a, b) => {
         });
 
         // --- Expose to Template ---
+        bindMetroDialog(selectedPokemon, pokemonModalRef, (p) => p?.nickname || p?.name || 'Pokémon Details', 760, null);
+        bindMetroDialog(showCleanupModal, cleanupModalRef, () => 'Pokémon Cleanup', 960, false);
+        bindMetroDialog(showTrashModal, trashModalRef, () => 'Trash String Generator', 820, false);
+        bindMetroDialog(showTeamBuilderModal, teamBuilderModalRef, () => 'Raid Team Builder', 960, false);
+        bindMetroDialog(showAvatarModal, avatarModalRef, () => 'Select Avatar', 720, false);
+
         return {
+            pokemonModalRef, cleanupModalRef, trashModalRef, teamBuilderModalRef, avatarModalRef,
             isLiteMode,
             showScrollTop, scrollToTop,
             loading, account, player, items, activeTab, searchQuery, sortKey, sortDirection, itemsExpanded, selectedPokemon, moveMap, costumeIdMap, pokedexService,
