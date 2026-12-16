@@ -1,13 +1,9 @@
 import { defineConfig } from 'vite';
-import vue from '@vitejs/plugin-vue';
 import path from 'path';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
-import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [
-    vue(),
-    tailwindcss(),
     viteStaticCopy({
       targets: [
         {
@@ -25,16 +21,6 @@ export default defineConfig({
       ]
     })
   ],
-  css: {
-    lightningcss: {
-      customAtRules: {
-        property: {
-          prelude: '<custom-ident>',
-          body: 'declaration-list'
-        }
-      }
-    }
-  },
   root: 'public',
   build: {
     outDir: '../dist/client',
