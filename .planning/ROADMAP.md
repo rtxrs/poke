@@ -46,7 +46,11 @@ Plans:
   1. `public/login.html` renders Metro UI v5 inputs, buttons, and error alerts, and authenticates users via `/auth/login`.
   2. `public/register.html` renders Metro UI v5 form controls and validation feedback, and registers accounts via `/auth/register`.
   3. `public/health-check.html` displays sync status, timestamps, and service health using Metro UI v5 cards, badges, and tables driven by `public/scripts/health-check.ts`.
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 02-01: Migrate login.html, login.ts, and register.html to Metro UI v5
+- [ ] 02-02: Migrate health-check.html and health-check.ts to Metro UI v5
 
 ### Phase 3: Public Dashboard Migration
 **Goal**: Migrate `public/index.html` and its DOM-rendering scripts (`public.ts`, `events.ts`, `rankings.ts`) to pure Metro UI v5 components.
@@ -104,7 +108,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Metro UI v5 Foundation, CSP & Shared Navigation Shell | 2/2 | Complete | 2026-12-16 |
-| 2. Auth & Health Check Pages | 0/TBD | Not started | - |
+| 2. Auth & Health Check Pages | 0/2 | Planned | - |
 | 3. Public Dashboard Migration | 0/TBD | Not started | - |
 | 4. Private Dashboard Core & Inventory | 0/TBD | Not started | - |
 | 5. Private Dashboard Modals, PvP & Preferences | 0/TBD | Not started | - |
