@@ -35,7 +35,7 @@ function createBackgroundStyle(colors) {
     const backgroundValue = colors.length === 1 
         ? colors[0]
         : `linear-gradient(135deg, ${colors[0]} 30%, ${colors[1]} 70%)`;
-    return `--pokemon-bg: ${backgroundValue};`;
+    return `background: ${backgroundValue};`;
 }
 
 /**
@@ -110,55 +110,52 @@ function getBadges(p, name, limitRank = true) {
         background: `<svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>`
     };
 
-    if (p.pokemonDisplay.isStrongPokemon) badges.push(`<span class="badge mighty-badge" title="Mighty">${icons.mighty}</span>`);
-    if (p.pokemonDisplay.shiny) badges.push(`<span class="badge shiny-badge" title="Shiny">${icons.shiny}</span>`);
+    const pill = (cls, title, content) =>
+        `<span class="d-inline-flex flex-align-center px-1 py-0 mr-1 mb-1 text-small ${cls}" style="border-radius: 4px;" title="${title}">${content}</span>`;
+
+    if (p.pokemonDisplay.isStrongPokemon) badges.push(pill('bg-dark fg-white', 'Mighty', icons.mighty));
+    if (p.pokemonDisplay.shiny) badges.push(pill('bg-amber fg-dark', 'Shiny', icons.shiny));
     if (p.isLucky) {
-        badges.push(`<span class="badge lucky-badge" title="Lucky">${icons.lucky}</span>`);
+        badges.push(pill('bg-yellow fg-dark', 'Lucky', icons.lucky));
     }
     else if (p.tradedTimeMs > 0) {
-        badges.push(`<span class="badge traded-badge" title="Traded">${icons.traded}</span>`);
+        badges.push(pill('bg-cyan fg-white', 'Traded', icons.traded));
     }
     
     const ivPercent = getIvPercent(p);
     if (p.individualAttack === 0 && p.individualDefense === 0 && p.individualStamina === 0) {
-        badges.push(`<span class="badge zero-iv-badge" title="0 IV">${icons.zeroIv}</span>`);
+        badges.push(pill('bg-gray fg-white', '0 IV', icons.zeroIv));
     } else if (parseFloat(ivPercent) >= 100) {
-        badges.push(`<span class="badge perfect-badge" title="Perfect">${icons.perfect}</span>`);
+        badges.push(pill('bg-red fg-white', 'Perfect', icons.perfect));
     }
 
-    if (p.pokemonDisplay.alignment === 1) badges.push(`<span class="badge shadow-badge" title="Shadow">${icons.shadow}</span>`);
-    if (p.pokemonDisplay.alignment === 2) badges.push(`<span class="badge purified-badge" title="Purified">${icons.purified}</span>`);
+    if (p.pokemonDisplay.alignment === 1) badges.push(pill('bg-violet fg-white', 'Shadow', icons.shadow));
+    if (p.pokemonDisplay.alignment === 2) badges.push(pill('bg-lightCyan fg-dark', 'Purified', icons.purified));
 
-    if (p.pokemonClass === 'POKEMON_CLASS_LEGENDARY') badges.push(`<span class="badge legendary-badge" title="Legendary">${icons.legendary}</span>`);
-    if (p.pokemonClass === 'POKEMON_CLASS_MYTHIC') badges.push(`<span class="badge mythical-badge" title="Mythical">${icons.mythical}</span>`);
+    if (p.pokemonClass === 'POKEMON_CLASS_LEGENDARY') badges.push(pill('bg-orange fg-white', 'Legendary', icons.legendary));
+    if (p.pokemonClass === 'POKEMON_CLASS_MYTHIC') badges.push(pill('bg-pink fg-white', 'Mythical', icons.mythical));
 
-    if (p.pokemonDisplay.breadModeEnum === 1) badges.push(`<span class="badge dynamax-badge" title="Dynamax">${icons.dynamax}</span>`);
-    if (p.pokemonDisplay.breadModeEnum === 2) badges.push(`<span class="badge gigantamax-badge" title="G-Max">${icons.gigantamax}</span>`);
+    if (p.pokemonDisplay.breadModeEnum === 1) badges.push(pill('bg-crimson fg-white', 'Dynamax', icons.dynamax));
+    if (p.pokemonDisplay.breadModeEnum === 2) badges.push(pill('bg-crimson fg-white', 'G-Max', icons.gigantamax));
 
-    if (p.isMaxLevel) badges.push(`<span class="badge max-level-badge" title="Lvl50">${icons.lvl50}</span>`);
+    if (p.isMaxLevel) badges.push(pill('bg-green fg-white', 'Lvl50', icons.lvl50));
 
     if (p.pokemonDisplay.locationCard) {
-        badges.push(`<span class="badge background-badge" title="Background">${icons.background}</span>`);
+        badges.push(pill('bg-teal fg-white', 'Background', icons.background));
     }
 
     // PvP Ranks as Markers
     if (p.rankGreat && p.cp <= 1500 && (!limitRank || p.rankGreat <= 100)) {
-        let extraClass = '';
-        if (p.rankGreat <= 10) extraClass = ' rank-1';
-        else if (p.rankGreat <= 25) extraClass = ' rank-good';
-        badges.push(`<span class="badge pvp-badge great${extraClass}" title="Great League Rank #${p.rankGreat}">#${p.rankGreat}</span>`);
+        const cls = p.rankGreat <= 10 ? 'bg-red fg-white text-bold' : 'bg-blue fg-white';
+        badges.push(pill(cls, `Great League Rank #${p.rankGreat}`, `#${p.rankGreat}`));
     }
     if (p.rankUltra && p.cp <= 2500 && (!limitRank || p.rankUltra <= 100)) {
-        let extraClass = '';
-        if (p.rankUltra <= 10) extraClass = ' rank-1';
-        else if (p.rankUltra <= 25) extraClass = ' rank-good';
-        badges.push(`<span class="badge pvp-badge ultra${extraClass}" title="Ultra League Rank #${p.rankUltra}">#${p.rankUltra}</span>`);
+        const cls = p.rankUltra <= 10 ? 'bg-red fg-white text-bold' : 'bg-amber fg-dark';
+        badges.push(pill(cls, `Ultra League Rank #${p.rankUltra}`, `#${p.rankUltra}`));
     }
     if (p.rankMaster && (!limitRank || p.rankMaster <= 100)) {
-        let extraClass = '';
-        if (p.rankMaster <= 10) extraClass = ' rank-1';
-        else if (p.rankMaster <= 25) extraClass = ' rank-good';
-        badges.push(`<span class="badge pvp-badge master${extraClass}" title="Master League Rank #${p.rankMaster}">#${p.rankMaster}</span>`);
+        const cls = p.rankMaster <= 10 ? 'bg-red fg-white text-bold' : 'bg-violet fg-white';
+        badges.push(pill(cls, `Master League Rank #${p.rankMaster}`, `#${p.rankMaster}`));
     }
 
     if (badges.length > 0) {
@@ -373,57 +370,35 @@ const GridComponent = {
         getLevelFromCpm
     },
     template: `
-        <div class="grid-component-wrapper">
-            <!-- Table View -->
-            <div class="overflow-x-auto w-full">
-                <table class="table table-sm md:table-md w-full">
-                    <thead>
-                        <tr>
-                            <th>Pokémon</th>
-                            <th class="text-right">Stats</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="p in visiblePokemons" :key="p.id" class="hover cursor-pointer" @click="$emit('pokemon-clicked', p)">
-                            <td class="align-middle py-2">
-                                <div class="flex flex-col md:flex-row md:items-center gap-1 md:gap-3">
-                                    <div v-if="!isLiteMode && p.sprite" class="avatar placeholder flex-shrink-0">
-                                        <div class="w-10 h-10 rounded-full relative flex items-center justify-center" :style="createBackgroundStyle(p.typeColors)">
-                                            <img :src="p.sprite" :alt="displayName(p)" class="w-8 h-8 object-contain" loading="lazy" decoding="async" />
-                                        </div>
-                                    </div>
-                                    <div class="flex flex-col md:flex-row md:items-center gap-1 md:gap-3">
-                                        <span class="font-bold text-sm md:text-base leading-tight">{{ displayName(p) }}</span>
-                                        <div class="flex flex-wrap gap-1" v-html="getBadges(p, '', true)"></div>
-                                    </div>
+        <div class="w-100">
+            <div class="row">
+                <div v-for="p in visiblePokemons" :key="p.id" class="cell-6 cell-sm-4 cell-md-3 cell-lg-2 mb-3">
+                    <div class="card w-100 h-100 m-0 c-pointer" @click="$emit('pokemon-clicked', p)">
+                        <div v-if="!isLiteMode && p.sprite" class="p-2 text-center" :style="createBackgroundStyle(p.typeColors)">
+                            <img :src="p.sprite" :alt="displayName(p)" class="mx-auto" style="width: 64px; height: 64px; object-fit: contain;" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="card-content p-2 d-flex flex-column flex-justify-between" style="flex-grow: 1;">
+                            <div>
+                                <div class="text-bold text-ellipsis" :title="displayName(p)">{{ displayName(p) }}</div>
+                                <div class="text-small text-bold fg-cyan">CP {{ p.cp }}</div>
+                                <div v-if="p.score" class="text-small fg-gray">{{ p.scoreLabel || 'Score' }}: {{ p.score.toFixed(2) }}</div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="bg-lightGray w-100" style="height: 6px; border-radius: 3px; overflow: hidden;">
+                                    <div :style="{ width: getIvPercent(p) + '%', height: '100%', backgroundColor: getIvColor(getIvPercent(p)) }"></div>
                                 </div>
-                            </td>
-                            <td class="align-middle py-2 text-right">
-                                <div class="flex flex-col md:flex-row md:items-center md:justify-end gap-1 md:gap-4">
-                                    <div class="flex flex-col items-end md:items-start text-right md:text-left">
-                                        <span class="font-bold text-sm md:text-base whitespace-nowrap">CP {{ p.cp }}</span>
-                                        <div v-if="p.score" class="text-xs text-neutral-500 font-medium whitespace-nowrap">
-                                            {{ p.scoreLabel || 'Score' }}: {{ p.score.toFixed(2) }}
-                                        </div>
-                                    </div>
-                                    <div class="flex flex-col items-end w-full max-w-[120px] md:max-w-[160px]">
-                                        <div class="w-full bg-neutral-200 dark:bg-neutral-700 h-2 rounded-full overflow-hidden">
-                                            <div class="h-full rounded-full" :style="{ width: getIvPercent(p) + '%', backgroundColor: getIvColor(getIvPercent(p)) }"></div>
-                                        </div>
-                                        <span class="text-[10px] md:text-xs text-neutral-500 font-semibold mt-0.5 whitespace-nowrap">
-                                            {{ getIvPercent(p) }}% <span class="opacity-75">({{ p.individualAttack }}/{{ p.individualDefense }}/{{ p.individualStamina }})</span>
-                                        </span>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                                <div class="text-small fg-gray mt-1">{{ getIvPercent(p) }}% ({{ p.individualAttack }}/{{ p.individualDefense }}/{{ p.individualStamina }})</div>
+                                <div class="mt-1 d-flex flex-wrap" v-html="getBadges(p, '', true)"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <!-- Load More Pagination Button -->
-            <div v-if="hasMore" class="load-more-container text-center py-4">
-                <button class="btn-secondary" @click="loadMore">Load More (Showing {{ visiblePokemons.length }} of {{ pokemons.length }})</button>
+            <div v-if="hasMore" class="text-center py-4">
+                <button type="button" class="button outline" @click="loadMore">
+                    Load More (Showing {{ visiblePokemons.length }} of {{ pokemons.length }})
+                </button>
             </div>
         </div>
     `
