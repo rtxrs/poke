@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon GO | Service Health</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon-Xu5iY9dm.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32-C8agoN7r.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16-CixKQmaw.png">
+    <link rel="manifest" href="/assets/site-CRCgC9Nw.webmanifest">
+    <link rel="shortcut icon" href="/assets/favicon-BR64d0U5.ico">
+    <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/metro.css">
+    <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/icons.css">
+    <script>
+      (function() {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (theme === 'dark') document.documentElement.classList.add('dark-side');
+      })();
+    </script>
+  <script type="module" crossorigin src="/assets/healthCheck-BSn-Qq8E.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/loadHeader-5p2b5ZfG.js">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <div id="subheader-placeholder"></div>
+
+    <main class="container py-6">
+        <h1 class="text-bold mb-4">Service Health Check</h1>
+
+        <div id="cron-summary-card" class="mb-5"></div>
+
+        <div id="health-check-container">
+            <div class="remark info">Loading health status...</div>
+        </div>
+    </main>
+
+    <script src="https://cdn.metroui.org.ua/current/metro.js"></script>
+</body>
+</html>

@@ -1,30 +1,22 @@
-<header class="main-header">
-    <div class="header-content">
-        <h1 id="main-title"></h1>
-        <nav class="main-nav">
-            <ul class="header-nav">
-                <li><a href="/" class="nav-link" id="nav-home">Home</a></li>
-                <li><a href="/login.html" class="nav-link" id="nav-login">Login</a></li>
-                <li><a href="/register.html" class="nav-link" id="nav-register">Register</a></li>
-                <li><a href="/me" class="nav-link" id="nav-dashboard">Dashboard</a></li>
-                <li><a href="/logout" class="nav-link" id="nav-logout">Logout</a></li>
-                <li class="lite-mode-container">
-                    <button id="lite-mode-toggle" class="nav-link" aria-label="Toggle Lite Mode">
-                        <span id="lite-mode-icon">⚡</span> Lite
-                    </button>
-                </li>
-                <li class="theme-switch-container">
-                    <div class="theme-segmented-control">
-                        <button id="theme-light" aria-label="Light Mode">☀️</button>
-                        <button id="theme-dark" aria-label="Dark Mode">🌙</button>
-                    </div>
-                </li>
-            </ul>
-        </nav>
-        <button class="burger-menu" aria-label="Open navigation menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </div>
+<header id="main-appbar" data-role="appbar" data-expand-point="md" class="pos-sticky z-top">
+    <a href="/" class="brand no-hover">
+        <span id="main-title" class="text-bold"></span>
+    </a>
+    <ul class="app-bar-menu ml-auto">
+        <li><a href="/" id="nav-home" class="nav-link">Home</a></li>
+        <li><a href="/login.html" id="nav-login" class="nav-link">Login</a></li>
+        <li><a href="/register.html" id="nav-register" class="nav-link">Register</a></li>
+        <li><a href="/me" id="nav-dashboard" class="nav-link">Dashboard</a></li>
+        <li><a href="/logout" id="nav-logout" class="nav-link">Logout</a></li>
+        <li>
+            <button type="button" id="lite-mode-toggle" class="button flat-button fg-inherit" aria-label="Toggle Lite Mode">
+                <span id="lite-mode-icon" class="mif-flash mr-1"></span>Lite
+            </button>
+        </li>
+        <li>
+            <button type="button" id="theme-toggle" class="button square flat-button fg-inherit" aria-label="Toggle light or dark theme" title="Toggle theme">
+                <span id="theme-icon" class="mif-moon"></span>
+            </button>
+        </li>
+    </ul>
 </header>
