@@ -40,9 +40,9 @@ Requirements for the Metro UI v5 frontend migration. Each maps to a roadmap phas
 
 ### Legacy CSS & Build Cleanup
 
-- [ ] **CLN-01**: All 10 legacy custom CSS files in `public/` (`main.css`, `style.css`, `style-base.css`, `style-header.css`, `style-pokemon-card.css`, `style-private.css`, `style-public.css`, `style-sub-header.css`, `style-subheader.css`, `style-theme-toggle.css`) are deleted with zero remaining references.
-- [ ] **CLN-02**: `tailwindcss`, `@tailwindcss/vite`, `daisyui`, and unused `src/App.vue` are removed from `package.json`, `vite.config.ts`, and `src/`.
-- [ ] **CLN-03**: `pnpm build` (`tsc && vite build`) and `pnpm test` (Vitest) succeed cleanly with zero broken stylesheet/script references.
+- [x] **CLN-01**: All 10 legacy custom CSS files in `public/` (`main.css`, `style.css`, `style-base.css`, `style-header.css`, `style-pokemon-card.css`, `style-private.css`, `style-public.css`, `style-sub-header.css`, `style-subheader.css`, `style-theme-toggle.css`) are deleted with zero remaining references.
+- [x] **CLN-02**: `tailwindcss`, `@tailwindcss/vite`, `daisyui`, and unused `src/App.vue` are removed from `package.json`, `vite.config.ts`, and `src/`.
+- [x] **CLN-03**: `pnpm build` (`tsc && vite build`) and `pnpm test` (Vitest) succeed cleanly with zero broken stylesheet/script references.
 
 ## v2 Requirements
 
@@ -83,9 +83,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PMOD-01 | Phase 5 | Complete |
 | PMOD-02 | Phase 5 | Complete |
 | PMOD-03 | Phase 5 | Complete |
-| CLN-01 | Phase 6 | Pending |
-| CLN-02 | Phase 6 | Pending |
-| CLN-03 | Phase 6 | Pending |
+| CLN-01 | Phase 6 | Complete |
+| CLN-02 | Phase 6 | Complete |
+| CLN-03 | Phase 6 | Complete |
 
 **Coverage:**
 - v1 requirements: 19 total
