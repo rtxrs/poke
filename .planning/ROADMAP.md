@@ -30,7 +30,11 @@ This 6-phase vertical-slice roadmap migrates the entire `poke` multi-page fronte
   2. Shared header and subheader (`public/components/header.html`, `public/components/subheader.html`, `public/scripts/loadHeader.ts`) render as Metro UI v5 app-bar/navigation components with working auth/session links.
   3. First-time visitors automatically get `.dark-side` when OS prefers dark mode, and toggling the Metro UI theme switcher updates the theme immediately and persists across page reloads.
   4. `public/health-check.html` is included in `vite.config.ts` `rollupOptions.input`.
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 01-01: Express CSP, Vite multi-page config & Metro UI v5 CDN injection
+- [ ] 01-02: Metro UI v5 shared navigation shell, OS-aware theme switcher & Lite Mode
 
 ### Phase 2: Auth & Health Check Pages
 **Goal**: Migrate `public/login.html`, `public/register.html`, and `public/health-check.html` to pure Metro UI v5 with zero custom CSS.
@@ -99,7 +103,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Metro UI v5 Foundation, CSP & Shared Navigation Shell | 0/TBD | Not started | - |
+| 1. Metro UI v5 Foundation, CSP & Shared Navigation Shell | 0/2 | Planned | - |
 | 2. Auth & Health Check Pages | 0/TBD | Not started | - |
 | 3. Public Dashboard Migration | 0/TBD | Not started | - |
 | 4. Private Dashboard Core & Inventory | 0/TBD | Not started | - |
