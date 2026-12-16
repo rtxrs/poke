@@ -94,7 +94,11 @@ Plans:
   1. Pokémon detail dialogs display moves, IV breakdowns, `pvp-worker.ts` league rankings, and counters using Metro UI v5 dialogs, tables, and progress bars.
   2. Dashboard preferences use Metro UI v5 switches/inputs and persist via `/api/user/preferences`.
   3. User actions (sync/refresh, copy search strings, filter presets) trigger Metro UI v5 buttons, dropdowns, and toast notifications.
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 05-01: Remove legacy CSS links and migrate all 5 modals in private.html to Metro UI v5
+- [ ] 05-02: Wire Metro.dialog.create(), Metro.toast.create(), and boss selectors in private-vue.ts
 
 ### Phase 6: Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup
 **Goal**: Remove all 10 legacy custom CSS files, uninstall Tailwind/DaisyUI, delete `src/App.vue`, and verify clean TypeScript/Vite builds and Vitest unit tests.
@@ -119,5 +123,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 2. Auth & Health Check Pages | 2/2 | Complete | 2026-12-16 |
 | 3. Public Dashboard Migration | 2/2 | Complete | 2026-12-16 |
 | 4. Private Dashboard Core & Inventory | 2/2 | Complete | 2026-12-16 |
-| 5. Private Dashboard Modals, PvP & Preferences | 0/TBD | Not started | - |
+| 5. Private Dashboard Modals, PvP & Preferences | 0/2 | Planned | - |
 | 6. Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup | 0/TBD | Not started | - |
