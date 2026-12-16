@@ -1,5 +1,4 @@
 // @ts-nocheck
-// @ts-nocheck
 document.addEventListener('DOMContentLoaded', () => {
     const credentialForm = document.getElementById('form-credentials');
     const playerIdForm = document.getElementById('form-playerId');
@@ -8,12 +7,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const displayError = (errorDiv, message) => {
         errorDiv.textContent = message;
-        errorDiv.style.display = 'block';
+        errorDiv.classList.remove('d-none');
     };
 
     const clearError = (errorDiv) => {
         errorDiv.textContent = '';
-        errorDiv.style.display = 'none';
+        errorDiv.classList.add('d-none');
     };
 
     if (credentialForm) {
