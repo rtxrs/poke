@@ -47,6 +47,7 @@ export default defineConfig({
         login: path.resolve(__dirname, 'public/login.html'),
         register: path.resolve(__dirname, 'public/register.html'),
         private: path.resolve(__dirname, 'public/private.html'),
+        healthCheck: path.resolve(__dirname, 'public/health-check.html'),
       }
     }
   },

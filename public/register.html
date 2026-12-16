@@ -9,11 +9,18 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
     <link rel="manifest" href="/assets/site.webmanifest">
     <link rel="shortcut icon" href="/assets/favicon.ico">
+    <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/metro.css">
+    <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/icons.css">
+    <script>
+      (function() {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (theme === 'dark') document.documentElement.classList.add('dark-side');
+      })();
+    </script>
     <link rel="stylesheet" href="/main.css">
     <link rel="stylesheet" href="style-base.css">
     <link rel="stylesheet" href="style-public.css">
-    <link rel="stylesheet" href="style-header.css">
-    <link rel="stylesheet" href="style-theme-toggle.css">
     </head>
 <body class="dashboard-public">
     <div id="header-placeholder"></div>
@@ -28,6 +35,7 @@
         </form>
         <a href="/login.html">Already have an account? Login</a>
     </div>
+    <script src="https://cdn.metroui.org.ua/current/metro.js"></script>
     <script type="module" src="/scripts/utils.ts"></script>
     <script type="module" src="/scripts/loadHeader.ts"></script>
 </body>
