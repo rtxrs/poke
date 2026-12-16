@@ -28,9 +28,9 @@ Requirements for the Metro UI v5 frontend migration. Each maps to a roadmap phas
 
 ### Private Dashboard — Core & Inventory
 
-- [ ] **PRIV-01**: `public/private.html` shell (summary stats, search, filter/sort controls, view toggles, toolbar) renders with pure Metro UI v5 controls wired to `public/scripts/private-vue.ts`.
-- [ ] **PRIV-02**: Pokémon inventory grid/cards render purely with Metro UI v5 classes (CP, IVs, shiny/shadow/costume/lucky indicators, type tags) with zero custom CSS.
-- [ ] **PRIV-03**: Inventory tabs/views (Pokémon storage, PvP rankings, Raid counters, Pokédex/checklist) use Metro UI v5 tabs/navigation while preserving Vue 3 reactivity.
+- [x] **PRIV-01**: `public/private.html` shell (summary stats, search, filter/sort controls, view toggles, toolbar) renders with pure Metro UI v5 controls wired to `public/scripts/private-vue.ts`.
+- [x] **PRIV-02**: Pokémon inventory grid/cards render purely with Metro UI v5 classes (CP, IVs, shiny/shadow/costume/lucky indicators, type tags) with zero custom CSS.
+- [x] **PRIV-03**: Inventory tabs/views (Pokémon storage, PvP rankings, Raid counters, Pokédex/checklist) use Metro UI v5 tabs/navigation while preserving Vue 3 reactivity.
 
 ### Private Dashboard — Modals, PvP & Preferences
 
@@ -77,9 +77,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PUB-01 | Phase 3 | Complete |
 | PUB-02 | Phase 3 | Complete |
 | PUB-03 | Phase 3 | Complete |
-| PRIV-01 | Phase 4 | Pending |
-| PRIV-02 | Phase 4 | Pending |
-| PRIV-03 | Phase 4 | Pending |
+| PRIV-01 | Phase 4 | Complete |
+| PRIV-02 | Phase 4 | Complete |
+| PRIV-03 | Phase 4 | Complete |
 | PMOD-01 | Phase 5 | Pending |
 | PMOD-02 | Phase 5 | Pending |
 | PMOD-03 | Phase 5 | Pending |
