@@ -44,6 +44,10 @@ Requirements for the Metro UI v5 frontend migration. Each maps to a roadmap phas
 - [x] **CLN-02**: `tailwindcss`, `@tailwindcss/vite`, `daisyui`, and unused `src/App.vue` are removed from `package.json`, `vite.config.ts`, and `src/`.
 - [x] **CLN-03**: `pnpm build` (`tsc && vite build`) and `pnpm test` (Vitest) succeed cleanly with zero broken stylesheet/script references.
 
+### Layout Correction
+
+- [x] **LAY-01**: All pages lay out cleanly on the Metro UI v5 grid at desktop, tablet and mobile widths with no overlaps, using zero custom CSS.
+
 ## v2 Requirements
 
 Deferred to future release. Tracked but not in current roadmap.
@@ -86,6 +90,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CLN-01 | Phase 6 | Complete |
 | CLN-02 | Phase 6 | Complete |
 | CLN-03 | Phase 6 | Complete |
+| LAY-01 | Phase 7 | Complete |
 
 **Coverage:**
 - v1 requirements: 19 total

@@ -315,7 +315,7 @@ function showEventDetailModal(event, color) {
                 <div class="cell-12 cell-md-6 mb-3">
                     <div class="card w-100 m-0">
                         <div class="card-header"><div class="text-bold h6 m-0">Featured Pokémon</div></div>
-                        <div class="card-content p-3 text-center">
+                        <div class="card-content d-block p-3 text-center">
                             ${sp.image && !isLiteMode ? `<img src="${sp.image}" alt="${sp.name}" class="mx-auto" style="width: 72px; height: 72px; object-fit: contain;">` : ''}
                             <div class="text-bold mt-2">${sp.name} ${sp.canBeShiny ? '✨' : ''}</div>
                         </div>
@@ -324,7 +324,7 @@ function showEventDetailModal(event, color) {
                 <div class="cell-12 cell-md-6 mb-3">
                     <div class="card w-100 m-0">
                         <div class="card-header"><div class="text-bold h6 m-0">Event Bonuses</div></div>
-                        <div class="card-content p-3">
+                        <div class="card-content d-block p-3">
                             <div class="remark info m-0">🎁 ${sp.bonus || 'No Extra Bonus'}</div>
                         </div>
                     </div>
@@ -340,12 +340,12 @@ function showEventDetailModal(event, color) {
             ${bosses.length > 0 ? `
                 <div class="card w-100 mb-3">
                     <div class="card-header"><div class="text-bold h6 m-0">Raid Bosses</div></div>
-                    <div class="card-content p-3"><div class="row">${bosses.map(b => renderTile(b)).join('')}</div></div>
+                    <div class="card-content d-block p-3"><div class="row">${bosses.map(b => renderTile(b)).join('')}</div></div>
                 </div>` : ''}
             ${shinies.length > 0 ? `
                 <div class="card w-100 mb-3">
                     <div class="card-header"><div class="text-bold h6 m-0">Featured Shinies</div></div>
-                    <div class="card-content p-3"><div class="row">${shinies.map(s => renderTile(s, true)).join('')}</div></div>
+                    <div class="card-content d-block p-3"><div class="row">${shinies.map(s => renderTile(s, true)).join('')}</div></div>
                 </div>` : ''}
         `;
     } else if (event.eventType === 'community-day' && extra.communityday) {
@@ -360,17 +360,17 @@ function showEventDetailModal(event, color) {
             ${spawns.length > 0 ? `
                 <div class="card w-100 mb-3">
                     <div class="card-header"><div class="text-bold h6 m-0">Featured Spawns</div></div>
-                    <div class="card-content p-3"><div class="row">${spawns.map(s => renderTile(s)).join('')}</div></div>
+                    <div class="card-content d-block p-3"><div class="row">${spawns.map(s => renderTile(s)).join('')}</div></div>
                 </div>` : ''}
             ${shinies.length > 0 ? `
                 <div class="card w-100 mb-3">
                     <div class="card-header"><div class="text-bold h6 m-0">New / Featured Shinies</div></div>
-                    <div class="card-content p-3"><div class="row">${shinies.map(s => renderTile(s, true)).join('')}</div></div>
+                    <div class="card-content d-block p-3"><div class="row">${shinies.map(s => renderTile(s, true)).join('')}</div></div>
                 </div>` : ''}
             ${bonuses.length > 0 ? `
                 <div class="card w-100 mb-3">
                     <div class="card-header"><div class="text-bold h6 m-0">Event Bonuses</div></div>
-                    <div class="card-content p-3">
+                    <div class="card-content d-block p-3">
                         <ul class="m-0 pl-4">
                             ${bonuses.map(b => `<li class="mb-1">${b.text}</li>`).join('')}
                         </ul>
@@ -380,7 +380,7 @@ function showEventDetailModal(event, color) {
             ${specialResearch.length > 0 ? `
                 <div class="card w-100 mb-3">
                     <div class="card-header"><div class="text-bold h6 m-0">Special Research Steps</div></div>
-                    <div class="card-content p-3">
+                    <div class="card-content d-block p-3">
                         ${specialResearch.map(step => `
                             <div class="mb-3 pb-2 border-bottom bd-default">
                                 <div class="text-bold mb-1">${step.name}</div>
@@ -404,7 +404,7 @@ function showEventDetailModal(event, color) {
         const isResearch = extra.generic?.hasFieldResearchTasks;
         extraDataHtml = `
             <div class="card w-100 mb-3">
-                <div class="card-content p-4 text-center">
+                <div class="card-content d-block p-4 text-center">
                     <p class="mb-3">Standard Event details and timers are active.</p>
                     <div class="d-flex flex-justify-center flex-wrap gap-2">
                         <span class="px-3 py-1 text-small ${isSpawns ? 'bg-green fg-white' : 'bg-gray fg-white'}" style="border-radius: 4px;">
@@ -429,7 +429,7 @@ function showEventDetailModal(event, color) {
                 <span class="mif-cross"></span>
             </button>
         </div>
-        <div class="card-content p-4" style="max-height: 75vh; overflow-y: auto;">
+        <div class="card-content d-block p-4" style="max-height: 75vh; overflow-y: auto;">
             <div class="remark info mb-4">📅 ${timerText}</div>
             ${extraDataHtml}
             <div class="text-right mt-4">

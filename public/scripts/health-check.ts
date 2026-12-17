@@ -1,5 +1,6 @@
 // @ts-nocheck
 document.addEventListener('DOMContentLoaded', () => {
+const shortHash = (h) => (h && h.length > 24 ? h.slice(0, 12) + '...' + h.slice(-8) : (h || 'N/A'));
     const container = document.getElementById('health-check-container');
     const cronSummaryCard = document.getElementById('cron-summary-card');
 
@@ -48,10 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
             card.appendChild(header);
 
             const content = document.createElement('div');
-            content.className = 'card-content p-0';
+            content.className = 'card-content d-block p-0';
 
             const tableWrap = document.createElement('div');
-            tableWrap.className = 'overflow-x-auto';
+            tableWrap.className = 'overflow';
 
             const table = document.createElement('table');
             table.className = 'table striped row-border m-0';
@@ -105,11 +106,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     <tbody>
                         <tr>
                             <td>Remote</td>
-                            <td><code class="text-break">${value.remoteHash || 'N/A'}</code></td>
+                            <td><code title="${value.remoteHash || ""}">${shortHash(value.remoteHash)}</code></td>
                         </tr>
                         <tr>
                             <td>Local</td>
-                            <td><code class="text-break">${value.localHash || 'N/A'}</code></td>
+                            <td><code title="${value.localHash || ""}">${shortHash(value.localHash)}</code></td>
                         </tr>
                         <tr>
                             <td><strong>Status</strong></td>

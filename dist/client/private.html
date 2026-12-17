@@ -20,8 +20,8 @@
     </script>
     <!-- 1. Include Vue.js library (Production Build) -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-  <script type="module" crossorigin src="/assets/private-BD9dNr3x.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/loadHeader-5p2b5ZfG.js">
+  <script type="module" crossorigin src="/assets/private-Dd8QA2BJ.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/loadHeader-DPATOR6A.js">
 </head>
 <body>
     <div id="header-placeholder"></div>
@@ -43,7 +43,7 @@
                             <div class="card-header">
                                 <div class="text-bold h5 m-0">Trainer Summary</div>
                             </div>
-                            <div class="card-content p-4">
+                            <div class="card-content d-block p-4">
                                 <div class="d-flex flex-align-center gap-3 mb-3">
                                     <div class="c-pointer pos-relative d-flex flex-align-center flex-justify-center" @click="openAvatarModal" :style="{ backgroundColor: teamColor, width: '64px', height: '64px', borderRadius: '50%', overflow: 'hidden' }" title="Change Avatar">
                                         <img :src="currentAvatarUrl" alt="Character" style="width: 100%; height: 100%; object-fit: cover;">
@@ -100,11 +100,11 @@
                         <section class="card w-100" id="item-summary">
                             <div class="card-header d-flex flex-justify-between flex-align-center">
                                 <div class="text-bold h5 m-0">Item Bag</div>
-                                <button type="button" class="button small outline" @click="itemsExpanded = !itemsExpanded">
-                                    {{ itemsExpanded ? 'Collapse' : 'Expand All' }}
+                                <button type="button" class="button square small outline" :title="itemsExpanded ? 'Collapse' : 'Expand All'" :aria-label="itemsExpanded ? 'Collapse items' : 'Expand all items'" @click="itemsExpanded = !itemsExpanded">
+                                    <span :class="itemsExpanded ? 'mif-expand-less' : 'mif-expand-more'"></span>
                                 </button>
                             </div>
-                            <div class="card-content p-4">
+                            <div class="card-content d-block p-4">
                                 <div v-if="!itemsExpanded">
                                     <div class="d-flex flex-justify-between py-1 border-bottom bd-default"><span>Poké Balls</span><strong>{{ totalPokeBalls.toLocaleString() }}</strong></div>
                                     <div class="d-flex flex-justify-between py-1 border-bottom bd-default"><span>Potions</span><strong>{{ totalPotions.toLocaleString() }}</strong></div>
@@ -135,7 +135,7 @@
                             <div class="card-header">
                                 <div class="text-bold h5 m-0">Pokémon Highlights</div>
                             </div>
-                            <div class="card-content p-3">
+                            <div class="card-content d-block p-3">
                                 <grid-component :pokemons="highlights" :is-lite-mode="isLiteMode" @pokemon-clicked="openPokemonModal($event)"></grid-component>
                             </div>
                         </section>
@@ -148,7 +148,7 @@
                 <div class="card-header">
                     <div class="text-bold h5 m-0">My Pokémon ({{ filteredPokemon.length }})</div>
                 </div>
-                <div class="card-content p-4">
+                <div class="card-content d-block p-4">
                     <div class="row mb-4 flex-align-end">
                         <div class="cell-12 cell-md-7 mb-2 pos-relative">
                             <input type="text" id="search-bar" class="metro-input w-100"
@@ -197,7 +197,7 @@
                         <button type="button" :class="pokedexMode === 'completionist' ? 'button small primary' : 'button small outline'" @click="pokedexMode = 'completionist'">Completionist</button>
                     </div>
                 </div>
-                <div class="card-content p-3">
+                <div class="card-content d-block p-3">
                     <div class="row">
                         <div v-for="entry in pokedexDisplayData" :key="entry.uniqueId" class="cell-6 cell-sm-4 cell-md-3 cell-lg-2 mb-3">
                             <div class="card w-100 h-100 m-0 p-2 text-center" :style="!entry.isCaught ? 'opacity: 0.45;' : ''">
@@ -219,7 +219,7 @@
                     <div class="cell-12 cell-md-6 mb-4">
                         <div class="card w-100 h-100 m-0">
                             <div class="card-header"><div class="text-bold h5 m-0">IV Distribution</div></div>
-                            <div class="card-content p-4">
+                            <div class="card-content d-block p-4">
                                 <div v-for="bucket in stats_ivDistribution" :key="bucket.label" class="mb-2">
                                     <div class="d-flex flex-justify-between text-small mb-1">
                                         <span class="text-bold">{{ bucket.label }}</span>
@@ -237,7 +237,7 @@
                     <div class="cell-12 cell-md-6 mb-4">
                         <div class="card w-100 h-100 m-0">
                             <div class="card-header"><div class="text-bold h5 m-0">Perfect (100%) vs Nundo (0%)</div></div>
-                            <div class="card-content p-4">
+                            <div class="card-content d-block p-4">
                                 <div class="mb-3">
                                     <div class="d-flex flex-justify-between text-small mb-1">
                                         <span class="text-bold">Perfect (100%)</span>
@@ -282,7 +282,7 @@
                     <div class="cell-12 cell-md-6 mb-4">
                         <div class="card w-100 h-100 m-0">
                             <div class="card-header"><div class="text-bold h5 m-0">Type Distribution</div></div>
-                            <div class="card-content p-4">
+                            <div class="card-content d-block p-4">
                                 <div v-for="t in stats_typeDistribution" :key="t.name" class="mb-2">
                                     <div class="d-flex flex-justify-between text-small mb-1">
                                         <span class="px-2 py-0 fg-white text-bold" :style="{ backgroundColor: t.color, borderRadius: '3px' }">{{ t.name }}</span>
@@ -300,7 +300,7 @@
                     <div class="cell-12 cell-md-6 mb-4">
                         <div class="card w-100 h-100 m-0">
                             <div class="card-header"><div class="text-bold h5 m-0">PvP League Preparedness</div></div>
-                            <div class="card-content p-4">
+                            <div class="card-content d-block p-4">
                                 <div class="row">
                                     <div class="cell-12 cell-sm-4 mb-2">
                                         <div class="p-3 border bd-default text-center">
@@ -332,7 +332,7 @@
                     <div class="cell-12 cell-md-6 mb-4">
                         <div class="card w-100 h-100 m-0">
                             <div class="card-header"><div class="text-bold h5 m-0">Top Combat Powerhouses</div></div>
-                            <div class="card-content p-0">
+                            <div class="card-content d-block p-0">
                                 <table class="table striped row-hover compact m-0">
                                     <tbody>
                                         <tr v-for="p in stats_topPowerhouses" :key="p.id" class="c-pointer" @click="openPokemonModal(p)">
@@ -351,7 +351,7 @@
                     <div class="cell-12 cell-md-6 mb-4">
                         <div class="card w-100 h-100 m-0">
                             <div class="card-header"><div class="text-bold h5 m-0">Resource Investment Estimates</div></div>
-                            <div class="card-content p-0">
+                            <div class="card-content d-block p-0">
                                 <table class="table striped compact m-0">
                                     <tbody>
                                         <tr>
@@ -400,7 +400,7 @@
                     <div class="cell-12 cell-md-6 mb-4">
                         <div class="card w-100 h-100 m-0">
                             <div class="card-header"><div class="text-bold h5 m-0">CP Distribution</div></div>
-                            <div class="card-content p-4">
+                            <div class="card-content d-block p-4">
                                 <div v-for="bucket in stats_cpDistribution" :key="bucket.label" class="mb-2">
                                     <div class="d-flex flex-justify-between text-small mb-1">
                                         <span class="text-bold">{{ bucket.label }}</span>
@@ -418,7 +418,7 @@
                     <div class="cell-12 cell-md-6 mb-4">
                         <div class="card w-100 h-100 m-0">
                             <div class="card-header"><div class="text-bold h5 m-0">Pokémon by Capture Year</div></div>
-                            <div class="card-content p-4">
+                            <div class="card-content d-block p-4">
                                 <div v-for="year in stats_captureByYear" :key="year.label" class="mb-2">
                                     <div class="d-flex flex-justify-between text-small mb-1">
                                         <span class="text-bold">{{ year.label }}</span>
@@ -436,7 +436,7 @@
                     <div class="cell-12 cell-md-6 mb-4">
                         <div class="card w-100 h-100 m-0">
                             <div class="card-header"><div class="text-bold h5 m-0">Most Common Pokémon</div></div>
-                            <div class="card-content p-4">
+                            <div class="card-content d-block p-4">
                                 <div v-for="p in stats_mostCommon" :key="p.name" class="mb-2">
                                     <div class="d-flex flex-justify-between text-small mb-1">
                                         <span class="text-bold">{{ p.name }}</span>
@@ -470,7 +470,7 @@
                     <div class="cell-12 cell-md-6 mb-4">
                         <div class="card w-100 h-100 m-0">
                             <div class="card-header"><div class="text-bold h5 m-0">Mega-Evolved Species ({{ stats_megaEvolvedList.length }})</div></div>
-                            <div class="card-content p-4">
+                            <div class="card-content d-block p-4">
                                 <div class="d-flex flex-wrap gap-2">
                                     <div v-for="p in stats_megaEvolvedList" :key="p.id" class="p-1 border bd-default">
                                         <img :src="p.sprite" :alt="`Pokemon ID ${p.id}`" style="width: 40px; height: 40px; object-fit: contain;" loading="lazy">
@@ -492,7 +492,7 @@
                                 <div class="text-bold h5 m-0">🧹 Pokémon Cleanup</div>
                                 <span v-if="duplicateCount > 0" class="px-2 py-1 text-small bg-amber fg-dark" style="border-radius: 4px;">{{ duplicateCount }} Duplicate Groups</span>
                             </div>
-                            <div class="card-content p-4">
+                            <div class="card-content d-block p-4">
                                 <p class="m-0 fg-gray">Scan your storage for duplicate Pokémon species, forms, and costumes. Compare IVs and easily manage transfers.</p>
                             </div>
                             <div class="card-footer d-flex flex-wrap gap-2">
@@ -509,7 +509,7 @@
                                 <div class="text-bold h5 m-0">🗑️ Trash String Generator</div>
                                 <span class="px-2 py-1 text-small bg-green fg-white" style="border-radius: 4px;">Search Rules</span>
                             </div>
-                            <div class="card-content p-4">
+                            <div class="card-content d-block p-4">
                                 <p class="m-0 fg-gray">Generate precise Pokémon GO search strings to select non-essential Pokémon for mass transfer based on custom keep rules.</p>
                             </div>
                             <div class="card-footer d-flex flex-wrap gap-2">
@@ -526,7 +526,7 @@
                                 <div class="text-bold h5 m-0">⚔️ Raid Team Builder</div>
                                 <span class="px-2 py-1 text-small bg-red fg-white" style="border-radius: 4px;">{{ raidBosses.length }} Raid Bosses</span>
                             </div>
-                            <div class="card-content p-4">
+                            <div class="card-content d-block p-4">
                                 <p class="m-0 fg-gray">Calculate optimal counter teams from your Pokémon storage against current Raid Bosses, Max Battles, or custom enemies.</p>
                             </div>
                             <div class="card-footer d-flex flex-wrap gap-2">
@@ -666,7 +666,7 @@
                                 <span class="px-2 py-0 text-small bg-gray fg-white" style="border-radius: 3px;">{{ species.count }} duplicates</span>
                             </div>
                         </summary>
-                        <div class="card-content p-2">
+                        <div class="card-content d-block p-2">
                             <template v-for="formGroup in species.forms" :key="formGroup.displayName">
                                 <details v-if="formGroup.pokemons.length > 1" class="mb-2 border bd-default p-2">
                                     <summary class="c-pointer text-bold text-small">🎭 {{ formGroup.displayName }} ({{ formGroup.pokemons.length }} items)</summary>
@@ -689,7 +689,7 @@
                                 <span class="px-2 py-0 text-small bg-gray fg-white" style="border-radius: 3px;">{{ group.length }} duplicates</span>
                             </div>
                         </summary>
-                        <div class="card-content p-2">
+                        <div class="card-content d-block p-2">
                             <grid-component :pokemons="group" :is-lite-mode="isLiteMode" @pokemon-clicked="openPokemonModal($event)"></grid-component>
                         </div>
                     </details>
@@ -758,7 +758,7 @@
                             <span class="text-bold text-small">{{ res.desc }}</span>
                             <span class="px-2 py-0 text-small bg-cyan fg-white" style="border-radius: 3px;">{{ res.count }}</span>
                         </div>
-                        <div class="card-content p-3">
+                        <div class="card-content d-block p-3">
                             <textarea readonly class="metro-input w-100 mb-2" rows="2" :value="res.text" @click="$event.target.select()"></textarea>
                             <button type="button" class="button small outline" @click="copyToClipboard(res.text)">Copy to Clipboard</button>
                         </div>

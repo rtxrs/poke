@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </div>
                 <button id="modal-close-btn" type="button" class="button square small flat-button" aria-label="Close"><span class="mif-cross"></span></button>
             </div>
-            <div class="card-content p-4">
+            <div class="card-content d-block p-4">
                 <div class="row mb-4">
                     <div class="cell-6">
                         <div class="text-small fg-gray">Owner</div>
@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </div>
                 <button id="modal-close-btn" type="button" class="button square small flat-button" aria-label="Close"><span class="mif-cross"></span></button>
             </div>
-            <div class="card-content p-4">
+            <div class="card-content d-block p-4">
                 <div class="row mb-4">
                     <div class="cell-4">
                         <div class="text-small fg-gray">Owner</div>
@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <div class="text-bold h5 m-0">Player Profile</div>
                 <button id="modal-close-btn" type="button" class="button square small flat-button" aria-label="Close"><span class="mif-cross"></span></button>
             </div>
-            <div class="card-content p-6 text-center">
+            <div class="card-content d-block p-6 text-center">
                 <div class="d-inline-block" data-role="activity" data-type="ring"></div>
                 <p class="mt-3 fg-gray">Loading player profile...</p>
             </div>
@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <div class="text-bold h5 m-0">${renderPlayerBadge({ userId: details.userId, publicId: details.publicId })}</div>
                     <button id="modal-close-btn" type="button" class="button square small flat-button" aria-label="Close"><span class="mif-cross"></span></button>
                 </div>
-                <div class="card-content p-4" style="max-height: 75vh; overflow-y: auto;">
+                <div class="card-content d-block p-4" style="max-height: 75vh; overflow-y: auto;">
                     <div class="row mb-4">
                         <div class="cell-6 cell-md-3 mb-2">
                             <div class="p-3 border bd-default text-center">
@@ -260,7 +260,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <div class="text-bold h5 m-0">Error</div>
                     <button id="modal-close-btn" type="button" class="button square small flat-button" aria-label="Close"><span class="mif-cross"></span></button>
                 </div>
-                <div class="card-content p-4">
+                <div class="card-content d-block p-4">
                     <div class="remark alert">Error: ${error.message}</div>
                 </div>
             `);
@@ -273,7 +273,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <div class="text-bold h5 m-0">Rarity Calculation</div>
                 <button id="modal-close-btn" type="button" class="button square small flat-button" aria-label="Close"><span class="mif-cross"></span></button>
             </div>
-            <div class="card-content p-4">
+            <div class="card-content d-block p-4">
                 <p class="mb-3">Rarity is calculated by multiplying the odds of a Pokémon's rarest traits.</p>
                 <ul class="mb-3">
                     <li><strong>Lucky Trade Odds:</strong> 1 in 20.</li>

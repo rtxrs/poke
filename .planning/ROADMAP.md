@@ -16,7 +16,7 @@ This 6-phase vertical-slice roadmap migrates the entire `poke` multi-page fronte
 - [x] **Phase 4: Private Dashboard Core & Inventory** - Migrate `private.html` shell, search/filter controls, tabs, and Pokémon inventory cards to pure Metro UI v5
 - [x] **Phase 5: Private Dashboard Modals, PvP & Preferences** - Migrate detail dialogs, PvP rank tables, user preferences switches, and action toasts in `private.html`
 - [x] **Phase 6: Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup** - Delete all 10 custom CSS files, remove Tailwind/DaisyUI and `src/App.vue`, and verify clean `pnpm build` and `pnpm test`
-- [ ] **Phase 7: Layout & Grid Correction** - Fix overlaps and grid misuse across all pages using only Metro UI v5 grid/utilities/components, verified with responsive screenshots
+- [x] **Phase 7: Layout & Grid Correction** - Fix overlaps and grid misuse across all pages using only Metro UI v5 grid/utilities/components, verified with responsive screenshots
 
 ## Phase Details
 
@@ -123,7 +123,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 07-01-PLAN.md — Class audit, baseline screenshots, Metro grid fixes, responsive re-verification
+- [x] 07-01-PLAN.md — Class audit, baseline screenshots, Metro grid fixes, responsive re-verification
 
 ## Progress
 
@@ -138,4 +138,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 4. Private Dashboard Core & Inventory | 2/2 | Complete | 2026-12-16 |
 | 5. Private Dashboard Modals, PvP & Preferences | 2/2 | Complete | 2026-12-16 |
 | 6. Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup | 1/1 | Complete | 2026-12-16 |
-| 7. Layout & Grid Correction | 0/1 | Planned | - |
+| 7. Layout & Grid Correction | 1/1 | Complete | 2026-12-17 |

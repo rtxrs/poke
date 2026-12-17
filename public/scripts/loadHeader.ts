@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 localStorage.setItem('theme', theme);
 
                 if (themeIcon) {
-                    themeIcon.className = isDark ? 'mif-sun' : 'mif-moon';
+                    themeIcon.className = isDark ? 'mif-sunny' : 'mif-moon-right';
                 }
                 if (themeToggleBtn) {
                     themeToggleBtn.setAttribute('aria-pressed', String(isDark));
