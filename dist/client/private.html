@@ -20,8 +20,8 @@
     </script>
     <!-- 1. Include Vue.js library (Production Build) -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-  <script type="module" crossorigin src="/assets/private-kYpTQoSE.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/loadHeader-DPATOR6A.js">
+  <script type="module" crossorigin src="/assets/private-CxGWK5Mz.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/loadHeader-BVsUbOqt.js">
 </head>
 <body>
     <div id="header-placeholder"></div>
@@ -655,7 +655,8 @@
         <!-- Hidden Vue Modal Host (mounted into Metro.dialog.create() on demand) -->
         <div class="d-none">
             <!-- 1. Pokémon Detail Modal -->
-            <div ref="pokemonModalRef" v-if="selectedPokemon" class="p-2" style="max-height: 75vh; overflow-y: auto;">
+            <div ref="pokemonModalRef" class="p-2" style="max-height: 75vh; overflow-y: auto;">
+                <template v-if="selectedPokemon">
                 <div class="d-flex flex-align-center gap-3 mb-4 p-3" :style="createBackgroundStyle(selectedPokemon.typeColors)" style="border-radius: 6px;">
                     <img v-if="!isLiteMode" :src="selectedPokemon.sprite" :alt="selectedPokemon.nickname || selectedPokemon.name" style="width: 72px; height: 72px; object-fit: contain;">
                     <div>
@@ -746,8 +747,8 @@
                         <tr v-if="calculateDps(selectedPokemon)">
                             <td class="text-bold">DPS (Cycle)</td>
                             <td class="text-right text-small">
-                                <div v-if="calculateDps(selectedPokemon).move2">M1 + M2: <strong>{{ calculateDps(selectedPokemon).move2.toFixed(2) }}</strong></div>
-                                <div v-if="calculateDps(selectedPokemon).move3">M1 + M3: <strong>{{ calculateDps(selectedPokemon).move3.toFixed(2) }}</strong></div>
+                                <div v-if="calculateDps(selectedPokemon).move2">M1 + M2: <strong>{{ Number(calculateDps(selectedPokemon).move2 || 0).toFixed(2) }}</strong></div>
+                                <div v-if="calculateDps(selectedPokemon).move3">M1 + M3: <strong>{{ Number(calculateDps(selectedPokemon).move3 || 0).toFixed(2) }}</strong></div>
                             </td>
                         </tr>
                     </tbody>
@@ -756,17 +757,19 @@
                 <h6 class="text-bold mb-2">Details</h6>
                 <table class="table striped compact m-0">
                     <tbody>
-                        <tr><td class="text-bold">Height</td><td class="text-right">{{ selectedPokemon.heightM.toFixed(2) }} m</td></tr>
-                        <tr><td class="text-bold">Weight</td><td class="text-right">{{ selectedPokemon.weightKg.toFixed(2) }} kg</td></tr>
-                        <tr><td class="text-bold">Caught</td><td class="text-right">{{ new Date(selectedPokemon.creationTimeMs).toLocaleDateString() }}</td></tr>
-                        <tr v-if="selectedPokemon.tradedTimeMs > 0"><td class="text-bold">Traded</td><td class="text-right">{{ new Date(selectedPokemon.tradedTimeMs).toLocaleDateString() }}</td></tr>
+                        <tr><td class="text-bold">Height</td><td class="text-right">{{ Number(selectedPokemon.heightM || 0).toFixed(2) }} m</td></tr>
+                        <tr><td class="text-bold">Weight</td><td class="text-right">{{ Number(selectedPokemon.weightKg || 0).toFixed(2) }} kg</td></tr>
+                        <tr><td class="text-bold">Caught</td><td class="text-right">{{ new Date(Number(selectedPokemon.creationTimeMs) || 0).toLocaleDateString() }}</td></tr>
+                        <tr v-if="selectedPokemon.tradedTimeMs > 0"><td class="text-bold">Traded</td><td class="text-right">{{ new Date(Number(selectedPokemon.tradedTimeMs) || 0).toLocaleDateString() }}</td></tr>
                         <tr v-if="selectedPokemon.hasMegaEvolved"><td class="text-bold">Mega Evolved</td><td class="text-right">Yes</td></tr>
                     </tbody>
                 </table>
+                </template>
             </div>
 
             <!-- 2. Consolidated Cleanup Modal -->
-            <div ref="cleanupModalRef" v-if="showCleanupModal" class="p-2" style="max-height: 75vh; overflow-y: auto;">
+            <div ref="cleanupModalRef" class="p-2" style="max-height: 75vh; overflow-y: auto;">
+                <template v-if="showCleanupModal">
                 <div class="d-flex flex-wrap flex-align-center gap-2 mb-3">
                     <button type="button" class="button small outline" @click="copyDuplicatesTrashString()" title="Copy search string for duplicate species to transfer">Copy Duplicates String</button>
                     <label class="d-flex flex-align-center gap-1 c-pointer">
@@ -814,10 +817,12 @@
                         </div>
                     </details>
                 </div>
+                </template>
             </div>
 
             <!-- 3. Consolidated Trash String Generator Modal -->
-            <div ref="trashModalRef" v-if="showTrashModal" class="p-2" style="max-height: 75vh; overflow-y: auto;">
+            <div ref="trashModalRef" class="p-2" style="max-height: 75vh; overflow-y: auto;">
+                <template v-if="showTrashModal">
                 <div class="d-flex flex-align-center flex-justify-between mb-3">
                     <span class="text-small fg-gray">Define what to <strong>KEEP</strong>. Generated strings select everything else.</span>
                     <button type="button" class="button small outline" @click="applyTrashPreset('strict')">✨ Strict Keeper Preset</button>
@@ -884,10 +889,12 @@
                         </div>
                     </div>
                 </div>
+                </template>
             </div>
 
             <!-- 4. Team Builder Modal -->
-            <div ref="teamBuilderModalRef" v-if="showTeamBuilderModal" class="p-2" style="max-height: 75vh; overflow-y: auto;">
+            <div ref="teamBuilderModalRef" class="p-2" style="max-height: 75vh; overflow-y: auto;">
+                <template v-if="showTeamBuilderModal">
                 <div class="d-flex flex-wrap gap-2 mb-3">
                     <button type="button" :class="teamBuilderMode === 'raid' ? 'button small primary' : 'button small outline'" @click="teamBuilderMode = 'raid'">Raid Boss</button>
                     <button type="button" :class="teamBuilderMode === 'max_battle_list' ? 'button small primary' : 'button small outline'" @click="teamBuilderMode = 'max_battle_list'">Max Battles</button>
@@ -954,10 +961,12 @@
                 </div>
 
                 <grid-component :pokemons="activeTabSuggestions" :is-lite-mode="isLiteMode" @pokemon-clicked="openPokemonModal($event)"></grid-component>
+                </template>
             </div>
 
             <!-- 5. Avatar Selection Modal -->
-            <div ref="avatarModalRef" v-if="showAvatarModal" class="p-2">
+            <div ref="avatarModalRef" class="p-2">
+                <template v-if="showAvatarModal">
                 <div class="d-flex flex-justify-end mb-3">
                     <button type="button" class="button primary" @click="saveAvatar" :disabled="savingAvatar">
                         {{ savingAvatar ? 'Saving...' : 'Save Selection' }}
@@ -976,6 +985,7 @@
                     </div>
                     <div v-if="loadingAvatars" class="text-center py-3 fg-gray">Loading...</div>
                 </div>
+                </template>
             </div>
         </div>
         

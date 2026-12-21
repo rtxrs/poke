@@ -36,11 +36,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             }
 
-            // Initialize Metro UI components on dynamically injected header/subheader DOM
-            if (window.Metro && typeof window.Metro.init === 'function') {
-                window.Metro.init();
-            }
-
             const mainTitle = document.getElementById('main-title');
             const navHome = document.getElementById('nav-home');
             const navLogin = document.getElementById('nav-login');
@@ -50,11 +45,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             const mainAppbar = document.getElementById('main-appbar');
 
             const setLinkVisibility = (home = false, login = false, register = false, dashboard = false, logout = false) => {
-                if (navHome) navHome.parentElement.style.display = home ? 'block' : 'none';
-                if (navLogin) navLogin.parentElement.style.display = login ? 'block' : 'none';
-                if (navRegister) navRegister.parentElement.style.display = register ? 'block' : 'none';
-                if (navDashboard) navDashboard.parentElement.style.display = dashboard ? 'block' : 'none';
-                if (navLogout) navLogout.parentElement.style.display = logout ? 'block' : 'none';
+                if (navHome) navHome.parentElement.style.display = home ? '' : 'none';
+                if (navLogin) navLogin.parentElement.style.display = login ? '' : 'none';
+                if (navRegister) navRegister.parentElement.style.display = register ? '' : 'none';
+                if (navDashboard) navDashboard.parentElement.style.display = dashboard ? '' : 'none';
+                if (navLogout) navLogout.parentElement.style.display = logout ? '' : 'none';
             };
 
             const path = window.location.pathname;
@@ -116,6 +111,29 @@ document.addEventListener('DOMContentLoaded', async () => {
                     mainTitle.textContent = authStatus.username || 'Player Dashboard';
                 }
             }
+
+            // Initialize Metro UI components AFTER auth link visibility & title are set
+            if (window.Metro && typeof window.Metro.init === 'function') {
+                window.Metro.init();
+            }
+
+            // Sync active subheader tab highlight on load & hashchange
+            const syncSubheaderActiveTab = () => {
+                const subLinks = document.querySelectorAll('.sub-header a');
+                if (!subLinks.length) return;
+                const validTabs = ['character', 'pokemon', 'pokedex', 'statistics', 'tools'];
+                const rawHash = window.location.hash.replace('#', '');
+                const active = validTabs.includes(rawHash) ? rawHash : 'character';
+                subLinks.forEach((link) => {
+                    const isActive = link.id === `nav-${active}`;
+                    link.classList.toggle('active', isActive);
+                    link.classList.toggle('bg-cobalt', isActive);
+                    link.classList.toggle('fg-white', isActive);
+                    link.classList.toggle('text-bold', isActive);
+                });
+            };
+            syncSubheaderActiveTab();
+            window.addEventListener('hashchange', syncSubheaderActiveTab);
 
             const appBarMenu = document.querySelector('.app-bar-menu');
             if (appBarMenu) {

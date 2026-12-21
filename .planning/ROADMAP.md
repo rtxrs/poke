@@ -18,7 +18,7 @@ This 6-phase vertical-slice roadmap migrates the entire `poke` multi-page fronte
 - [x] **Phase 6: Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup** - Delete all 10 custom CSS files, remove Tailwind/DaisyUI and `src/App.vue`, and verify clean `pnpm build` and `pnpm test`
 - [x] **Phase 7: Layout & Grid Correction** - Fix overlaps and grid misuse across all pages using only Metro UI v5 grid/utilities/components, verified with responsive screenshots
 - [x] **Phase 8: Modern Card, Infographic & Statistics Redesign** - Redesign Pokémon cards, Character infographics, Statistics bento grid, Pokédex, and Tools cards using native Metro UI v5 components and responsive breakpoints
-- [ ] **Phase 9: Header, Tabs & Modals Fixes** - Fix shared app-bar header/mobile menu, subheader active tabs, all Private & Public modals, and verify against production
+- [x] **Phase 9: Header, Tabs & Modals Fixes** - Fix shared app-bar header/mobile menu, subheader active tabs, all Private & Public modals, and verify against production
 
 ## Phase Details
 
@@ -144,7 +144,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 09-01-PLAN.md — Fix header/mobile menu, subheader active tabs, all Private & Public modals, and verify interactively in Playwright
+- [x] 09-01-PLAN.md — Fix header/mobile menu, subheader active tabs, all Private & Public modals, and verify interactively in Playwright
 
 ## Progress
 
@@ -161,4 +161,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 6. Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup | 1/1 | Complete | 2026-12-16 |
 | 7. Layout & Grid Correction | 1/1 | Complete | 2026-12-17 |
 | 8. Modern Card, Infographic & Statistics Redesign | 2/2 | Complete | 2026-12-21 |
-| 9. Header, Tabs & Modals Fixes | 0/1 | Planned | - |
+| 9. Header, Tabs & Modals Fixes | 1/1 | Complete | 2026-12-21 |

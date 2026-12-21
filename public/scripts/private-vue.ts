@@ -594,16 +594,26 @@ createApp({
                     const el = elRef.value;
                     if (!el || !window.Metro || !window.Metro.dialog || typeof window.Metro.dialog.create !== 'function') return;
                     if (activeDialog) {
-                        window.Metro.dialog.close(activeDialog);
+                        const prev = activeDialog;
                         activeDialog = null;
+                        window.Metro.dialog.close(prev);
                     }
                     originalParent = el.parentNode;
+                    const modalWidth = Math.min(width, Math.max(300, window.innerWidth - 24));
                     activeDialog = window.Metro.dialog.create({
                         title: getTitle(val),
-                        content: el,
-                        width,
+                        content: '<div class="poke-modal-mount"></div>',
+                        width: modalWidth,
                         overlayClickClose: true,
+                        closeAction: true,
                         closeButton: true,
+                        defaultActions: false,
+                        customButtons: [
+                            {
+                                text: 'Close',
+                                cls: 'js-dialog-close outline'
+                            }
+                        ],
                         onClose: () => {
                             if (originalParent && el.parentNode !== originalParent) {
                                 originalParent.appendChild(el);
@@ -614,9 +624,23 @@ createApp({
                             }
                         }
                     });
+                    const dlgNode = activeDialog && activeDialog[0] ? activeDialog[0] : activeDialog;
+                    const mountEl = dlgNode && dlgNode.querySelector ? dlgNode.querySelector('.poke-modal-mount') : null;
+                    if (mountEl) {
+                        mountEl.appendChild(el);
+                    }
+                    try {
+                        const plugin = window.Metro.getPlugin && dlgNode ? window.Metro.getPlugin(dlgNode, 'dialog') : null;
+                        if (plugin && typeof plugin.setPosition === 'function') {
+                            plugin.setPosition();
+                        }
+                    } catch {}
                 } else if (activeDialog && window.Metro && window.Metro.dialog) {
                     const dlg = activeDialog;
                     activeDialog = null;
+                    if (originalParent && elRef.value && elRef.value.parentNode !== originalParent) {
+                        originalParent.appendChild(elRef.value);
+                    }
                     window.Metro.dialog.close(dlg);
                 }
             });
@@ -1851,11 +1875,11 @@ pokemons.sort((a, b) => {
             }
             // Update active class on subheader links
             document.querySelectorAll('.sub-header a').forEach(link => {
-                if (link.id === `nav-${activeTab.value}`) {
-                    link.classList.add('active');
-                } else {
-                    link.classList.remove('active');
-                }
+                const isActive = link.id === `nav-${activeTab.value}`;
+                link.classList.toggle('active', isActive);
+                link.classList.toggle('bg-cobalt', isActive);
+                link.classList.toggle('fg-white', isActive);
+                link.classList.toggle('text-bold', isActive);
             });
         };
 
