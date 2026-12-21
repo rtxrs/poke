@@ -141,7 +141,10 @@ Plans:
 **Goal**: Fix shared header/mobile menu, subheader active tab state & mobile responsiveness, all Private & Public modals, and verify against production.
 **Depends on**: Phase 8
 **Requirements**: [FIX-01]
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 09-01-PLAN.md — Fix header/mobile menu, subheader active tabs, all Private & Public modals, and verify interactively in Playwright
 
 ## Progress
 
@@ -158,4 +161,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 6. Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup | 1/1 | Complete | 2026-12-16 |
 | 7. Layout & Grid Correction | 1/1 | Complete | 2026-12-17 |
 | 8. Modern Card, Infographic & Statistics Redesign | 2/2 | Complete | 2026-12-21 |
-| 9. Header, Tabs & Modals Fixes | 0/TBD | Not started | - |
+| 9. Header, Tabs & Modals Fixes | 0/1 | Planned | - |
