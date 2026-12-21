@@ -17,6 +17,7 @@ This 6-phase vertical-slice roadmap migrates the entire `poke` multi-page fronte
 - [x] **Phase 5: Private Dashboard Modals, PvP & Preferences** - Migrate detail dialogs, PvP rank tables, user preferences switches, and action toasts in `private.html`
 - [x] **Phase 6: Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup** - Delete all 10 custom CSS files, remove Tailwind/DaisyUI and `src/App.vue`, and verify clean `pnpm build` and `pnpm test`
 - [x] **Phase 7: Layout & Grid Correction** - Fix overlaps and grid misuse across all pages using only Metro UI v5 grid/utilities/components, verified with responsive screenshots
+- [ ] **Phase 8: Modern Card, Infographic & Statistics Redesign** - Redesign Pokémon cards, Character infographics, Statistics bento grid, Pokédex, and Tools cards using native Metro UI v5 components and responsive breakpoints
 
 ## Phase Details
 
@@ -125,6 +126,12 @@ Plans:
 Plans:
 - [x] 07-01-PLAN.md — Class audit, baseline screenshots, Metro grid fixes, responsive re-verification
 
+### Phase 8: Modern Card, Infographic & Statistics Redesign
+**Goal**: Redesign Pokémon cards, Character tab infographics, Statistics tab bento layout, and Pokédex/Tools cards using native Metro UI v5 visual components and responsive breakpoints with zero custom CSS.
+**Depends on**: Phase 7
+**Requirements**: [RED-01]
+**Plans**: TBD
+
 ## Progress
 
 **Execution Order:**
@@ -139,3 +146,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 5. Private Dashboard Modals, PvP & Preferences | 2/2 | Complete | 2026-12-16 |
 | 6. Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup | 1/1 | Complete | 2026-12-16 |
 | 7. Layout & Grid Correction | 1/1 | Complete | 2026-12-17 |
+| 8. Modern Card, Infographic & Statistics Redesign | 0/TBD | Not started | - |
