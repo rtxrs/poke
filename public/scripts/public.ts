@@ -148,8 +148,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                         <span class="text-bold">${label}</span>
                         <span class="text-bold">${val}/15</span>
                     </div>
-                    <div class="bg-lightGray" style="height: 10px; border-radius: 5px; overflow: hidden;">
-                        <div class="${barClass}" style="width: ${pct}%; height: 100%;"></div>
+                    <div class="progress-component w-100">
+                        <div class="progress small">
+                            <div class="bar ${barClass}" style="width: ${pct}%;"></div>
+                        </div>
                     </div>
                 </div>
             `;

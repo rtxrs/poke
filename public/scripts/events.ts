@@ -146,7 +146,7 @@ async function loadEvents() {
 
         if (hasMore) {
             html += `
-                <button id="toggle-events-btn" type="button" class="button small outline w-100 mt-3">
+                <button id="toggle-events-btn" type="button" class="button small bg-cobalt fg-white w-100 mt-3">
                     ${showAllEvents ? 'Show Less' : `Show All (${totalCount})`}
                 </button>
             `;

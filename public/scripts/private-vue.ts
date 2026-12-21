@@ -94,11 +94,11 @@ function getBadges(p, name, limitRank = true) {
     if (!p || !p.pokemonDisplay) return name;
 
     const icons = {
-        mighty: `<svg width="14" height="14" fill="black" viewBox="0 0 24 24"><path d="M21.9 2.1a1 1 0 0 0-1.4 0l-4.9 4.9c-.6-.2-1.3-.1-1.7.3L12 9.2l-1.9-1.9a1 1 0 0 0-1.4 0L2.1 13.9a1 1 0 0 0 0 1.4l3.5 3.5-3.5 3.5a1 1 0 1 0 1.4 1.4l3.5-3.5 3.5 3.5a1 1 0 0 0 1.4 0l6.6-6.6c.4-.4.5-1.1.3-1.7l4.9-4.9a1 1 0 0 0 0-1.4l-2.1-2.1zM6.3 17.7L3.5 14.9l4.9-4.9 2.8 2.8-4.9 4.9zm9.9-9.9l-2.8-2.8 4.9-4.9 2.8 2.8-4.9 4.9z"/></svg>`,
+        mighty: `<svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M21.9 2.1a1 1 0 0 0-1.4 0l-4.9 4.9c-.6-.2-1.3-.1-1.7.3L12 9.2l-1.9-1.9a1 1 0 0 0-1.4 0L2.1 13.9a1 1 0 0 0 0 1.4l3.5 3.5-3.5 3.5a1 1 0 1 0 1.4 1.4l3.5-3.5 3.5 3.5a1 1 0 0 0 1.4 0l6.6-6.6c.4-.4.5-1.1.3-1.7l4.9-4.9a1 1 0 0 0 0-1.4l-2.1-2.1zM6.3 17.7L3.5 14.9l4.9-4.9 2.8 2.8-4.9 4.9zm9.9-9.9l-2.8-2.8 4.9-4.9 2.8 2.8-4.9 4.9z"/></svg>`,
         shiny: `<svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2h7.6l-6.2 4.5 2.4 7.3-6.2-4.5-6.2 4.5 2.4-7.3-6.2-4.5h7.6z"/></svg>`,
         lucky: `<svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 10a2.5 2.5 0 1 0-2.5-2.5A2.5 2.5 0 0 0 12 10zm-2 2a2.5 2.5 0 1 0-2.5 2.5A2.5 2.5 0 0 0 10 12zm2 2a2.5 2.5 0 1 0 2.5 2.5A2.5 2.5 0 0 0 12 14zm2-2a2.5 2.5 0 1 0 2.5-2.5A2.5 2.5 0 0 0 14 12zm-3 2c0 2-2 4-4 4"/></svg>`,
         traded: `<svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 8l-4 4h3c0 3.31-2.69 6-6 6-1.01 0-1.97-.25-2.8-.7l-1.46 1.46C8.97 19.54 10.43 20 12 20c4.42 0 8-3.58 8-8h3l-4-4zM6 12c0-3.31 2.69-6 6-6 1.01 0 1.97.25 2.8.7l1.46-1.46C15.03 4.46 13.57 4 12 4c-4.42 0-8 3.58-8 8H1l4 4 4-4H6z"/></svg>`,
-        zeroIv: `<svg width="14" height="14" fill="black" viewBox="0 0 24 24"><path d="M5 16L3 5L8.5 10L12 3L15.5 10L21 5L19 16H5M19 19C19 19.6 18.6 20 18 20H6C5.4 20 5 19.6 5 19V18H19V19Z"/></svg>`,
+        zeroIv: `<svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M5 16L3 5L8.5 10L12 3L15.5 10L21 5L19 16H5M19 19C19 19.6 18.6 20 18 20H6C5.4 20 5 19.6 5 19V18H19V19Z"/></svg>`,
         perfect: `<svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M5 16L3 5L8.5 10L12 3L15.5 10L21 5L19 16H5M19 19C19 19.6 18.6 20 18 20H6C5.4 20 5 19.6 5 19V18H19V19Z"/></svg>`,
         shadow: `<svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C11.5 3 10 6.5 10.5 8c.5 1.5 2 1.5 2.5 3s.5 2-.5 3c-1 1-2 .5-3-.5S9 11 9 9.5c0-2-2-4.5-3-5.5 1 2.5.5 6-.5 7.5S3.5 14 4 16c.5 2 2.5 4 4.5 4.5 3.5 1 7.5-.5 9-3.5 1.5-3 1-7-.5-9-1.5-2-3.5-3.5-5-6z"/></svg>`,
         purified: `<svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M4 12h4m12 0h-4m-1.48-6.52l-2.83 2.83M8.31 15.69l-2.83 2.83m14.14 0l-2.83-2.83M8.31 8.31L5.48 5.48M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>`,
@@ -113,7 +113,7 @@ function getBadges(p, name, limitRank = true) {
     const pill = (cls, title, content) =>
         `<span class="d-inline-flex flex-align-center px-1 py-0 mr-1 mb-1 text-small ${cls}" style="border-radius: 4px;" title="${title}">${content}</span>`;
 
-    if (p.pokemonDisplay.isStrongPokemon) badges.push(pill('bg-dark fg-white', 'Mighty', icons.mighty));
+    if (p.pokemonDisplay.isStrongPokemon) badges.push(pill('bg-steel fg-white', 'Mighty', icons.mighty));
     if (p.pokemonDisplay.shiny) badges.push(pill('bg-amber fg-dark', 'Shiny', icons.shiny));
     if (p.isLucky) {
         badges.push(pill('bg-yellow fg-dark', 'Lucky', icons.lucky));
@@ -124,7 +124,7 @@ function getBadges(p, name, limitRank = true) {
     
     const ivPercent = getIvPercent(p);
     if (p.individualAttack === 0 && p.individualDefense === 0 && p.individualStamina === 0) {
-        badges.push(pill('bg-gray fg-white', '0 IV', icons.zeroIv));
+        badges.push(pill('bg-gray fg-dark', '0 IV', icons.zeroIv));
     } else if (parseFloat(ivPercent) >= 100) {
         badges.push(pill('bg-red fg-white', 'Perfect', icons.perfect));
     }
@@ -374,8 +374,8 @@ const GridComponent = {
             <div class="row">
                 <div v-for="p in visiblePokemons" :key="p.id" class="cell-6 cell-sm-6 cell-md-4 cell-lg-3 cell-xl-2 mb-3">
                     <div class="card w-100 h-100 m-0 c-pointer border-radius-6 d-flex flex-column" @click="$emit('pokemon-clicked', p)">
-                        <div v-if="!isLiteMode && p.sprite" class="pos-relative p-3 text-center border-bottom bd-default" :style="createBackgroundStyle(p.typeColors)">
-                            <span class="pos-absolute px-2 py-0 text-small text-bold bg-dark fg-white border-radius-4" style="top: 6px; right: 6px; opacity: 0.9;">CP {{ p.cp }}</span>
+                        <div v-if="!isLiteMode && p.sprite" class="pos-relative p-3 text-center border-bottom bd-default bg-dark" :style="createBackgroundStyle(p.typeColors)">
+                            <span class="pos-absolute px-2 py-0 text-small text-bold bg-cobalt fg-white border-radius-4" style="top: 6px; right: 6px;">CP {{ p.cp }}</span>
                             <img :src="p.sprite" :alt="displayName(p)" class="mx-auto d-block" style="width: 72px; height: 72px; object-fit: contain;" loading="lazy" decoding="async" />
                         </div>
                         <div class="card-content p-3 d-flex flex-column flex-justify-between" style="flex-grow: 1;">
@@ -611,7 +611,7 @@ createApp({
                         customButtons: [
                             {
                                 text: 'Close',
-                                cls: 'js-dialog-close outline'
+                                cls: 'js-dialog-close bg-cobalt fg-white'
                             }
                         ],
                         onClose: () => {

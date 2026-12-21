@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark-side">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,17 +11,10 @@
     <link rel="shortcut icon" href="/assets/favicon-BR64d0U5.ico">
     <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/metro.css">
     <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/icons.css">
-    <script>
-      (function() {
-        var saved = localStorage.getItem('theme');
-        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        if (theme === 'dark') document.documentElement.classList.add('dark-side');
-      })();
-    </script>
     <!-- 1. Include Vue.js library (Production Build) -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-  <script type="module" crossorigin src="/assets/private-CxGWK5Mz.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/loadHeader-BVsUbOqt.js">
+  <script type="module" crossorigin src="/assets/private-C-vbQpDt.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/loadHeader-Jf0om8dg.js">
 </head>
 <body>
     <div id="header-placeholder"></div>
@@ -233,7 +226,7 @@
                     <div class="row">
                         <div v-for="entry in pokedexDisplayData" :key="entry.uniqueId" class="cell-6 cell-sm-4 cell-md-3 cell-lg-2 cell-xl-2 mb-3">
                             <div class="card w-100 h-100 m-0 border-radius-6 d-flex flex-column" :style="!entry.isCaught ? 'opacity: 0.45;' : ''">
-                                <div class="pos-relative p-2 text-center border-bottom bd-default" :style="isLiteMode ? createBackgroundStyle(entry.typeColors) : createBackgroundStyle(entry.typeColors)">
+                                <div class="pos-relative p-2 text-center border-bottom bd-default bg-dark" :style="isLiteMode ? createBackgroundStyle(entry.typeColors) : createBackgroundStyle(entry.typeColors)">
                                     <span class="pos-absolute px-1 py-0 text-small bg-dark fg-white border-radius-4" style="top: 4px; right: 4px; opacity: 0.85;">#{{ entry.dexNr }}</span>
                                     <img v-if="!isLiteMode" :src="entry.sprite" :alt="entry.name" class="mx-auto d-block" style="width: 60px; height: 60px; object-fit: contain;" loading="lazy">
                                 </div>
@@ -333,9 +326,9 @@
                                 <div class="p-3 border bd-default border-radius-6">
                                     <div class="d-flex flex-justify-between flex-align-center mb-2">
                                         <span class="text-bold">Nundo (0%)</span>
-                                        <span class="px-2 py-0 bg-dark fg-white text-bold text-small border-radius-4">{{ stats_perfectNundo.nundo }}</span>
+                                        <span class="px-2 py-0 bg-steel fg-white text-bold text-small border-radius-4">{{ stats_perfectNundo.nundo }}</span>
                                     </div>
-                                    <div class="progress-component progress-dark w-100">
+                                    <div class="progress-component progress-steel w-100">
                                         <div class="progress">
                                             <div class="bar" :style="{ width: (stats_perfectNundo.nundoPerc || 1) + '%' }"></div>
                                         </div>
@@ -657,7 +650,7 @@
             <!-- 1. Pokémon Detail Modal -->
             <div ref="pokemonModalRef" class="p-2" style="max-height: 75vh; overflow-y: auto;">
                 <template v-if="selectedPokemon">
-                <div class="d-flex flex-align-center gap-3 mb-4 p-3" :style="createBackgroundStyle(selectedPokemon.typeColors)" style="border-radius: 6px;">
+                <div class="d-flex flex-align-center gap-3 mb-4 p-3 border bd-default border-radius-6 bg-dark fg-white" :style="createBackgroundStyle(selectedPokemon.typeColors)">
                     <img v-if="!isLiteMode" :src="selectedPokemon.sprite" :alt="selectedPokemon.nickname || selectedPokemon.name" style="width: 72px; height: 72px; object-fit: contain;">
                     <div>
                         <div class="h5 text-bold m-0">{{ selectedPokemon.nickname || selectedPokemon.name }}</div>

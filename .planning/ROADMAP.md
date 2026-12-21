@@ -19,7 +19,7 @@ This 6-phase vertical-slice roadmap migrates the entire `poke` multi-page fronte
 - [x] **Phase 7: Layout & Grid Correction** - Fix overlaps and grid misuse across all pages using only Metro UI v5 grid/utilities/components, verified with responsive screenshots
 - [x] **Phase 8: Modern Card, Infographic & Statistics Redesign** - Redesign Pokémon cards, Character infographics, Statistics bento grid, Pokédex, and Tools cards using native Metro UI v5 components and responsive breakpoints
 - [x] **Phase 9: Header, Tabs & Modals Fixes** - Fix shared app-bar header/mobile menu, subheader active tabs, all Private & Public modals, and verify against production
-- [ ] **Phase 10: Dark Mode Only & Contrast Optimization** - Remove light mode and `#theme-toggle`, enforce `.dark-side` across all 5 pages, and optimize text/background contrast everywhere using pure Metro UI v5
+- [x] **Phase 10: Dark Mode Only & Contrast Optimization** - Remove light mode and `#theme-toggle`, enforce `.dark-side` across all 5 pages, and optimize text/background contrast everywhere using pure Metro UI v5
 
 ## Phase Details
 
@@ -154,7 +154,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 10-01-PLAN.md — Enforce dark-side on all 5 pages, remove #theme-toggle, optimize dark contrast, and verify visually in Playwright
+- [x] 10-01-PLAN.md — Enforce dark-side on all 5 pages, remove #theme-toggle, optimize dark contrast, and verify visually in Playwright
 
 ## Progress
 
@@ -172,4 +172,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 7. Layout & Grid Correction | 1/1 | Complete | 2026-12-17 |
 | 8. Modern Card, Infographic & Statistics Redesign | 2/2 | Complete | 2026-12-21 |
 | 9. Header, Tabs & Modals Fixes | 1/1 | Complete | 2026-12-21 |
-| 10. Dark Mode Only & Contrast Optimization | 0/1 | Planned | - |
+| 10. Dark Mode Only & Contrast Optimization | 1/1 | Complete | 2026-12-21 |

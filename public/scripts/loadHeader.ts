@@ -140,39 +140,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 appBarMenu.classList.add('nav-ready');
             }
 
-            // --- OS-Aware Theme Toggle Logic ---
-            const themeToggleBtn = document.getElementById('theme-toggle');
-            const themeIcon = document.getElementById('theme-icon');
-
-            const getInitialTheme = () => {
-                const saved = localStorage.getItem('theme');
-                if (saved === 'dark' || saved === 'light') return saved;
-                return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            };
-
-            const updateThemeUI = (theme) => {
-                const isDark = theme === 'dark';
-                document.documentElement.classList.toggle('dark-side', isDark);
-                document.body.setAttribute('data-theme', theme);
-                localStorage.setItem('theme', theme);
-
-                if (themeIcon) {
-                    themeIcon.className = isDark ? 'mif-sunny' : 'mif-moon-right';
-                }
-                if (themeToggleBtn) {
-                    themeToggleBtn.setAttribute('aria-pressed', String(isDark));
-                    themeToggleBtn.setAttribute('title', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-                }
-            };
-
-            updateThemeUI(getInitialTheme());
-
-            if (themeToggleBtn) {
-                themeToggleBtn.addEventListener('click', () => {
-                    const current = document.documentElement.classList.contains('dark-side') ? 'dark' : 'light';
-                    updateThemeUI(current === 'dark' ? 'light' : 'dark');
-                });
-            }
+            // --- Dark Mode Only ---
+            document.documentElement.classList.add('dark-side');
+            document.body.setAttribute('data-theme', 'dark');
 
             // --- Lite Mode Logic (Metro UI d-none on images) ---
             const liteModeToggle = document.getElementById('lite-mode-toggle');
