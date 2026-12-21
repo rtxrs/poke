@@ -50,6 +50,7 @@ Requirements for the Metro UI v5 frontend migration. Each maps to a roadmap phas
 - [x] **RED-01**: Pokémon cards, Character tab infographics, Statistics tab KPI hero strip & bento grid, Pokédex cards, and Tools cards use modern native Metro UI v5 components with full responsiveness and zero custom CSS.
 - [x] **FIX-01**: Header app-bar, scrollable subheader active tabs, all 5 Private Dashboard `Metro.dialog.create()` modals, and Public `index.html` `<dialog>` modals work reliably across desktop and mobile with zero Vue/console errors.
 - [x] **DRK-01**: Entire application runs exclusively in Metro UI v5 dark mode (`.dark-side`) with `#theme-toggle` removed and crisp text/background contrast verified across all pages and modals.
+- [x] **OPT-01**: Public 3-column grid is equal-height on desktop with Column 1 split 70%/30%, Raid/Max boss lists scroll horizontally, header nav is uniformly aligned, subheader tabs are centered, and dark-mode buttons are high contrast.
 
 ## v2 Requirements
 
@@ -97,6 +98,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RED-01 | Phase 8 | Complete |
 | FIX-01 | Phase 9 | Complete |
 | DRK-01 | Phase 10 | Complete |
+| OPT-01 | Phase 11 | Complete |
 
 **Coverage:**
 - v1 requirements: 19 total

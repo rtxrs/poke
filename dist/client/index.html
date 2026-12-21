@@ -11,7 +11,7 @@
     <link rel="shortcut icon" href="/assets/favicon-BR64d0U5.ico">
     <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/metro.css">
     <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/icons.css">
-  <script type="module" crossorigin src="/assets/main-BDgZFuFj.js"></script>
+  <script type="module" crossorigin src="/assets/main-zrBksM1_.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/loadHeader-Jf0om8dg.js">
 </head>
 <body>
@@ -26,17 +26,17 @@
         </div>
 
         <!-- 3-column Metro UI responsive grid -->
-        <div id="rankings-grid" class="row d-none">
-            <!-- Column 1: Events + Recent Player Activity -->
-            <div class="cell-12 cell-lg-4 mb-4">
-                <div class="card w-100 mb-4">
-                    <div class="card-header d-flex flex-justify-between flex-align-center">
+        <div id="rankings-grid" class="row d-none flex-align-stretch">
+            <!-- Column 1: Events (70%) + Recent Player Activity (30%) -->
+            <div id="rankings-col-1" class="cell-12 cell-lg-4 mb-4 d-flex flex-column gap-3" style="min-height: 0;">
+                <div id="events-card" class="card w-100 m-0 d-flex flex-column" style="min-height: 0;">
+                    <div class="card-header d-flex flex-justify-between flex-align-center" style="flex-shrink: 0;">
                         <span class="text-bold h5 m-0">Current & Upcoming Events</span>
-                        <button id="expand-events-btn" type="button" class="button square small outline" aria-label="Expand events timeline" aria-expanded="false">
+                        <button id="expand-events-btn" type="button" class="button square small bg-steel fg-white" aria-label="Expand events timeline" aria-expanded="false">
                             <span class="mif-enlarge"></span>
                         </button>
                     </div>
-                    <div class="card-content d-block p-3">
+                    <div class="card-content d-block p-3" style="flex: 1 1 auto; overflow-y: auto; min-height: 0;">
                         <div id="events-container">
                             <div class="d-flex flex-justify-center py-4">
                                 <div data-role="activity" data-type="ring"></div>
@@ -45,11 +45,11 @@
                     </div>
                 </div>
 
-                <div class="card w-100 ranking-column">
-                    <div class="card-header">
+                <div id="recent-card" class="card w-100 m-0 ranking-column d-flex flex-column" style="min-height: 0;">
+                    <div class="card-header" style="flex-shrink: 0;">
                         <div class="text-bold h5 m-0">Recent Player Activity</div>
                     </div>
-                    <div class="card-content d-block p-0">
+                    <div class="card-content d-block p-0" style="flex: 1 1 auto; overflow-y: auto; min-height: 0;">
                         <div class="overflow">
                             <table class="table striped row-hover compact m-0">
                                 <thead>
@@ -64,20 +64,20 @@
                             </table>
                         </div>
                     </div>
-                    <div class="card-footer d-flex flex-justify-center gap-2">
-                        <button type="button" class="show-more-btn button small outline">Show All</button>
-                        <button type="button" class="show-less-btn button small outline d-none">Show Less</button>
+                    <div class="card-footer d-flex flex-justify-center gap-2" style="flex-shrink: 0;">
+                        <button type="button" class="show-more-btn button small bg-cobalt fg-white">Show All</button>
+                        <button type="button" class="show-less-btn button small bg-steel fg-white d-none">Show Less</button>
                     </div>
                 </div>
             </div>
 
             <!-- Column 2: Top 50 Strongest Pokémon -->
-            <div class="cell-12 cell-lg-4 mb-4">
-                <div class="card w-100 ranking-column">
-                    <div class="card-header">
+            <div class="cell-12 cell-lg-4 mb-4 d-flex flex-column" style="min-height: 0;">
+                <div class="card w-100 h-100 m-0 ranking-column d-flex flex-column" style="min-height: 0;">
+                    <div class="card-header" style="flex-shrink: 0;">
                         <div class="text-bold h5 m-0">Top 50 Strongest Pokémon</div>
                     </div>
-                    <div class="card-content d-block p-0">
+                    <div class="card-content d-block p-0" style="flex: 1 1 auto; overflow-y: auto; min-height: 0;">
                         <div class="overflow">
                             <table class="table striped row-hover compact m-0">
                                 <thead>
@@ -92,21 +92,21 @@
                             </table>
                         </div>
                     </div>
-                    <div class="card-footer d-flex flex-justify-center gap-2">
-                        <button type="button" class="show-more-btn button small outline">Show All</button>
-                        <button type="button" class="show-less-btn button small outline d-none">Show Less</button>
+                    <div class="card-footer d-flex flex-justify-center gap-2" style="flex-shrink: 0;">
+                        <button type="button" class="show-more-btn button small bg-cobalt fg-white">Show All</button>
+                        <button type="button" class="show-less-btn button small bg-steel fg-white d-none">Show Less</button>
                     </div>
                 </div>
             </div>
 
             <!-- Column 3: Rarest Pokémon Showcase -->
-            <div class="cell-12 cell-lg-4 mb-4">
-                <div class="card w-100 ranking-column">
-                    <div class="card-header d-flex flex-justify-between flex-align-center">
+            <div class="cell-12 cell-lg-4 mb-4 d-flex flex-column" style="min-height: 0;">
+                <div class="card w-100 h-100 m-0 ranking-column d-flex flex-column" style="min-height: 0;">
+                    <div class="card-header d-flex flex-justify-between flex-align-center" style="flex-shrink: 0;">
                         <span class="text-bold h5 m-0">Rarest Pokémon Showcase</span>
-                        <button type="button" class="info-btn button square small outline" aria-label="Show rarity calculation info">?</button>
+                        <button type="button" class="info-btn button square small bg-steel fg-white" aria-label="Show rarity calculation info">?</button>
                     </div>
-                    <div class="card-content d-block p-0">
+                    <div class="card-content d-block p-0" style="flex: 1 1 auto; overflow-y: auto; min-height: 0;">
                         <div class="overflow">
                             <table class="table striped row-hover compact m-0">
                                 <thead>
@@ -121,9 +121,9 @@
                             </table>
                         </div>
                     </div>
-                    <div class="card-footer d-flex flex-justify-center gap-2">
-                        <button type="button" class="show-more-btn button small outline">Show All</button>
-                        <button type="button" class="show-less-btn button small outline d-none">Show Less</button>
+                    <div class="card-footer d-flex flex-justify-center gap-2" style="flex-shrink: 0;">
+                        <button type="button" class="show-more-btn button small bg-cobalt fg-white">Show All</button>
+                        <button type="button" class="show-less-btn button small bg-steel fg-white d-none">Show Less</button>
                     </div>
                 </div>
             </div>

@@ -450,20 +450,20 @@ const RaidBossSelector = {
         <div class="w-100">
             <div v-for="(bosses, level) in groupedBosses" :key="level" class="mb-3">
                 <div class="text-bold text-small text-upper fg-gray mb-2">{{ level.replace('_', ' ').toUpperCase() }}</div>
-                <div class="d-flex flex-wrap gap-2">
+                <div class="d-flex flex-nowrap gap-2 pb-2" style="overflow-x: auto; overflow-y: hidden;">
                     <template v-for="boss in bosses" :key="boss.id">
                         <div v-if="!isLiteMode"
-                             class="card m-0 p-1 c-pointer"
-                             :class="boss.id === selectedRaidBoss ? 'bd-cyan border-2' : ''"
-                             :style="createBackgroundStyle(boss.typeColors)"
+                             class="card m-0 p-1 c-pointer bg-dark border-radius-6"
+                             :class="boss.id === selectedRaidBoss ? 'bd-cyan border-2' : 'bd-default'"
+                             :style="[createBackgroundStyle(boss.typeColors), { flexShrink: 0 }]"
+                             :title="boss.names.English"
                              @click="$emit('boss-selected', boss.id)">
-                            <img :src="getBossImage(boss)" :alt="boss.names.English" style="width: 48px; height: 48px; object-fit: contain;">
+                            <img :src="getBossImage(boss)" :alt="boss.names.English" style="width: 52px; height: 52px; object-fit: contain; display: block;">
                         </div>
                         <span v-else
-                              class="px-2 py-1 text-small c-pointer fg-white"
+                              class="px-2 py-1 text-small c-pointer fg-white bg-dark border-radius-4"
                               :class="boss.id === selectedRaidBoss ? 'bd-cyan border-2 text-bold' : ''"
-                              :style="createBackgroundStyle(boss.typeColors)"
-                              style="border-radius: 4px;"
+                              :style="[createBackgroundStyle(boss.typeColors), { flexShrink: 0 }]"
                               @click="$emit('boss-selected', boss.id)">
                             {{ boss.names.English }}
                         </span>
@@ -509,20 +509,20 @@ const MaxBossSelector = {
         <div class="w-100">
             <div v-for="(bosses, level) in groupedBosses" :key="level" class="mb-3">
                 <div class="text-bold text-small text-upper fg-gray mb-2">{{ level.replace('tier', 'TIER ') }}</div>
-                <div class="d-flex flex-wrap gap-2">
+                <div class="d-flex flex-nowrap gap-2 pb-2" style="overflow-x: auto; overflow-y: hidden;">
                     <template v-for="boss in bosses" :key="boss.id">
                         <div v-if="!isLiteMode"
-                             class="card m-0 p-1 c-pointer"
-                             :class="boss.id === selectedMaxBoss ? 'bd-cyan border-2' : ''"
-                             :style="createBackgroundStyle(boss.typeColors)"
+                             class="card m-0 p-1 c-pointer bg-dark border-radius-6"
+                             :class="boss.id === selectedMaxBoss ? 'bd-cyan border-2' : 'bd-default'"
+                             :style="[createBackgroundStyle(boss.typeColors), { flexShrink: 0 }]"
+                             :title="boss.names.English"
                              @click="$emit('boss-selected', boss.id)">
-                            <img :src="getBossImage(boss)" :alt="boss.names.English" style="width: 48px; height: 48px; object-fit: contain;">
+                            <img :src="getBossImage(boss)" :alt="boss.names.English" style="width: 52px; height: 52px; object-fit: contain; display: block;">
                         </div>
                         <span v-else
-                              class="px-2 py-1 text-small c-pointer fg-white"
+                              class="px-2 py-1 text-small c-pointer fg-white bg-dark border-radius-4"
                               :class="boss.id === selectedMaxBoss ? 'bd-cyan border-2 text-bold' : ''"
-                              :style="createBackgroundStyle(boss.typeColors)"
-                              style="border-radius: 4px;"
+                              :style="[createBackgroundStyle(boss.typeColors), { flexShrink: 0 }]"
                               @click="$emit('boss-selected', boss.id)">
                             {{ boss.names.English }}
                         </span>

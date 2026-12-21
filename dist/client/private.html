@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/icons.css">
     <!-- 1. Include Vue.js library (Production Build) -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-  <script type="module" crossorigin src="/assets/private-C-vbQpDt.js"></script>
+  <script type="module" crossorigin src="/assets/private-DN4c7_Yv.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/loadHeader-Jf0om8dg.js">
 </head>
 <body>
@@ -116,7 +116,7 @@
                         <section class="card w-100 border-radius-6" id="item-summary">
                             <div class="card-header d-flex flex-justify-between flex-align-center">
                                 <div class="text-bold h5 m-0"><span class="mif-layers mr-2 fg-amber"></span>Item Bag</div>
-                                <button type="button" class="button square small outline" :title="itemsExpanded ? 'Collapse' : 'Expand All'" :aria-label="itemsExpanded ? 'Collapse items' : 'Expand all items'" @click="itemsExpanded = !itemsExpanded">
+                                <button type="button" class="button square small bg-steel fg-white" :title="itemsExpanded ? 'Collapse' : 'Expand All'" :aria-label="itemsExpanded ? 'Collapse items' : 'Expand all items'" @click="itemsExpanded = !itemsExpanded">
                                     <span :class="itemsExpanded ? 'mif-expand-less' : 'mif-expand-more'"></span>
                                 </button>
                             </div>
@@ -204,7 +204,7 @@
                                 <option value="pokedex">Pokédex #</option>
                                 <option value="name">Name</option>
                             </select>
-                            <button type="button" id="sort-direction" class="button outline" @click="toggleSortDirection" style="white-space: nowrap;">
+                            <button type="button" id="sort-direction" class="button bg-steel fg-white" @click="toggleSortDirection" style="white-space: nowrap;">
                                 {{ sortDirection === 'desc' ? '▼ Desc' : '▲ Asc' }}
                             </button>
                         </div>
@@ -218,8 +218,8 @@
                 <div class="card-header d-flex flex-justify-between flex-align-center">
                     <div class="text-bold h5 m-0"><span class="mif-database mr-2 fg-cyan"></span>Pokédex</div>
                     <div class="d-flex gap-2">
-                        <button type="button" :class="pokedexMode === 'normal' ? 'button small primary' : 'button small outline'" @click="pokedexMode = 'normal'">Normal</button>
-                        <button type="button" :class="pokedexMode === 'completionist' ? 'button small primary' : 'button small outline'" @click="pokedexMode = 'completionist'">Completionist</button>
+                        <button type="button" :class="pokedexMode === 'normal' ? 'button small primary' : 'button small bg-steel fg-white'" @click="pokedexMode = 'normal'">Normal</button>
+                        <button type="button" :class="pokedexMode === 'completionist' ? 'button small primary' : 'button small bg-steel fg-white'" @click="pokedexMode = 'completionist'">Completionist</button>
                     </div>
                 </div>
                 <div class="card-content d-block p-3">
@@ -604,7 +604,7 @@
                             </div>
                             <div class="card-footer d-flex flex-wrap gap-2">
                                 <button type="button" class="button primary" @click="openCleanupModal()">Launch Cleanup</button>
-                                <button type="button" class="button outline" @click="copyDuplicatesTrashString()" title="Copy search string for duplicate species">Copy Duplicates String</button>
+                                <button type="button" class="button bg-steel fg-white" @click="copyDuplicatesTrashString()" title="Copy search string for duplicate species">Copy Duplicates String</button>
                             </div>
                         </div>
                     </div>
@@ -621,7 +621,7 @@
                             </div>
                             <div class="card-footer d-flex flex-wrap gap-2">
                                 <button type="button" class="button primary" @click="showTrashModal = true">Configure Rules</button>
-                                <button type="button" class="button outline" @click="applyTrashPreset('strict')">Quick Strict Preset</button>
+                                <button type="button" class="button bg-steel fg-white" @click="applyTrashPreset('strict')">Quick Strict Preset</button>
                             </div>
                         </div>
                     </div>
@@ -764,7 +764,7 @@
             <div ref="cleanupModalRef" class="p-2" style="max-height: 75vh; overflow-y: auto;">
                 <template v-if="showCleanupModal">
                 <div class="d-flex flex-wrap flex-align-center gap-2 mb-3">
-                    <button type="button" class="button small outline" @click="copyDuplicatesTrashString()" title="Copy search string for duplicate species to transfer">Copy Duplicates String</button>
+                    <button type="button" class="button small bg-steel fg-white" @click="copyDuplicatesTrashString()" title="Copy search string for duplicate species to transfer">Copy Duplicates String</button>
                     <label class="d-flex flex-align-center gap-1 c-pointer">
                         <input type="checkbox" v-model="groupSubstitutes">
                         <span class="text-small text-bold">Group by Form/Costume</span>
@@ -818,7 +818,7 @@
                 <template v-if="showTrashModal">
                 <div class="d-flex flex-align-center flex-justify-between mb-3">
                     <span class="text-small fg-gray">Define what to <strong>KEEP</strong>. Generated strings select everything else.</span>
-                    <button type="button" class="button small outline" @click="applyTrashPreset('strict')">✨ Strict Keeper Preset</button>
+                    <button type="button" class="button small bg-steel fg-white" @click="applyTrashPreset('strict')">✨ Strict Keeper Preset</button>
                 </div>
 
                 <h6 class="text-bold mb-2">Transfer Exemption Rules (Keepers)</h6>
@@ -878,7 +878,7 @@
                         </div>
                         <div class="card-content d-block p-3">
                             <textarea readonly class="metro-input w-100 mb-2" rows="2" :value="res.text" @click="$event.target.select()"></textarea>
-                            <button type="button" class="button small outline" @click="copyToClipboard(res.text)">Copy to Clipboard</button>
+                            <button type="button" class="button small bg-steel fg-white" @click="copyToClipboard(res.text)">Copy to Clipboard</button>
                         </div>
                     </div>
                 </div>
@@ -889,9 +889,9 @@
             <div ref="teamBuilderModalRef" class="p-2" style="max-height: 75vh; overflow-y: auto;">
                 <template v-if="showTeamBuilderModal">
                 <div class="d-flex flex-wrap gap-2 mb-3">
-                    <button type="button" :class="teamBuilderMode === 'raid' ? 'button small primary' : 'button small outline'" @click="teamBuilderMode = 'raid'">Raid Boss</button>
-                    <button type="button" :class="teamBuilderMode === 'max_battle_list' ? 'button small primary' : 'button small outline'" @click="teamBuilderMode = 'max_battle_list'">Max Battles</button>
-                    <button type="button" :class="teamBuilderMode === 'custom' ? 'button small primary' : 'button small outline'" @click="teamBuilderMode = 'custom'">Custom Team</button>
+                    <button type="button" :class="teamBuilderMode === 'raid' ? 'button small primary' : 'button small bg-steel fg-white'" @click="teamBuilderMode = 'raid'">Raid Boss</button>
+                    <button type="button" :class="teamBuilderMode === 'max_battle_list' ? 'button small primary' : 'button small bg-steel fg-white'" @click="teamBuilderMode = 'max_battle_list'">Max Battles</button>
+                    <button type="button" :class="teamBuilderMode === 'custom' ? 'button small primary' : 'button small bg-steel fg-white'" @click="teamBuilderMode = 'custom'">Custom Team</button>
                 </div>
 
                 <div v-if="teamBuilderMode === 'raid'" class="mb-3">
@@ -916,8 +916,8 @@
 
                 <div v-if="teamBuilderMode === 'custom'" class="mb-3">
                     <div class="d-flex flex-wrap gap-2 mb-2">
-                        <button type="button" :class="battleMode === 'standard' ? 'button small primary' : 'button small outline'" @click="battleMode = 'standard'">Standard</button>
-                        <button type="button" :class="battleMode === 'max' ? 'button small primary' : 'button small outline'" @click="battleMode = 'max'">MAX Battles</button>
+                        <button type="button" :class="battleMode === 'standard' ? 'button small primary' : 'button small bg-steel fg-white'" @click="battleMode = 'standard'">Standard</button>
+                        <button type="button" :class="battleMode === 'max' ? 'button small primary' : 'button small bg-steel fg-white'" @click="battleMode = 'max'">MAX Battles</button>
                     </div>
                     <div class="d-flex gap-2">
                         <input type="text" class="metro-input flex-grow" list="pokedex-list" v-model="customEnemyInput" @change="addCustomEnemy" @keyup.enter="addCustomEnemy" placeholder="Select up to 6 Enemy Pokémon" />
@@ -929,12 +929,12 @@
                 </div>
 
                 <div class="d-flex flex-wrap gap-2 my-3" v-if="(teamBuilderMode === 'custom' && customEnemies.length > 0) || (teamBuilderMode === 'raid' && selectedRaidBoss) || (teamBuilderMode === 'max_battle_list' && selectedMaxBoss)">
-                    <button type="button" v-if="teamBuilderMode === 'custom' && customEnemies.length > 1" :class="activeTeamBuilderTab === 'Overall' ? 'button small primary' : 'button small outline'" @click="activeTeamBuilderTab = 'Overall'">
+                    <button type="button" v-if="teamBuilderMode === 'custom' && customEnemies.length > 1" :class="activeTeamBuilderTab === 'Overall' ? 'button small primary' : 'button small bg-steel fg-white'" @click="activeTeamBuilderTab = 'Overall'">
                         Overall
                     </button>
                     <template v-if="teamBuilderMode === 'custom'">
                         <button type="button" v-for="(enemy, index) in customEnemies" :key="enemy.id"
-                                :class="activeTeamBuilderTab === enemy.names.English ? 'button small primary' : 'button small outline'"
+                                :class="activeTeamBuilderTab === enemy.names.English ? 'button small primary' : 'button small bg-steel fg-white'"
                                 @click="activeTeamBuilderTab = enemy.names.English"
                                 :style="createBackgroundStyle(enemy.typeColors)">
                             {{ enemy.names.English }}

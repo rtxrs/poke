@@ -405,6 +405,24 @@ document.addEventListener('DOMContentLoaded', async () => {
         loadingOverlay.classList.add('d-none');
         rankingsGrid.classList.remove('d-none');
 
+        const syncGridHeight = () => {
+            const eventsCard = document.getElementById('events-card');
+            const recentCard = document.getElementById('recent-card');
+            if (window.innerWidth >= 992) {
+                rankingsGrid.style.height = 'calc(100vh - 96px)';
+                rankingsGrid.style.minHeight = '680px';
+                if (eventsCard) eventsCard.style.flex = '7 1 0';
+                if (recentCard) recentCard.style.flex = '3 1 0';
+            } else {
+                rankingsGrid.style.height = '';
+                rankingsGrid.style.minHeight = '';
+                if (eventsCard) eventsCard.style.flex = '';
+                if (recentCard) recentCard.style.flex = '';
+            }
+        };
+        syncGridHeight();
+        window.addEventListener('resize', syncGridHeight);
+
         const infoBtn = document.querySelector('.info-btn');
         if (infoBtn) {
             infoBtn.addEventListener('click', (event) => {
