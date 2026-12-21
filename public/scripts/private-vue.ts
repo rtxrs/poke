@@ -372,23 +372,31 @@ const GridComponent = {
     template: `
         <div class="w-100">
             <div class="row">
-                <div v-for="p in visiblePokemons" :key="p.id" class="cell-6 cell-sm-4 cell-md-3 cell-lg-2 mb-3">
-                    <div class="card w-100 h-100 m-0 c-pointer" @click="$emit('pokemon-clicked', p)">
-                        <div v-if="!isLiteMode && p.sprite" class="p-2 text-center" :style="createBackgroundStyle(p.typeColors)">
-                            <img :src="p.sprite" :alt="displayName(p)" class="mx-auto" style="width: 64px; height: 64px; object-fit: contain;" loading="lazy" decoding="async" />
+                <div v-for="p in visiblePokemons" :key="p.id" class="cell-6 cell-sm-6 cell-md-4 cell-lg-3 cell-xl-2 mb-3">
+                    <div class="card w-100 h-100 m-0 c-pointer border-radius-6 d-flex flex-column" @click="$emit('pokemon-clicked', p)">
+                        <div v-if="!isLiteMode && p.sprite" class="pos-relative p-3 text-center border-bottom bd-default" :style="createBackgroundStyle(p.typeColors)">
+                            <span class="pos-absolute px-2 py-0 text-small text-bold bg-dark fg-white border-radius-4" style="top: 6px; right: 6px; opacity: 0.9;">CP {{ p.cp }}</span>
+                            <img :src="p.sprite" :alt="displayName(p)" class="mx-auto d-block" style="width: 72px; height: 72px; object-fit: contain;" loading="lazy" decoding="async" />
                         </div>
-                        <div class="card-content p-2 d-flex flex-column flex-justify-between" style="flex-grow: 1;">
+                        <div class="card-content p-3 d-flex flex-column flex-justify-between" style="flex-grow: 1;">
                             <div>
-                                <div class="text-bold text-ellipsis" :title="displayName(p)">{{ displayName(p) }}</div>
-                                <div class="text-small text-bold fg-cyan">CP {{ p.cp }}</div>
-                                <div v-if="p.score" class="text-small fg-gray">{{ p.scoreLabel || 'Score' }}: {{ p.score.toFixed(2) }}</div>
+                                <div class="d-flex flex-justify-between flex-align-center gap-1">
+                                    <div class="text-bold text-ellipsis" :title="displayName(p)">{{ displayName(p) }}</div>
+                                    <span v-if="isLiteMode || !p.sprite" class="px-2 py-0 text-small text-bold bg-cyan fg-white border-radius-4">CP {{ p.cp }}</span>
+                                </div>
+                                <div v-if="p.score" class="text-small fg-gray mt-1">{{ p.scoreLabel || 'Score' }}: {{ p.score.toFixed(2) }}</div>
                             </div>
                             <div class="mt-2">
-                                <div class="bg-lightGray w-100" style="height: 6px; border-radius: 3px; overflow: hidden;">
-                                    <div :style="{ width: getIvPercent(p) + '%', height: '100%', backgroundColor: getIvColor(getIvPercent(p)) }"></div>
+                                <div class="progress-component w-100">
+                                    <div class="progress small">
+                                        <div class="bar" :style="{ width: getIvPercent(p) + '%', backgroundColor: getIvColor(getIvPercent(p)) }"></div>
+                                    </div>
                                 </div>
-                                <div class="text-small fg-gray mt-1">{{ getIvPercent(p) }}% ({{ p.individualAttack }}/{{ p.individualDefense }}/{{ p.individualStamina }})</div>
-                                <div class="mt-1 d-flex flex-wrap" v-html="getBadges(p, '', true)"></div>
+                                <div class="d-flex flex-justify-between flex-align-center text-small mt-1">
+                                    <span class="text-bold">{{ getIvPercent(p) }}%</span>
+                                    <span class="fg-gray">{{ p.individualAttack }}/{{ p.individualDefense }}/{{ p.individualStamina }}</span>
+                                </div>
+                                <div class="mt-2 d-flex flex-wrap gap-1" v-html="getBadges(p, '', true)"></div>
                             </div>
                         </div>
                     </div>
@@ -396,7 +404,7 @@ const GridComponent = {
             </div>
 
             <div v-if="hasMore" class="text-center py-4">
-                <button type="button" class="button outline" @click="loadMore">
+                <button type="button" class="button outline border-radius-6" @click="loadMore">
                     Load More (Showing {{ visiblePokemons.length }} of {{ pokemons.length }})
                 </button>
             </div>
@@ -907,11 +915,15 @@ createApp({
         const stats_captureByYear = computed(() => {
             const buckets = {};
             allPokemons.value.forEach(p => {
-                const year = new Date(p.creationTimeMs).getFullYear();
+                const ts = Number(p.creationTimeMs);
+                if (!Number.isFinite(ts) || ts <= 0) return;
+                const year = new Date(ts).getFullYear();
+                if (!Number.isFinite(year) || year < 2016) return;
                 buckets[year] = (buckets[year] || 0) + 1;
             });
-            const max = Math.max(...Object.values(buckets));
-            return Object.entries(buckets).sort(([yearA], [yearB]) => yearA - yearB).map(([label, count]) => ({
+            const vals = Object.values(buckets);
+            const max = vals.length > 0 ? Math.max(...vals) : 0;
+            return Object.entries(buckets).sort(([yearA], [yearB]) => Number(yearA) - Number(yearB)).map(([label, count]) => ({
                 label,
                 count,
                 height: max > 0 ? (count / max) * 100 : 0

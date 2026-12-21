@@ -47,6 +47,7 @@ Requirements for the Metro UI v5 frontend migration. Each maps to a roadmap phas
 ### Layout Correction
 
 - [x] **LAY-01**: All pages lay out cleanly on the Metro UI v5 grid at desktop, tablet and mobile widths with no overlaps, using zero custom CSS.
+- [x] **RED-01**: Pokémon cards, Character tab infographics, Statistics tab KPI hero strip & bento grid, Pokédex cards, and Tools cards use modern native Metro UI v5 components with full responsiveness and zero custom CSS.
 
 ## v2 Requirements
 
@@ -91,6 +92,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CLN-02 | Phase 6 | Complete |
 | CLN-03 | Phase 6 | Complete |
 | LAY-01 | Phase 7 | Complete |
+| RED-01 | Phase 8 | Complete |
 
 **Coverage:**
 - v1 requirements: 19 total
