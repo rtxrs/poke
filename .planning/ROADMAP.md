@@ -130,7 +130,11 @@ Plans:
 **Goal**: Redesign Pokémon cards, Character tab infographics, Statistics tab bento layout, and Pokédex/Tools cards using native Metro UI v5 visual components and responsive breakpoints with zero custom CSS.
 **Depends on**: Phase 7
 **Requirements**: [RED-01]
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 08-01-PLAN.md — Redesign GridComponent Pokémon cards, Character tab infographics, Pokédex cards, and Tools cards
+- [ ] 08-02-PLAN.md — Redesign Statistics tab KPI hero strip + bento grid, fix capture year NaN, and verify across desktop/tablet/mobile + dark mode
 
 ## Progress
 
@@ -146,4 +150,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 5. Private Dashboard Modals, PvP & Preferences | 2/2 | Complete | 2026-12-16 |
 | 6. Legacy CSS, Tailwind/DaisyUI & Prototype Cleanup | 1/1 | Complete | 2026-12-16 |
 | 7. Layout & Grid Correction | 1/1 | Complete | 2026-12-17 |
-| 8. Modern Card, Infographic & Statistics Redesign | 0/TBD | Not started | - |
+| 8. Modern Card, Infographic & Statistics Redesign | 0/2 | Planned | - |
