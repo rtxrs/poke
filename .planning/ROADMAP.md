@@ -161,7 +161,10 @@ Plans:
 **Goal**: Equal-height public 3-column grid (70%/30% Col 1), horizontal scrollable Raid/Max boss lists, uniform header nav + centered subheader tabs, and secondary dark-mode layout cleanup.
 **Depends on**: Phase 10
 **Requirements**: [OPT-01]
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 11-01-PLAN.md — Equal-height public 3-col grid (70/30 Col 1), horizontal scrollable boss lists, aligned header & centered tabs, dark button contrast
 
 ## Progress
 
@@ -180,4 +183,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 8. Modern Card, Infographic & Statistics Redesign | 2/2 | Complete | 2026-12-21 |
 | 9. Header, Tabs & Modals Fixes | 1/1 | Complete | 2026-12-21 |
 | 10. Dark Mode Only & Contrast Optimization | 1/1 | Complete | 2026-12-21 |
-| 11. Layout Optimization | 0/TBD | Not started | - |
+| 11. Layout Optimization | 0/1 | Planned | - |
