@@ -35,7 +35,9 @@ function renderPlayerBadge(player) {
 document.addEventListener('error', (event) => {
     const img = event.target;
     if (!img || img.tagName !== 'IMG' || !img.src) return;
-    if (!img.src.includes('raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Pokemon/')) return;
+    const isPokeMiners = img.src.includes('raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Pokemon/');
+    const isPogoApi = img.src.includes('raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/');
+    if (!isPokeMiners && !isPogoApi) return;
 
     const step = Number(img.dataset.spriteFallback || '0');
     if (step >= 2) return;

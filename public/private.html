@@ -215,12 +215,13 @@
             <section id="pokedex-section" v-show="activeTab === 'pokedex'" class="card w-100 mb-4 border-radius-6">
                 <div class="card-header d-flex flex-justify-between flex-align-center">
                     <div class="text-bold h5 m-0"><span class="mif-database mr-2 fg-cyan"></span>Pokédex</div>
-                    <div class="d-flex gap-2">
-                        <button type="button" :class="pokedexMode === 'normal' ? 'button small primary' : 'button small bg-steel fg-dark'" @click="pokedexMode = 'normal'">Normal</button>
-                        <button type="button" :class="pokedexMode === 'completionist' ? 'button small primary' : 'button small bg-steel fg-dark'" @click="pokedexMode = 'completionist'">Completionist</button>
-                    </div>
+                    <span class="px-2 py-0 text-small text-bold bg-cobalt fg-white border-radius-4">{{ pokedexDisplayData.length.toLocaleString() }}</span>
                 </div>
                 <div class="card-content d-block p-3">
+                    <div class="d-flex flex-justify-center flex-align-center gap-2 mb-3">
+                        <button type="button" :class="pokedexMode === 'normal' ? 'button small bg-cobalt fg-white' : 'button small bg-steel fg-dark'" @click="pokedexMode = 'normal'">Normal</button>
+                        <button type="button" :class="pokedexMode === 'completionist' ? 'button small bg-cobalt fg-white' : 'button small bg-steel fg-dark'" @click="pokedexMode = 'completionist'">Completionist</button>
+                    </div>
                     <div class="row">
                         <div v-for="entry in pokedexDisplayData" :key="entry.uniqueId" class="cell-6 cell-sm-4 cell-md-3 cell-lg-2 cell-xl-2 mb-3">
                             <div class="card w-100 h-100 m-0 border-radius-6 d-flex flex-column" :style="!entry.isCaught ? 'opacity: 0.45;' : ''">
