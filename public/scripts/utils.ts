@@ -31,6 +31,44 @@ function renderPlayerBadge(player) {
     return `<span class="player-badge" style="background: ${gradient};">#${player.userId}</span>`;
 }
 
+// Global fallback for broken Pokémon form/costume/legacy sprite URLs
+document.addEventListener('error', (event) => {
+    const img = event.target;
+    if (!img || img.tagName !== 'IMG' || !img.src) return;
+    if (!img.src.includes('raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Pokemon/')) return;
+
+    const step = Number(img.dataset.spriteFallback || '0');
+    if (step >= 2) return;
+
+    let id = null;
+    let isShiny = false;
+
+    const legacyMatch = img.src.match(/pokemon_icon_0*(\d+)_[^/]*?(_shiny)?\.png/i);
+    const addressableMatch = img.src.match(/\/pm(\d+)(?:\.[^/]*?)?(\.s)?\.icon\.png/i);
+
+    if (legacyMatch) {
+        id = legacyMatch[1];
+        isShiny = Boolean(legacyMatch[2]);
+    } else if (addressableMatch) {
+        id = addressableMatch[1];
+        isShiny = Boolean(addressableMatch[2]);
+    }
+
+    if (!id) return;
+
+    if (step === 0) {
+        img.dataset.spriteFallback = '1';
+        const pmBase = `https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Pokemon/Addressable%20Assets/pm${id}${isShiny ? '.s' : ''}.icon.png`;
+        if (img.src !== pmBase) {
+            img.src = pmBase;
+            return;
+        }
+    }
+
+    img.dataset.spriteFallback = '2';
+    img.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/${isShiny ? 'shiny/' : ''}${id}.png`;
+}, true);
+
 // Make functions available globally
 window.stringToHslColor = stringToHslColor;
 window.generateGradient = generateGradient;
