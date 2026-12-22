@@ -580,8 +580,13 @@
                             <div class="card-content d-block p-4">
                                 <div v-if="stats_megaEvolvedList.length === 0" class="text-small fg-gray">No Mega-Evolved species recorded yet.</div>
                                 <div v-else class="d-flex flex-wrap gap-2">
-                                    <div v-for="p in stats_megaEvolvedList" :key="p.id" class="p-2 border bd-default border-radius-6">
-                                        <img :src="p.sprite" :alt="`Pokemon ID ${p.id}`" style="width: 40px; height: 40px; object-fit: contain;" loading="lazy">
+                                    <div v-for="p in stats_megaEvolvedList" :key="p.id"
+                                         class="p-2 border bd-default border-radius-6 d-flex flex-align-center flex-justify-center"
+                                         :class="(p.typeColors && p.typeColors.length) ? 'fg-dark text-bold' : 'bg-dark fg-white'"
+                                         :style="createBackgroundStyle(p.typeColors)"
+                                         :title="p.name">
+                                        <img v-if="!isLiteMode && p.sprite" :src="p.sprite" :alt="p.name" style="width: 40px; height: 40px; object-fit: contain;" loading="lazy">
+                                        <span v-else class="text-small px-1" style="white-space: nowrap;">{{ p.name }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -935,7 +940,7 @@
                     </button>
                     <template v-if="teamBuilderMode === 'custom'">
                         <button type="button" v-for="(enemy, index) in customEnemies" :key="enemy.id"
-                                :class="activeTeamBuilderTab === enemy.names.English ? 'button small primary' : 'button small bg-steel fg-dark'"
+                                :class="['button small', activeTeamBuilderTab === enemy.names.English ? 'bd-cyan border-2 text-bold' : '', (enemy.typeColors && enemy.typeColors.length) ? 'fg-dark' : (activeTeamBuilderTab === enemy.names.English ? 'primary' : 'bg-steel fg-dark')]"
                                 @click="activeTeamBuilderTab = enemy.names.English"
                                 :style="createBackgroundStyle(enemy.typeColors)">
                             {{ enemy.names.English }}

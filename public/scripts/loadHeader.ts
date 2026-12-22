@@ -82,7 +82,12 @@ document.addEventListener('DOMContentLoaded', async () => {
                     }
                 }
                 if (appbarTextColor) {
+                    const hoverBg = authStatus.team === 3 ? 'rgba(0, 0, 0, 0.14)' : 'rgba(255, 255, 255, 0.18)';
                     mainAppbar.style.color = appbarTextColor;
+                    mainAppbar.style.setProperty('--appbar-color', appbarTextColor);
+                    mainAppbar.style.setProperty('--appbar-item-color', appbarTextColor);
+                    mainAppbar.style.setProperty('--appbar-item-color-hover', appbarTextColor);
+                    mainAppbar.style.setProperty('--appbar-item-background-hover', hoverBg);
                     mainAppbar.querySelectorAll('a, button, #main-title, #lite-mode-icon').forEach((el) => {
                         el.classList.remove('fg-white', 'fg-dark', 'fg-inherit');
                         el.classList.add(appbarTextClass);
@@ -185,7 +190,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             if (isLiteMode) {
                 if (liteModeToggle) {
+                    liteModeToggle.classList.remove('bg-transparent', 'fg-white');
                     liteModeToggle.classList.add('bg-amber', 'fg-dark');
+                    liteModeToggle.style.color = '#1d1d1d';
+                    const liteIcon = document.getElementById('lite-mode-icon');
+                    if (liteIcon) liteIcon.style.color = '#1d1d1d';
                     liteModeToggle.setAttribute('aria-pressed', 'true');
                 }
                 hideImagesIn(document.body);

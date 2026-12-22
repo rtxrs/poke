@@ -453,16 +453,16 @@ const RaidBossSelector = {
                 <div class="d-flex flex-nowrap flex-align-center gap-2">
                     <template v-for="boss in bosses" :key="boss.id">
                         <div v-if="!isLiteMode"
-                             class="card m-0 p-1 c-pointer bg-dark border-radius-6"
-                             :class="boss.id === selectedRaidBoss ? 'bd-cyan border-2' : 'bd-default'"
+                             class="card m-0 p-1 c-pointer border-radius-6"
+                             :class="[boss.id === selectedRaidBoss ? 'bd-cyan border-2' : 'bd-default', (boss.typeColors && boss.typeColors.length) ? '' : 'bg-dark']"
                              :style="[createBackgroundStyle(boss.typeColors), { flexShrink: 0 }]"
                              :title="boss.names.English"
                              @click="$emit('boss-selected', boss.id)">
                             <img :src="getBossImage(boss)" :alt="boss.names.English" style="width: 52px; height: 52px; object-fit: contain; display: block;">
                         </div>
                         <span v-else
-                              class="px-2 py-1 text-small c-pointer fg-white bg-dark border-radius-4"
-                              :class="boss.id === selectedRaidBoss ? 'bd-cyan border-2 text-bold' : ''"
+                              class="px-2 py-1 text-small c-pointer border-radius-4"
+                              :class="[boss.id === selectedRaidBoss ? 'bd-cyan border-2 text-bold' : '', (boss.typeColors && boss.typeColors.length) ? 'fg-dark text-bold' : 'bg-dark fg-white']"
                               :style="[createBackgroundStyle(boss.typeColors), { flexShrink: 0 }]"
                               @click="$emit('boss-selected', boss.id)">
                             {{ boss.names.English }}
@@ -512,16 +512,16 @@ const MaxBossSelector = {
                 <div class="d-flex flex-nowrap flex-align-center gap-2">
                     <template v-for="boss in bosses" :key="boss.id">
                         <div v-if="!isLiteMode"
-                             class="card m-0 p-1 c-pointer bg-dark border-radius-6"
-                             :class="boss.id === selectedMaxBoss ? 'bd-cyan border-2' : 'bd-default'"
+                             class="card m-0 p-1 c-pointer border-radius-6"
+                             :class="[boss.id === selectedMaxBoss ? 'bd-cyan border-2' : 'bd-default', (boss.typeColors && boss.typeColors.length) ? '' : 'bg-dark']"
                              :style="[createBackgroundStyle(boss.typeColors), { flexShrink: 0 }]"
                              :title="boss.names.English"
                              @click="$emit('boss-selected', boss.id)">
                             <img :src="getBossImage(boss)" :alt="boss.names.English" style="width: 52px; height: 52px; object-fit: contain; display: block;">
                         </div>
                         <span v-else
-                              class="px-2 py-1 text-small c-pointer fg-white bg-dark border-radius-4"
-                              :class="boss.id === selectedMaxBoss ? 'bd-cyan border-2 text-bold' : ''"
+                              class="px-2 py-1 text-small c-pointer border-radius-4"
+                              :class="[boss.id === selectedMaxBoss ? 'bd-cyan border-2 text-bold' : '', (boss.typeColors && boss.typeColors.length) ? 'fg-dark text-bold' : 'bg-dark fg-white']"
                               :style="[createBackgroundStyle(boss.typeColors), { flexShrink: 0 }]"
                               @click="$emit('boss-selected', boss.id)">
                             {{ boss.names.English }}
@@ -870,6 +870,8 @@ createApp({
                 const entry = allForms?.['NORMAL'] || Object.values(allForms || {})[0];
                 return {
                     id: id,
+                    name: entry?.names?.English || `#${id}`,
+                    typeColors: getPokemonTypeColors(entry),
                     sprite: entry?.assets?.image || '' // Get default image from pokedex data
                 };
             });
