@@ -139,6 +139,22 @@ function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal
             };
         });
 
+        const trackCount = Math.max(1, trackMap.size);
+        // Scale levels, radial band, container height, and bar thickness to track count so lanes & labels never overlap
+        const levelCount = isMobile ? 2 : (trackCount > 8 ? 3 : 4);
+        const bandPercent = Math.min(38, Math.max(24, Math.round(18 + trackCount * 1.4)));
+        const perTrackPx = isMobile ? 26 : 22;
+        const dynamicHeight = Math.min(isMobile ? 1100 : 1300, Math.max(isMobile ? 480 : 520, levelCount * (trackCount * perTrackPx + 64)));
+        const barThicknessPercent = Math.max(35, Math.min(72, Math.round(420 / Math.max(6, trackCount))));
+        const bulletRadius = trackCount > 10 ? 2 : 3;
+
+        chartDiv.style.height = `${dynamicHeight}px`;
+        chart.levelCount = levelCount;
+        chart.yAxisRadius = am4core.percent(bandPercent);
+        chart.yAxisInnerRadius = am4core.percent(-bandPercent);
+        chart.curveContainer.padding(isMobile ? 36 : 48, isMobile ? 16 : 24, isMobile ? 36 : 48, isMobile ? 16 : 24);
+        chart.fontSize = isMobile ? 10 : (trackCount > 8 ? 10 : 11);
+
         // Empty lane so the "NOW" FlagBullet floats cleanly like the amCharts sample
         chartData.push({ track: '' });
         chart.data = chartData;
@@ -157,12 +173,14 @@ function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal
         const categoryAxis = chart.yAxes.push(new am4charts.CategoryAxis());
         categoryAxis.dataFields.category = 'track';
         categoryAxis.renderer.grid.template.disabled = true;
-        categoryAxis.renderer.labels.template.disabled = isMobile;
-        categoryAxis.renderer.labels.template.paddingRight = isMobile ? 8 : 25;
+        // Hide curved inline labels when crowded; full uncapped #serpentine-legend below stays readable
+        categoryAxis.renderer.labels.template.disabled = isMobile || trackCount > 6;
+        categoryAxis.renderer.labels.template.paddingRight = isMobile ? 8 : 20;
         categoryAxis.renderer.labels.template.fill = am4core.color('#dbdfe7');
+        categoryAxis.renderer.labels.template.fontSize = 10;
         categoryAxis.renderer.minGridDistance = 1;
-        categoryAxis.renderer.innerRadius = isMobile ? -36 : -60;
-        categoryAxis.renderer.radius = isMobile ? 36 : 60;
+        categoryAxis.renderer.innerRadius = isMobile ? -36 : -Math.max(48, trackCount * 5);
+        categoryAxis.renderer.radius = isMobile ? 36 : Math.max(48, trackCount * 5);
         categoryAxis.cursorTooltipEnabled = false;
 
         const dateAxis = chart.xAxes.push(new am4charts.DateAxis());
@@ -192,7 +210,7 @@ function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal
         dateAxis.periodChangeDateFormats.setKey('day', 'MMM d');
 
         const series = chart.series.push(new am4plugins_timeline.CurveColumnSeries());
-        series.columns.template.height = am4core.percent(isMobile ? 28 : 20);
+        series.columns.template.height = am4core.percent(barThicknessPercent);
         series.columns.template.tooltipText = '[bold]{name}[/]\n{statusLabel} • {timerLabel}\n[opacity:0.85]{track}[/]';
 
         series.dataFields.openDateX = 'start';
@@ -207,13 +225,13 @@ function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal
         series.tooltip.label.maxWidth = isMobile ? 220 : 300;
 
         const startBullet = series.bullets.push(new am4charts.CircleBullet());
-        startBullet.circle.radius = 3;
+        startBullet.circle.radius = bulletRadius;
         startBullet.circle.strokeOpacity = 0;
         startBullet.propertyFields.fill = 'color';
         startBullet.locationX = 0;
 
         const endBullet = series.bullets.push(new am4charts.CircleBullet());
-        endBullet.circle.radius = 3;
+        endBullet.circle.radius = bulletRadius;
         endBullet.circle.strokeOpacity = 0;
         endBullet.propertyFields.fill = 'color';
         endBullet.locationX = 1;
