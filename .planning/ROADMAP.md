@@ -22,6 +22,7 @@ This 6-phase vertical-slice roadmap migrates the entire `poke` multi-page fronte
 - [x] **Phase 10: Dark Mode Only & Contrast Optimization** - Remove light mode and `#theme-toggle`, enforce `.dark-side` across all 5 pages, and optimize text/background contrast everywhere using pure Metro UI v5
 - [x] **Phase 11: Layout Optimization** - Equal-height public 3-column grid (70%/30% Col 1), horizontal scrollable Raid/Max boss selectors, aligned header & centered tabs, and dark-mode button/layout audit
 - [x] **Phase 12: Team Contrast, Pokédex Header & Type Colors** - Fix Instinct yellow header font contrast, move Pokédex toggle to upper-right header, and restore single-type & Pokédex element colors
+- [x] **Phase 13: UX & Accessibility Polish** - Fix WCAG AA contrast, form labels/autocomplete, 32px+ touch targets, reactive Lite Mode toggle (no reload), heading/copy consistency, and keyboard accessibility
 
 ## Phase Details
 
@@ -176,6 +177,15 @@ Plans:
 Plans:
 - [x] 12-01 — Fix Team Instinct header/tab contrast, move Pokédex toggle to upper-right header, restore single-type & Pokédex element colors
 
+### Phase 13: UX & Accessibility Polish
+**Goal**: Resolve `/agency-ux-researcher` audit findings across all 5 pages and shared partials (contrast, form accessibility, 32px+ touch targets, reactive Lite Mode without reload, semantics & keyboard access) using pure Metro UI v5.
+**Depends on**: Phase 12
+**Requirements**: [UX-01]
+**Plans**: 1 plan
+
+Plans:
+- [x] 13-01-PLAN.md — Contrast fixes, form labels/autocomplete, 32px+ touch targets, reactive Lite Mode toggle, h1/copy/keyboard accessibility
+
 ## Progress
 
 **Execution Order:**
@@ -195,3 +205,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 10. Dark Mode Only & Contrast Optimization | 1/1 | Complete | 2026-12-21 |
 | 11. Layout Optimization | 1/1 | Complete | 2026-12-21 |
 | 12. Team Contrast, Pokédex Header & Type Colors | 1/1 | Complete | 2026-12-22 |
+| 13. UX & Accessibility Polish | 1/1 | Complete | 2026-12-22 |

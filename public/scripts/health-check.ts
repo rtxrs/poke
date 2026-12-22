@@ -13,7 +13,7 @@ const shortHash = (h) => (h && h.length > 24 ? h.slice(0, 12) + '...' + h.slice(
         let badgeClass = 'bg-gray fg-white';
         let statusText = cronData.status;
         if (cronData.status.startsWith('Success')) {
-            badgeClass = 'bg-green fg-white';
+            badgeClass = 'bg-green fg-dark';
             statusText = `✅ ${cronData.status}`;
         } else if (cronData.status === 'Failed') {
             badgeClass = 'bg-red fg-white';

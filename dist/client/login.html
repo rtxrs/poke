@@ -11,8 +11,8 @@
     <link rel="shortcut icon" href="/assets/favicon-BR64d0U5.ico">
     <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/metro.css">
     <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/icons.css">
-  <script type="module" crossorigin src="/assets/login-D11Iabzk.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/loadHeader-lxEv8WSB.js">
+  <script type="module" crossorigin src="/assets/login-D00LefIE.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/loadHeader-B8fXzNgD.js">
 </head>
 <body>
     <div id="header-placeholder"></div>
@@ -22,35 +22,35 @@
             <div class="cell-12 cell-md-6 cell-lg-5">
                 <div class="card w-100">
                     <div class="card-header">
-                        <div class="text-bold h4 m-0">Sign In</div>
+                        <h1 class="text-bold h4 m-0">Sign In</h1>
                     </div>
                     <div class="card-content d-block p-4">
                         <ul data-role="tabs" data-expand="true">
-                            <li style="flex: 1 1 0;"><a href="#tab-credentials" class="flex-justify-center w-100">Credentials</a></li>
-                            <li style="flex: 1 1 0;"><a href="#tab-playerId" class="flex-justify-center w-100">Player ID</a></li>
+                            <li style="flex: 1 1 0;"><a href="#tab-credentials" class="flex-justify-center w-100 py-2" style="min-height: 36px;">Credentials</a></li>
+                            <li style="flex: 1 1 0;"><a href="#tab-playerId" class="flex-justify-center w-100 py-2" style="min-height: 36px;">Player ID</a></li>
                         </ul>
                         <div class="pt-4">
                             <div id="tab-credentials">
                                 <form id="form-credentials">
                                     <div class="form-group mb-3">
-                                        <label class="text-bold mb-1 d-block">Username</label>
-                                        <input type="text" name="username" data-role="input" data-prepend="<span class='mif-person'></span>" placeholder="Username" required>
+                                        <label for="login-username" class="text-bold mb-1 d-block">Username</label>
+                                        <input id="login-username" type="text" name="username" autocomplete="username" data-role="input" data-prepend="<span class='mif-person'></span>" placeholder="Username" required>
                                     </div>
                                     <div class="form-group mb-4">
-                                        <label class="text-bold mb-1 d-block">Password</label>
-                                        <input type="password" name="password" data-role="input" data-prepend="<span class='mif-lock'></span>" placeholder="Password" required>
+                                        <label for="login-password" class="text-bold mb-1 d-block">Password</label>
+                                        <input id="login-password" type="password" name="password" autocomplete="current-password" data-role="input" data-prepend="<span class='mif-lock'></span>" placeholder="Password" required>
                                     </div>
-                                    <button type="submit" class="button primary w-100">Login</button>
+                                    <button type="submit" class="button bg-cobalt fg-white w-100" style="min-height: 38px;">Login</button>
                                     <div id="credential-error" class="remark alert d-none mt-3"></div>
                                 </form>
                             </div>
                             <div id="tab-playerId">
                                 <form id="form-playerId">
                                     <div class="form-group mb-4">
-                                        <label class="text-bold mb-1 d-block">Player Support ID</label>
-                                        <input type="text" name="playerId" data-role="input" data-prepend="<span class='mif-key'></span>" placeholder="Player Support ID" required>
+                                        <label for="login-player-id" class="text-bold mb-1 d-block">Player Support ID</label>
+                                        <input id="login-player-id" type="text" name="playerId" autocomplete="off" data-role="input" data-prepend="<span class='mif-key'></span>" placeholder="Player Support ID" required>
                                     </div>
-                                    <button type="submit" class="button primary w-100">Login</button>
+                                    <button type="submit" class="button bg-cobalt fg-white w-100" style="min-height: 38px;">Login</button>
                                     <div id="playerId-error" class="remark alert d-none mt-3"></div>
                                 </form>
                             </div>

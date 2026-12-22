@@ -4,7 +4,7 @@
  * This script contains the complete Vue.js application logic for the private dashboard.
  */
 
-const { createApp, ref, computed, onMounted, watch, watchEffect, nextTick } = Vue;
+const { createApp, ref, computed, onMounted, onUnmounted, watch, watchEffect, nextTick } = Vue;
 
 // --- CPM Table for Level Calculation ---
 const cpmTable = {
@@ -373,7 +373,7 @@ const GridComponent = {
         <div class="w-100">
             <div class="row">
                 <div v-for="p in visiblePokemons" :key="p.id" class="cell-6 cell-sm-6 cell-md-4 cell-lg-3 cell-xl-2 mb-3">
-                    <div class="card w-100 h-100 m-0 c-pointer border-radius-6 d-flex flex-column" @click="$emit('pokemon-clicked', p)">
+                    <div class="card w-100 h-100 m-0 c-pointer border-radius-6 d-flex flex-column" role="button" tabindex="0" @click="$emit('pokemon-clicked', p)" @keydown.enter.prevent="$emit('pokemon-clicked', p)" @keydown.space.prevent="$emit('pokemon-clicked', p)">
                         <div v-if="!isLiteMode && p.sprite" class="pos-relative p-3 text-center border-bottom bd-default" :class="p.typeColors && p.typeColors.length ? '' : 'bg-dark'" :style="createBackgroundStyle(p.typeColors)">
                             <span class="pos-absolute px-2 py-0 text-small text-bold bg-cobalt fg-white border-radius-4" style="top: 6px; right: 6px;">CP {{ p.cp }}</span>
                             <img :src="p.sprite" :alt="displayName(p)" class="mx-auto d-block" style="width: 72px; height: 72px; object-fit: contain;" loading="lazy" decoding="async" />
@@ -454,17 +454,23 @@ const RaidBossSelector = {
                     <template v-for="boss in bosses" :key="boss.id">
                         <div v-if="!isLiteMode"
                              class="card m-0 p-1 c-pointer border-radius-6"
+                             role="button" tabindex="0"
                              :class="[boss.id === selectedRaidBoss ? 'bd-cyan border-2' : 'bd-default', (boss.typeColors && boss.typeColors.length) ? '' : 'bg-dark']"
                              :style="[createBackgroundStyle(boss.typeColors), { flexShrink: 0 }]"
                              :title="boss.names.English"
-                             @click="$emit('boss-selected', boss.id)">
+                             @click="$emit('boss-selected', boss.id)"
+                             @keydown.enter.prevent="$emit('boss-selected', boss.id)"
+                             @keydown.space.prevent="$emit('boss-selected', boss.id)">
                             <img :src="getBossImage(boss)" :alt="boss.names.English" style="width: 52px; height: 52px; object-fit: contain; display: block;">
                         </div>
                         <span v-else
                               class="px-2 py-1 text-small c-pointer border-radius-4"
+                              role="button" tabindex="0"
                               :class="[boss.id === selectedRaidBoss ? 'bd-cyan border-2 text-bold' : '', (boss.typeColors && boss.typeColors.length) ? 'fg-dark text-bold' : 'bg-dark fg-white']"
                               :style="[createBackgroundStyle(boss.typeColors), { flexShrink: 0 }]"
-                              @click="$emit('boss-selected', boss.id)">
+                              @click="$emit('boss-selected', boss.id)"
+                              @keydown.enter.prevent="$emit('boss-selected', boss.id)"
+                              @keydown.space.prevent="$emit('boss-selected', boss.id)">
                             {{ boss.names.English }}
                         </span>
                     </template>
@@ -513,17 +519,23 @@ const MaxBossSelector = {
                     <template v-for="boss in bosses" :key="boss.id">
                         <div v-if="!isLiteMode"
                              class="card m-0 p-1 c-pointer border-radius-6"
+                             role="button" tabindex="0"
                              :class="[boss.id === selectedMaxBoss ? 'bd-cyan border-2' : 'bd-default', (boss.typeColors && boss.typeColors.length) ? '' : 'bg-dark']"
                              :style="[createBackgroundStyle(boss.typeColors), { flexShrink: 0 }]"
                              :title="boss.names.English"
-                             @click="$emit('boss-selected', boss.id)">
+                             @click="$emit('boss-selected', boss.id)"
+                             @keydown.enter.prevent="$emit('boss-selected', boss.id)"
+                             @keydown.space.prevent="$emit('boss-selected', boss.id)">
                             <img :src="getBossImage(boss)" :alt="boss.names.English" style="width: 52px; height: 52px; object-fit: contain; display: block;">
                         </div>
                         <span v-else
                               class="px-2 py-1 text-small c-pointer border-radius-4"
+                              role="button" tabindex="0"
                               :class="[boss.id === selectedMaxBoss ? 'bd-cyan border-2 text-bold' : '', (boss.typeColors && boss.typeColors.length) ? 'fg-dark text-bold' : 'bg-dark fg-white']"
                               :style="[createBackgroundStyle(boss.typeColors), { flexShrink: 0 }]"
-                              @click="$emit('boss-selected', boss.id)">
+                              @click="$emit('boss-selected', boss.id)"
+                              @keydown.enter.prevent="$emit('boss-selected', boss.id)"
+                              @keydown.space.prevent="$emit('boss-selected', boss.id)">
                             {{ boss.names.English }}
                         </span>
                     </template>
@@ -2444,7 +2456,15 @@ pokemons.sort((a, b) => {
         };
 
         // --- Lifecycle Hook ---
+        const handleLiteModeChanged = (e) => {
+            isLiteMode.value = Boolean(e.detail && e.detail.enabled);
+        };
+        onUnmounted(() => {
+            window.removeEventListener('litemode:changed', handleLiteModeChanged);
+        });
+
         onMounted(async () => {
+            window.addEventListener('litemode:changed', handleLiteModeChanged);
             try {
                 // Fetch comprehensive move data for DPS calculation
                 const combatMovesResponse = await fetch('/api/combat-moves');

@@ -176,45 +176,67 @@ document.addEventListener('DOMContentLoaded', async () => {
             document.documentElement.classList.add('dark-side');
             document.body.setAttribute('data-theme', 'dark');
 
-            // --- Lite Mode Logic (Metro UI d-none on images) ---
+            // --- Lite Mode Logic (reactive, no page reload) ---
             const liteModeToggle = document.getElementById('lite-mode-toggle');
-            const isLiteMode = localStorage.getItem('liteMode') === 'enabled';
+            const liteIcon = document.getElementById('lite-mode-icon');
+            let liteObserver = null;
 
-            const hideImagesIn = (root) => {
+            const setImagesHidden = (root, hidden) => {
                 if (!root || !root.querySelectorAll) return;
                 if (root.tagName === 'IMG') {
-                    root.classList.add('d-none');
+                    root.classList.toggle('d-none', hidden);
                 }
-                root.querySelectorAll('img').forEach((img) => img.classList.add('d-none'));
+                root.querySelectorAll('img').forEach((img) => img.classList.toggle('d-none', hidden));
             };
 
-            if (isLiteMode) {
+            const defaultTeamColor = (authStatus.loggedIn && authStatus.team === 3)
+                ? '#1d1d1d'
+                : ((authStatus.loggedIn && authStatus.team) ? '#ffffff' : '');
+
+            const applyLiteMode = (enabled, dispatch = false) => {
+                localStorage.setItem('liteMode', enabled ? 'enabled' : 'disabled');
                 if (liteModeToggle) {
-                    liteModeToggle.classList.remove('bg-transparent', 'fg-white');
-                    liteModeToggle.classList.add('bg-amber', 'fg-dark');
-                    liteModeToggle.style.color = '#1d1d1d';
-                    const liteIcon = document.getElementById('lite-mode-icon');
-                    if (liteIcon) liteIcon.style.color = '#1d1d1d';
-                    liteModeToggle.setAttribute('aria-pressed', 'true');
+                    liteModeToggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+                    if (enabled) {
+                        liteModeToggle.classList.remove('bg-transparent', 'fg-white');
+                        liteModeToggle.classList.add('bg-amber', 'fg-dark');
+                        liteModeToggle.style.color = '#1d1d1d';
+                        if (liteIcon) liteIcon.style.color = '#1d1d1d';
+                    } else {
+                        liteModeToggle.classList.remove('bg-amber', 'fg-dark');
+                        liteModeToggle.classList.add('bg-transparent');
+                        liteModeToggle.style.color = defaultTeamColor;
+                        if (liteIcon) liteIcon.style.color = defaultTeamColor;
+                    }
                 }
-                hideImagesIn(document.body);
-                const observer = new MutationObserver((mutations) => {
-                    for (const mutation of mutations) {
-                        for (const node of mutation.addedNodes) {
-                            if (node.nodeType === 1) {
-                                hideImagesIn(node);
+                setImagesHidden(document.body, enabled);
+                if (liteObserver) {
+                    liteObserver.disconnect();
+                    liteObserver = null;
+                }
+                if (enabled) {
+                    liteObserver = new MutationObserver((mutations) => {
+                        for (const mutation of mutations) {
+                            for (const node of mutation.addedNodes) {
+                                if (node.nodeType === 1) {
+                                    setImagesHidden(node, true);
+                                }
                             }
                         }
-                    }
-                });
-                observer.observe(document.body, { childList: true, subtree: true });
-            }
+                    });
+                    liteObserver.observe(document.body, { childList: true, subtree: true });
+                }
+                if (dispatch) {
+                    window.dispatchEvent(new CustomEvent('litemode:changed', { detail: { enabled } }));
+                }
+            };
+
+            applyLiteMode(localStorage.getItem('liteMode') === 'enabled', false);
 
             if (liteModeToggle) {
                 liteModeToggle.addEventListener('click', () => {
                     const currentStatus = localStorage.getItem('liteMode') === 'enabled';
-                    localStorage.setItem('liteMode', !currentStatus ? 'enabled' : 'disabled');
-                    window.location.reload();
+                    applyLiteMode(!currentStatus, true);
                 });
             }
         } catch (error) {

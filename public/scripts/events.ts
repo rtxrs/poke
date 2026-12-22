@@ -121,7 +121,7 @@ async function loadEvents() {
             const statusText = isUpcoming ? 'Starts in' : 'Ends in';
             const timer = getTimeRemaining(isUpcoming ? event.start : event.end);
             const color = EVENT_COLORS[event.eventType] || EVENT_COLORS['default'];
-            const badgeClass = isUpcoming ? 'bg-blue fg-white' : 'bg-green fg-white';
+            const badgeClass = isUpcoming ? 'bg-blue fg-white' : 'bg-green fg-dark text-bold';
 
             return `
                 <div class="event-item d-flex flex-align-center flex-justify-between p-2 border-bottom bd-default c-pointer" data-event-id="${event.eventID}">
@@ -246,7 +246,7 @@ function showTimelineModal(eventColors) {
                         const color = eventColors[event.eventType] || eventColors['default'];
                         const statusBadge = isUpcoming
                             ? '<span class="px-2 py-1 text-small bg-blue fg-white" style="border-radius: 4px;">Upcoming</span>'
-                            : '<span class="px-2 py-1 text-small bg-green fg-white" style="border-radius: 4px;">Ongoing</span>';
+                            : '<span class="px-2 py-1 text-small bg-green fg-dark text-bold" style="border-radius: 4px;">Ongoing</span>';
                         const timer = getTimeRemaining(isUpcoming ? event.start : event.end);
                         const timerLabel = isUpcoming ? `Starts in ${timer}` : `Ends in ${timer}`;
                         return `
@@ -407,10 +407,10 @@ function showEventDetailModal(event, color) {
                 <div class="card-content d-block p-4 text-center">
                     <p class="mb-3">Standard Event details and timers are active.</p>
                     <div class="d-flex flex-justify-center flex-wrap gap-2">
-                        <span class="px-3 py-1 text-small ${isSpawns ? 'bg-green fg-white' : 'bg-gray fg-white'}" style="border-radius: 4px;">
+                        <span class="px-3 py-1 text-small ${isSpawns ? 'bg-green fg-dark text-bold' : 'bg-gray fg-white'}" style="border-radius: 4px;">
                             ${isSpawns ? '✅ Wild Spawns Active' : '❌ No Special Spawns'}
                         </span>
-                        <span class="px-3 py-1 text-small ${isResearch ? 'bg-green fg-white' : 'bg-gray fg-white'}" style="border-radius: 4px;">
+                        <span class="px-3 py-1 text-small ${isResearch ? 'bg-green fg-dark text-bold' : 'bg-gray fg-white'}" style="border-radius: 4px;">
                             ${isResearch ? '✅ Field Research Available' : '❌ No Special Research Tasks'}
                         </span>
                     </div>
@@ -425,7 +425,7 @@ function showEventDetailModal(event, color) {
                 <span class="px-2 py-1 text-small fg-white d-inline-block mb-1" style="background-color: ${color}; border-radius: 4px;">${event.heading}</span>
                 <div class="text-bold h5 m-0">${event.name}</div>
             </div>
-            <button id="modal-close-btn" type="button" class="button square small flat-button" aria-label="Close">
+            <button id="modal-close-btn" type="button" class="button square small bg-steel fg-dark" style="width: 32px; height: 32px;" aria-label="Close">
                 <span class="mif-cross"></span>
             </button>
         </div>
@@ -433,7 +433,7 @@ function showEventDetailModal(event, color) {
             <div class="remark info mb-4">📅 ${timerText}</div>
             ${extraDataHtml}
             <div class="text-right mt-4">
-                <a href="${event.link}" target="_blank" rel="noopener" class="button primary">
+                <a href="${event.link}" target="_blank" rel="noopener" class="button bg-cobalt fg-white" style="min-height: 36px;">
                     View on Leek Duck ↗
                 </a>
             </div>

@@ -219,8 +219,8 @@
                         <span class="px-2 py-0 text-small text-bold bg-cobalt fg-white border-radius-4">{{ pokedexDisplayData.length.toLocaleString() }}</span>
                     </div>
                     <div class="d-flex flex-align-center gap-2">
-                        <span role="button" tabindex="0" class="px-3 py-1 text-small text-bold border-radius-4 c-pointer" :class="pokedexMode === 'normal' ? 'bg-cobalt fg-white' : 'bg-steel fg-dark'" @click="pokedexMode = 'normal'" @keydown.enter="pokedexMode = 'normal'">Normal</span>
-                        <span role="button" tabindex="0" class="px-3 py-1 text-small text-bold border-radius-4 c-pointer" :class="pokedexMode === 'completionist' ? 'bg-cobalt fg-white' : 'bg-steel fg-dark'" @click="pokedexMode = 'completionist'" @keydown.enter="pokedexMode = 'completionist'">Completionist</span>
+                        <span role="button" tabindex="0" class="px-3 py-1 text-small text-bold border-radius-4 c-pointer" :class="pokedexMode === 'normal' ? 'bg-cobalt fg-white' : 'bg-steel fg-dark'" @click="pokedexMode = 'normal'" @keydown.enter.prevent="pokedexMode = 'normal'" @keydown.space.prevent="pokedexMode = 'normal'">Normal</span>
+                        <span role="button" tabindex="0" class="px-3 py-1 text-small text-bold border-radius-4 c-pointer" :class="pokedexMode === 'completionist' ? 'bg-cobalt fg-white' : 'bg-steel fg-dark'" @click="pokedexMode = 'completionist'" @keydown.enter.prevent="pokedexMode = 'completionist'" @keydown.space.prevent="pokedexMode = 'completionist'">Completionist</span>
                     </div>
                 </div>
                 <div class="card-content d-block p-3">

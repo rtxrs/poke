@@ -11,13 +11,14 @@
     <link rel="shortcut icon" href="/assets/favicon-BR64d0U5.ico">
     <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/metro.css">
     <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/icons.css">
-  <script type="module" crossorigin src="/assets/main-BdmkpslE.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/loadHeader-lxEv8WSB.js">
+  <script type="module" crossorigin src="/assets/main-DldGQmia.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/loadHeader-B8fXzNgD.js">
 </head>
 <body>
     <div id="header-placeholder"></div>
 
     <main class="container-fluid px-4 py-4" id="rankings-container">
+        <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;">Pokémon GO Rankings &amp; Events</h1>
         <div id="loading-overlay">
             <div class="d-flex flex-column flex-align-center flex-justify-center py-10">
                 <div data-role="activity" data-type="ring" data-style="color"></div>
@@ -32,7 +33,7 @@
                 <div id="events-card" class="card w-100 m-0 d-flex flex-column" style="min-height: 0;">
                     <div class="card-header d-flex flex-justify-between flex-align-center" style="flex-shrink: 0;">
                         <span class="text-bold h5 m-0">Current & Upcoming Events</span>
-                        <button id="expand-events-btn" type="button" class="button square small bg-steel fg-dark" aria-label="Expand events timeline" aria-expanded="false">
+                        <button id="expand-events-btn" type="button" class="button square small bg-steel fg-dark" style="width: 32px; height: 32px;" aria-label="Expand events timeline" aria-expanded="false">
                             <span class="mif-enlarge"></span>
                         </button>
                     </div>
@@ -65,8 +66,8 @@
                         </div>
                     </div>
                     <div class="card-footer d-flex flex-justify-center gap-2" style="flex-shrink: 0;">
-                        <button type="button" class="show-more-btn button small bg-cobalt fg-white">Show All</button>
-                        <button type="button" class="show-less-btn button small bg-steel fg-dark d-none">Show Less</button>
+                        <button type="button" class="show-more-btn button small bg-cobalt fg-white" style="min-height: 32px;">Show All</button>
+                        <button type="button" class="show-less-btn button small bg-steel fg-dark d-none" style="min-height: 32px;">Show Less</button>
                     </div>
                 </div>
             </div>
@@ -93,8 +94,8 @@
                         </div>
                     </div>
                     <div class="card-footer d-flex flex-justify-center gap-2" style="flex-shrink: 0;">
-                        <button type="button" class="show-more-btn button small bg-cobalt fg-white">Show All</button>
-                        <button type="button" class="show-less-btn button small bg-steel fg-dark d-none">Show Less</button>
+                        <button type="button" class="show-more-btn button small bg-cobalt fg-white" style="min-height: 32px;">Show All</button>
+                        <button type="button" class="show-less-btn button small bg-steel fg-dark d-none" style="min-height: 32px;">Show Less</button>
                     </div>
                 </div>
             </div>
@@ -104,7 +105,7 @@
                 <div class="card w-100 h-100 m-0 ranking-column d-flex flex-column" style="min-height: 0;">
                     <div class="card-header d-flex flex-justify-between flex-align-center" style="flex-shrink: 0;">
                         <span class="text-bold h5 m-0">Rarest Pokémon Showcase</span>
-                        <button type="button" class="info-btn button square small bg-steel fg-dark" aria-label="Show rarity calculation info">?</button>
+                        <button type="button" class="info-btn button square small bg-steel fg-dark" style="width: 32px; height: 32px;" aria-label="Show rarity calculation info">?</button>
                     </div>
                     <div class="card-content d-block p-0" style="flex: 1 1 auto; overflow-y: auto; min-height: 0;">
                         <div class="overflow">
@@ -122,8 +123,8 @@
                         </div>
                     </div>
                     <div class="card-footer d-flex flex-justify-center gap-2" style="flex-shrink: 0;">
-                        <button type="button" class="show-more-btn button small bg-cobalt fg-white">Show All</button>
-                        <button type="button" class="show-less-btn button small bg-steel fg-dark d-none">Show Less</button>
+                        <button type="button" class="show-more-btn button small bg-cobalt fg-white" style="min-height: 32px;">Show All</button>
+                        <button type="button" class="show-less-btn button small bg-steel fg-dark d-none" style="min-height: 32px;">Show Less</button>
                     </div>
                 </div>
             </div>
@@ -142,7 +143,7 @@
         <div id="timeline-modal-content" class="card w-100 m-0 border-radius-6">
             <div class="card-header d-flex flex-justify-between flex-align-center">
                 <div class="text-bold h5 m-0">Current & Upcoming Events</div>
-                <button id="timeline-modal-close-btn" type="button" class="button square small outline" aria-label="Close">
+                <button id="timeline-modal-close-btn" type="button" class="button square small bg-steel fg-dark" style="width: 32px; height: 32px;" aria-label="Close">
                     <span class="mif-cross"></span>
                 </button>
             </div>

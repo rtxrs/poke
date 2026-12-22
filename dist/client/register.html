@@ -11,7 +11,7 @@
     <link rel="shortcut icon" href="/assets/favicon-BR64d0U5.ico">
     <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/metro.css">
     <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/icons.css">
-  <script type="module" crossorigin src="/assets/loadHeader-lxEv8WSB.js"></script>
+  <script type="module" crossorigin src="/assets/loadHeader-B8fXzNgD.js"></script>
 </head>
 <body>
     <div id="header-placeholder"></div>
@@ -21,7 +21,7 @@
             <div class="cell-12 cell-md-6 cell-lg-5">
                 <div class="card w-100">
                     <div class="card-header">
-                        <div class="text-bold h4 m-0">Create a Web Account</div>
+                        <h1 class="text-bold h4 m-0">Create a Web Account</h1>
                     </div>
                     <div class="card-content d-block p-4">
                         <div class="remark info mb-4">
@@ -29,22 +29,22 @@
                         </div>
                         <form action="/register" method="post">
                             <div class="form-group mb-3">
-                                <label class="text-bold mb-1 d-block">Player Support ID</label>
-                                <input type="text" name="playerId" data-role="input" data-prepend="<span class='mif-key'></span>" placeholder="Your Player Support ID" required>
+                                <label for="register-player-id" class="text-bold mb-1 d-block">Player Support ID</label>
+                                <input id="register-player-id" type="text" name="playerId" autocomplete="off" data-role="input" data-prepend="<span class='mif-key'></span>" placeholder="Your Player Support ID" required>
                             </div>
                             <div class="form-group mb-3">
-                                <label class="text-bold mb-1 d-block">Web Username</label>
-                                <input type="text" name="web_username" data-role="input" data-prepend="<span class='mif-person'></span>" placeholder="Choose a Web Username" required>
+                                <label for="register-username" class="text-bold mb-1 d-block">Web Username</label>
+                                <input id="register-username" type="text" name="web_username" autocomplete="username" data-role="input" data-prepend="<span class='mif-person'></span>" placeholder="Choose a Web Username" required>
                             </div>
                             <div class="form-group mb-4">
-                                <label class="text-bold mb-1 d-block">Password</label>
-                                <input type="password" name="password" data-role="input" data-prepend="<span class='mif-lock'></span>" placeholder="Choose a Password" required>
+                                <label for="register-password" class="text-bold mb-1 d-block">Password</label>
+                                <input id="register-password" type="password" name="password" autocomplete="new-password" data-role="input" data-prepend="<span class='mif-lock'></span>" placeholder="Choose a Password" required>
                             </div>
-                            <button type="submit" class="button primary w-100">Register</button>
+                            <button type="submit" class="button bg-cobalt fg-white w-100" style="min-height: 38px;">Register</button>
                         </form>
                     </div>
                     <div class="card-footer text-center">
-                        <a href="/login.html" class="button link">Already have an account? Login</a>
+                        <a href="/login.html" class="fg-cyan text-bold">Already have an account? Login</a>
                     </div>
                 </div>
             </div>
