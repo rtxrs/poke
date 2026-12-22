@@ -2320,8 +2320,8 @@ pokemons.sort((a, b) => {
         };
 
         const getPokemonSprite = (p) => {
-            const defaultSprite = `https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Pokemon/pokemon_icon_${String(p.pokemonId).padStart(3, '0')}_00.png`;
-            const shinySprite = `https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Pokemon/pokemon_icon_${String(p.pokemonId).padStart(3, '0')}_00_shiny.png`;
+            const defaultSprite = `https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Pokemon/Addressable%20Assets/pm${p.pokemonId}.icon.png`;
+            const shinySprite = `https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Pokemon/Addressable%20Assets/pm${p.pokemonId}.s.icon.png`;
             const targetSprite = (p.pokemonDisplay && p.pokemonDisplay.shiny) ? 'shinyImage' : 'image';
 
             const species = pokedexLookup.value[p.pokemonId];
