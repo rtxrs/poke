@@ -23,6 +23,7 @@ This 6-phase vertical-slice roadmap migrates the entire `poke` multi-page fronte
 - [x] **Phase 11: Layout Optimization** - Equal-height public 3-column grid (70%/30% Col 1), horizontal scrollable Raid/Max boss selectors, aligned header & centered tabs, and dark-mode button/layout audit
 - [x] **Phase 12: Team Contrast, Pokédex Header & Type Colors** - Fix Instinct yellow header font contrast, move Pokédex toggle to upper-right header, and restore single-type & Pokédex element colors
 - [x] **Phase 13: UX & Accessibility Polish** - Fix WCAG AA contrast, form labels/autocomplete, 32px+ touch targets, reactive Lite Mode toggle (no reload), heading/copy consistency, and keyboard accessibility
+- [x] **Phase 14: amCharts 4 Serpentine Events Timeline** - Replace expanded events table with a dark-themed, mobile-friendly amCharts 4 Serpentine Timeline Chart (with Chart/List toggle and click-to-detail)
 
 ## Phase Details
 
@@ -186,6 +187,15 @@ Plans:
 Plans:
 - [x] 13-01-PLAN.md — Contrast fixes, form labels/autocomplete, 32px+ touch targets, reactive Lite Mode toggle, h1/copy/keyboard accessibility
 
+### Phase 14: amCharts 4 Serpentine Events Timeline
+**Goal**: Implement a dark-themed, mobile-friendly amCharts 4 Serpentine Timeline Chart inside the expanded Current & Upcoming Events modal with Chart/List toggle, all ongoing & upcoming events, and click-to-detail.
+**Depends on**: Phase 13
+**Requirements**: [EVT-01]
+**Plans**: 1 plan
+
+Plans:
+- [x] 14-01-PLAN.md — CSP & amCharts 4 CDN, Chart/List toggle, SerpentineChart implementation, mobile sizing & cleanup
+
 ## Progress
 
 **Execution Order:**
@@ -206,3 +216,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 11. Layout Optimization | 1/1 | Complete | 2026-12-21 |
 | 12. Team Contrast, Pokédex Header & Type Colors | 1/1 | Complete | 2026-12-22 |
 | 13. UX & Accessibility Polish | 1/1 | Complete | 2026-12-22 |
+| 14. amCharts 4 Serpentine Events Timeline | 1/1 | Complete | 2026-12-22 |

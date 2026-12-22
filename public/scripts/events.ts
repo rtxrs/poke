@@ -4,6 +4,199 @@
  */
 let cachedEvents = [];
 let showAllEvents = false;
+let activeTimelineChart = null;
+let timelineViewMode = 'chart';
+
+function disposeTimelineChart() {
+    if (activeTimelineChart) {
+        try {
+            activeTimelineChart.dispose();
+        } catch {}
+        activeTimelineChart = null;
+    }
+}
+
+function renderTimelineTable(scrollContainer, ordered, eventColors, closeModal) {
+    const fmt = (d) => parseLocalDate(d).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+    scrollContainer.innerHTML = `
+        <table class="table striped row-border m-0">
+            <thead>
+                <tr>
+                    <th>Status</th>
+                    <th>Event</th>
+                    <th class="d-none d-table-cell-md">Type</th>
+                    <th class="d-none d-table-cell-md">Window</th>
+                    <th>Timer</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${ordered.map(({ event, isUpcoming }) => {
+                    const color = eventColors[event.eventType] || eventColors['default'];
+                    const statusBadge = isUpcoming
+                        ? '<span class="px-2 py-1 text-small bg-blue fg-white" style="border-radius: 4px;">Upcoming</span>'
+                        : '<span class="px-2 py-1 text-small bg-green fg-dark text-bold" style="border-radius: 4px;">Ongoing</span>';
+                    const timer = getTimeRemaining(isUpcoming ? event.start : event.end);
+                    const timerLabel = isUpcoming ? `Starts in ${timer}` : `Ends in ${timer}`;
+                    return `
+                        <tr class="c-pointer timeline-event-row" data-event-id="${event.eventID}">
+                            <td>${statusBadge}</td>
+                            <td class="text-bold">${event.name}</td>
+                            <td class="d-none d-table-cell-md">
+                                <span class="px-2 py-1 text-small fg-white" style="background-color: ${color}; border-radius: 4px;">${event.heading || event.eventType}</span>
+                            </td>
+                            <td class="d-none d-table-cell-md text-small">${fmt(event.start)} → ${fmt(event.end)}</td>
+                            <td class="text-small text-bold">${timerLabel}</td>
+                        </tr>
+                    `;
+                }).join('')}
+            </tbody>
+        </table>
+    `;
+
+    scrollContainer.querySelectorAll('.timeline-event-row').forEach(row => {
+        row.addEventListener('click', () => {
+            const eventId = row.getAttribute('data-event-id');
+            const ev = cachedEvents.find(e => e.eventID === eventId);
+            if (ev) {
+                closeModal();
+                showEventDetailModal(ev, eventColors[ev.eventType] || eventColors['default']);
+            }
+        });
+    });
+}
+
+function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal) {
+    disposeTimelineChart();
+
+    const am4core = window.am4core;
+    const am4charts = window.am4charts;
+    const am4plugins_timeline = window.am4plugins_timeline;
+
+    if (!am4core || !am4charts || !am4plugins_timeline || typeof am4plugins_timeline.SerpentineChart !== 'function') {
+        scrollContainer.innerHTML = '<div class="p-3"><div class="remark warning mb-3">Interactive timeline chart could not be loaded. Showing chronological list instead.</div><div id="timeline-fallback-table"></div></div>';
+        const fallback = document.getElementById('timeline-fallback-table');
+        if (fallback) renderTimelineTable(fallback, ordered, eventColors, closeModal);
+        return;
+    }
+
+    const isMobile = window.innerWidth < 768;
+    const chartHeight = isMobile ? 'min-height: 460px; height: 64vh;' : 'min-height: 500px; height: 62vh;';
+    scrollContainer.innerHTML = `
+        <div class="px-3 pt-2 pb-1 text-small fg-gray d-flex flex-justify-between flex-align-center flex-wrap gap-1">
+            <span>Tap or click any event bar for details. Drag the scrollbar to zoom.</span>
+            <span>${ordered.length} events</span>
+        </div>
+        <div id="serpentine-chart-container" class="w-100" style="${chartHeight}"></div>
+    `;
+
+    const chartDiv = document.getElementById('serpentine-chart-container');
+    if (!chartDiv) return;
+
+    am4core.ready(() => {
+        if (!document.body.contains(chartDiv)) return;
+        disposeTimelineChart();
+
+        if (window.am4themes_dark) am4core.useTheme(window.am4themes_dark);
+        if (window.am4themes_animated) am4core.useTheme(window.am4themes_animated);
+
+        const chart = am4core.create(chartDiv, am4plugins_timeline.SerpentineChart);
+        activeTimelineChart = chart;
+
+        chart.levelCount = isMobile ? 2 : 3;
+        chart.curveContainer.padding(isMobile ? 28 : 42, isMobile ? 16 : 24, isMobile ? 28 : 42, isMobile ? 16 : 24);
+        chart.fontSize = isMobile ? 10 : 12;
+
+        const now = new Date();
+        const chartData = ordered.map(({ event, isUpcoming }) => {
+            const start = parseLocalDate(event.start);
+            let end = parseLocalDate(event.end);
+            // Guarantee a visible minimum duration for point/short events
+            if (end.getTime() <= start.getTime() + 3600000) {
+                end = new Date(start.getTime() + 3600000 * 6);
+            }
+            const timer = getTimeRemaining(isUpcoming ? event.start : event.end);
+            const color = eventColors[event.eventType] || eventColors['default'];
+            const track = event.heading || event.eventType || 'Event';
+            return {
+                track,
+                name: event.name,
+                start,
+                end,
+                color,
+                statusLabel: isUpcoming ? 'Upcoming' : 'Ongoing',
+                timerLabel: isUpcoming ? `Starts in ${timer}` : `Ends in ${timer}`,
+                rawEvent: event
+            };
+        });
+
+        chart.data = chartData;
+
+        const categoryAxis = chart.yAxes.push(new am4charts.CategoryAxis());
+        categoryAxis.dataFields.category = 'track';
+        categoryAxis.renderer.grid.template.strokeOpacity = 0.15;
+        categoryAxis.renderer.labels.template.disabled = isMobile;
+        categoryAxis.renderer.minGridDistance = 16;
+        categoryAxis.renderer.tooltipLocation = 0.5;
+        categoryAxis.tooltip.disabled = true;
+
+        const dateAxis = chart.xAxes.push(new am4charts.DateAxis());
+        dateAxis.renderer.minGridDistance = isMobile ? 60 : 75;
+        dateAxis.renderer.grid.template.strokeOpacity = 0.15;
+        dateAxis.renderer.labels.template.fill = am4core.color('#dbdfe7');
+        dateAxis.renderer.labels.template.fontSize = isMobile ? 10 : 11;
+        dateAxis.renderer.labels.template.paddingTop = 6;
+        dateAxis.dateFormats.setKey('day', 'MMM d');
+        dateAxis.periodChangeDateFormats.setKey('day', 'MMM d');
+        dateAxis.tooltip.disabled = true;
+
+        // "Now" marker line
+        const nowRange = dateAxis.axisRanges.create();
+        nowRange.date = now;
+        nowRange.grid.stroke = am4core.color('#ffc929');
+        nowRange.grid.strokeWidth = 2;
+        nowRange.grid.strokeOpacity = 0.9;
+        nowRange.grid.strokeDasharray = '4,3';
+        nowRange.label.text = 'Now';
+        nowRange.label.fill = am4core.color('#ffc929');
+        nowRange.label.fontWeight = 'bold';
+        nowRange.label.fontSize = isMobile ? 10 : 11;
+        nowRange.label.inside = true;
+        nowRange.label.verticalCenter = 'bottom';
+
+        const series = chart.series.push(new am4plugins_timeline.CurveColumnSeries());
+        series.dataFields.categoryY = 'track';
+        series.dataFields.openDateX = 'start';
+        series.dataFields.dateX = 'end';
+        series.columns.template.propertyFields.fill = 'color';
+        series.columns.template.propertyFields.stroke = 'color';
+        series.columns.template.fillOpacity = 0.88;
+        series.columns.template.strokeOpacity = 1;
+        series.columns.template.strokeWidth = 1;
+        series.columns.template.height = am4core.percent(isMobile ? 80 : 70);
+        series.columns.template.cursorOverStyle = am4core.MouseCursorStyle.pointer;
+        series.columns.template.tooltipText = '[bold]{name}[/]\n{statusLabel} • {timerLabel}\n[opacity:0.85]{track}[/]';
+        series.tooltip.pointerOrientation = 'vertical';
+        series.tooltip.label.wrap = true;
+        series.tooltip.label.maxWidth = isMobile ? 220 : 300;
+
+        series.columns.template.events.on('hit', (ev) => {
+            const item = ev.target.dataItem && ev.target.dataItem.dataContext;
+            if (item && item.rawEvent) {
+                closeModal();
+                showEventDetailModal(item.rawEvent, item.color);
+            }
+        });
+
+        chart.cursor = new am4plugins_timeline.CurveCursor();
+        chart.cursor.lineY.disabled = true;
+        chart.cursor.xAxis = dateAxis;
+        chart.cursor.yAxis = categoryAxis;
+
+        chart.scrollbarX = new am4core.Scrollbar();
+        chart.scrollbarX.padding(0, 12, 0, 12);
+    });
+}
 
 function parseLocalDate(dateStr) {
     if (!dateStr) return new Date();
@@ -202,11 +395,13 @@ function showTimelineModal(eventColors) {
     if (timelineCard) timelineCard.style.maxHeight = maxH;
 
     const closeModal = () => {
+        disposeTimelineChart();
         if (backdrop.open) backdrop.close();
         if (expandBtn) expandBtn.setAttribute('aria-expanded', 'false');
     };
 
     closeBtn.onclick = closeModal;
+    backdrop.onclose = () => disposeTimelineChart();
     backdrop.onclick = (e) => {
         if (e.target === backdrop) closeModal();
     };
@@ -234,60 +429,53 @@ function showTimelineModal(eventColors) {
         ...upcoming.map(e => ({ event: e, isUpcoming: true }))
     ];
 
-    if (ordered.length === 0) {
-        scrollContainer.innerHTML = '<div class="p-4"><div class="remark info">No ongoing or upcoming events.</div></div>';
-    } else {
-        const fmt = (d) => parseLocalDate(d).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const chartToggleBtn = document.getElementById('timeline-view-chart');
+    const listToggleBtn = document.getElementById('timeline-view-list');
 
-        scrollContainer.innerHTML = `
-            <table class="table striped row-border m-0">
-                <thead>
-                    <tr>
-                        <th>Status</th>
-                        <th>Event</th>
-                        <th class="d-none d-table-cell-md">Type</th>
-                        <th class="d-none d-table-cell-md">Window</th>
-                        <th>Timer</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${ordered.map(({ event, isUpcoming }) => {
-                        const color = eventColors[event.eventType] || eventColors['default'];
-                        const statusBadge = isUpcoming
-                            ? '<span class="px-2 py-1 text-small bg-blue fg-white" style="border-radius: 4px;">Upcoming</span>'
-                            : '<span class="px-2 py-1 text-small bg-green fg-dark text-bold" style="border-radius: 4px;">Ongoing</span>';
-                        const timer = getTimeRemaining(isUpcoming ? event.start : event.end);
-                        const timerLabel = isUpcoming ? `Starts in ${timer}` : `Ends in ${timer}`;
-                        return `
-                            <tr class="c-pointer timeline-event-row" data-event-id="${event.eventID}">
-                                <td>${statusBadge}</td>
-                                <td class="text-bold">${event.name}</td>
-                                <td class="d-none d-table-cell-md">
-                                    <span class="px-2 py-1 text-small fg-white" style="background-color: ${color}; border-radius: 4px;">${event.heading || event.eventType}</span>
-                                </td>
-                                <td class="d-none d-table-cell-md text-small">${fmt(event.start)} → ${fmt(event.end)}</td>
-                                <td class="text-small text-bold">${timerLabel}</td>
-                            </tr>
-                        `;
-                    }).join('')}
-                </tbody>
-            </table>
-        `;
+    const syncToggleButtons = () => {
+        const isChart = timelineViewMode === 'chart';
+        if (chartToggleBtn) {
+            chartToggleBtn.classList.toggle('bg-cobalt', isChart);
+            chartToggleBtn.classList.toggle('fg-white', isChart);
+            chartToggleBtn.classList.toggle('bg-steel', !isChart);
+            chartToggleBtn.classList.toggle('fg-dark', !isChart);
+        }
+        if (listToggleBtn) {
+            listToggleBtn.classList.toggle('bg-cobalt', !isChart);
+            listToggleBtn.classList.toggle('fg-white', !isChart);
+            listToggleBtn.classList.toggle('bg-steel', isChart);
+            listToggleBtn.classList.toggle('fg-dark', isChart);
+        }
+    };
 
-        scrollContainer.querySelectorAll('.timeline-event-row').forEach(row => {
-            row.addEventListener('click', () => {
-                const eventId = row.getAttribute('data-event-id');
-                const ev = cachedEvents.find(e => e.eventID === eventId);
-                if (ev) {
-                    closeModal();
-                    showEventDetailModal(ev, eventColors[ev.eventType] || eventColors['default']);
-                }
-            });
-        });
+    const renderActiveView = () => {
+        disposeTimelineChart();
+        syncToggleButtons();
+        if (ordered.length === 0) {
+            scrollContainer.innerHTML = '<div class="p-4"><div class="remark info">No ongoing or upcoming events.</div></div>';
+            return;
+        }
+        if (timelineViewMode === 'chart') {
+            renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal);
+        } else {
+            renderTimelineTable(scrollContainer, ordered, eventColors, closeModal);
+        }
+    };
+
+    if (chartToggleBtn) {
+        const toChart = () => { timelineViewMode = 'chart'; renderActiveView(); };
+        chartToggleBtn.onclick = toChart;
+        chartToggleBtn.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toChart(); } };
+    }
+    if (listToggleBtn) {
+        const toList = () => { timelineViewMode = 'list'; renderActiveView(); };
+        listToggleBtn.onclick = toList;
+        listToggleBtn.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toList(); } };
     }
 
     backdrop.showModal();
     if (expandBtn) expandBtn.setAttribute('aria-expanded', 'true');
+    renderActiveView();
 }
 
 function showEventDetailModal(event, color) {

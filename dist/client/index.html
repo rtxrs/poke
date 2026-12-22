@@ -11,7 +11,7 @@
     <link rel="shortcut icon" href="/assets/favicon-BR64d0U5.ico">
     <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/metro.css">
     <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/icons.css">
-  <script type="module" crossorigin src="/assets/main-DppgK23R.js"></script>
+  <script type="module" crossorigin src="/assets/main-C3By2Qou.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/loadHeader-B8fXzNgD.js">
 </head>
 <body>
@@ -141,11 +141,17 @@
     <!-- Expanded Chronological Events Modal -->
     <dialog id="timeline-modal-backdrop" class="p-0 border-none bg-transparent w-100" style="position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100vh - 24px); max-width: min(1100px, calc(100vw - 24px)); overflow: hidden;">
         <div id="timeline-modal-content" class="card w-100 m-0 border-radius-6 d-flex flex-column" style="max-height: calc(100vh - 24px); overflow: hidden;">
-            <div class="card-header d-flex flex-justify-between flex-align-center" style="flex-shrink: 0;">
+            <div class="card-header d-flex flex-justify-between flex-align-center flex-wrap gap-2" style="flex-shrink: 0;">
                 <div class="text-bold h5 m-0">Current & Upcoming Events</div>
-                <button id="timeline-modal-close-btn" type="button" class="button square small bg-steel fg-dark" style="width: 32px; height: 32px;" aria-label="Close">
-                    <span class="mif-cross"></span>
-                </button>
+                <div class="d-flex flex-align-center gap-2">
+                    <div class="d-flex flex-align-center gap-1" role="group" aria-label="Timeline view mode">
+                        <span id="timeline-view-chart" role="button" tabindex="0" class="px-3 py-1 text-small text-bold border-radius-4 c-pointer bg-cobalt fg-white" style="min-height: 32px; display: inline-flex; align-items: center;">Chart</span>
+                        <span id="timeline-view-list" role="button" tabindex="0" class="px-3 py-1 text-small text-bold border-radius-4 c-pointer bg-steel fg-dark" style="min-height: 32px; display: inline-flex; align-items: center;">List</span>
+                    </div>
+                    <button id="timeline-modal-close-btn" type="button" class="button square small bg-steel fg-dark" style="width: 32px; height: 32px;" aria-label="Close">
+                        <span class="mif-cross"></span>
+                    </button>
+                </div>
             </div>
             <div class="card-content d-block p-0" style="flex: 1 1 auto; min-height: 0; overflow-y: auto;">
                 <div id="timeline-scroll-container" class="overflow">
@@ -156,5 +162,10 @@
     </dialog>
 
     <script src="https://cdn.metroui.org.ua/current/metro.js"></script>
+    <script src="https://cdn.amcharts.com/lib/4/core.js"></script>
+    <script src="https://cdn.amcharts.com/lib/4/charts.js"></script>
+    <script src="https://cdn.amcharts.com/lib/4/plugins/timeline.js"></script>
+    <script src="https://cdn.amcharts.com/lib/4/themes/dark.js"></script>
+    <script src="https://cdn.amcharts.com/lib/4/themes/animated.js"></script>
 </body>
 </html>

@@ -26,7 +26,7 @@ app.use(compression());
 app.use((req, res, next) => {
     res.setHeader(
         'Content-Security-Policy',
-        "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' unpkg.com https://cdn.metroui.org.ua https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' fonts.googleapis.com https://cdn.metroui.org.ua; img-src 'self' data: raw.githubusercontent.com unpkg.com https://leekduck.com https://*.leekduck.com https://*.raids.nl; font-src 'self' fonts.gstatic.com https://www.slant.co https://cdn.metroui.org.ua data:; connect-src 'self' https://pokemon-go-api.github.io https://pogoapi.net https://raw.githubusercontent.com https://cloudflareinsights.com; worker-src 'self' blob:;"
+        "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' unpkg.com https://cdn.metroui.org.ua https://cdn.amcharts.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' fonts.googleapis.com https://cdn.metroui.org.ua; img-src 'self' data: raw.githubusercontent.com unpkg.com https://leekduck.com https://*.leekduck.com https://*.raids.nl; font-src 'self' fonts.gstatic.com https://www.slant.co https://cdn.metroui.org.ua data:; connect-src 'self' https://pokemon-go-api.github.io https://pogoapi.net https://raw.githubusercontent.com https://cloudflareinsights.com; worker-src 'self' blob:;"
     );
     next();
 });

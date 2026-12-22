@@ -2,10 +2,10 @@
 gsd_state_version: '1.0'
 status: completed
 progress:
-  total_phases: 13
-  completed_phases: 13
-  total_plans: 19
-  completed_plans: 19
+  total_phases: 14
+  completed_phases: 14
+  total_plans: 20
+  completed_plans: 20
   percent: 100
 ---
 
@@ -16,14 +16,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-16)
 
 **Core value:** Every public and private page renders cleanly and responsively using pure Metro UI v5 components with OS-aware light/dark theme switching, without breaking any existing PGSharp, Pokédex, or PvP functionality.
-**Current focus:** Phase 13: UX & Accessibility Polish
+**Current focus:** Phase 14: amCharts 4 Serpentine Events Timeline
 
 ## Current Position
 
-Phase: 13 of 13 (UX & Accessibility Polish)
+Phase: 14 of 14 (amCharts 4 Serpentine Events Timeline)
 Plan: 1 of 1 in current phase
 Status: Complete
-Last activity: 2026-12-22 — Phase 13 executed and verified complete
+Last activity: 2026-12-22 — Phase 14 executed and verified complete
 
 Progress: [██████████] 100%
 
