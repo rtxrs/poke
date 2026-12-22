@@ -450,7 +450,7 @@ const RaidBossSelector = {
         <div class="w-100">
             <div v-for="(bosses, level) in groupedBosses" :key="level" class="mb-3">
                 <div class="text-bold text-small text-upper fg-gray mb-2">{{ level.replace('_', ' ').toUpperCase() }}</div>
-                <div class="d-flex flex-nowrap gap-2 pb-2" style="overflow-x: auto; overflow-y: hidden;">
+                <div class="d-flex flex-nowrap flex-align-center gap-2 pb-2" style="overflow-x: auto; overflow-y: hidden;">
                     <template v-for="boss in bosses" :key="boss.id">
                         <div v-if="!isLiteMode"
                              class="card m-0 p-1 c-pointer bg-dark border-radius-6"
@@ -509,7 +509,7 @@ const MaxBossSelector = {
         <div class="w-100">
             <div v-for="(bosses, level) in groupedBosses" :key="level" class="mb-3">
                 <div class="text-bold text-small text-upper fg-gray mb-2">{{ level.replace('tier', 'TIER ') }}</div>
-                <div class="d-flex flex-nowrap gap-2 pb-2" style="overflow-x: auto; overflow-y: hidden;">
+                <div class="d-flex flex-nowrap flex-align-center gap-2 pb-2" style="overflow-x: auto; overflow-y: hidden;">
                     <template v-for="boss in bosses" :key="boss.id">
                         <div v-if="!isLiteMode"
                              class="card m-0 p-1 c-pointer bg-dark border-radius-6"
