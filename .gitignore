@@ -19,6 +19,7 @@ data/user/generated/*
 data/public/*
 data/private/*
 data/private/sessions/*
+dist/data/env/*
 
 # Environment Variables (Good Practice)
 # Contains sensitive information like API keys or secrets.
