@@ -103,9 +103,12 @@ function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal
         const chart = am4core.create(chartDiv, am4plugins_timeline.SerpentineChart);
         activeTimelineChart = chart;
 
-        chart.levelCount = isMobile ? 2 : 3;
-        chart.curveContainer.padding(isMobile ? 28 : 42, isMobile ? 16 : 24, isMobile ? 28 : 42, isMobile ? 16 : 24);
-        chart.fontSize = isMobile ? 10 : 12;
+        chart.curveContainer.padding(isMobile ? 36 : 50, isMobile ? 16 : 20, isMobile ? 36 : 50, isMobile ? 16 : 20);
+        chart.levelCount = isMobile ? 2 : 4;
+        chart.yAxisRadius = am4core.percent(25);
+        chart.yAxisInnerRadius = am4core.percent(-25);
+        chart.maskBullets = false;
+        chart.fontSize = isMobile ? 10 : 11;
 
         const now = new Date();
         const chartData = ordered.map(({ event, isUpcoming }) => {
@@ -130,55 +133,70 @@ function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal
             };
         });
 
+        // Empty lane so the "NOW" FlagBullet floats cleanly like the amCharts sample
+        chartData.push({ track: '' });
         chart.data = chartData;
 
         const categoryAxis = chart.yAxes.push(new am4charts.CategoryAxis());
         categoryAxis.dataFields.category = 'track';
-        categoryAxis.renderer.grid.template.strokeOpacity = 0.15;
+        categoryAxis.renderer.grid.template.disabled = true;
         categoryAxis.renderer.labels.template.disabled = isMobile;
-        categoryAxis.renderer.minGridDistance = 16;
-        categoryAxis.renderer.tooltipLocation = 0.5;
-        categoryAxis.tooltip.disabled = true;
+        categoryAxis.renderer.labels.template.paddingRight = isMobile ? 8 : 25;
+        categoryAxis.renderer.labels.template.fill = am4core.color('#dbdfe7');
+        categoryAxis.renderer.minGridDistance = 10;
+        categoryAxis.renderer.innerRadius = isMobile ? -36 : -60;
+        categoryAxis.renderer.radius = isMobile ? 36 : 60;
+        categoryAxis.cursorTooltipEnabled = false;
 
         const dateAxis = chart.xAxes.push(new am4charts.DateAxis());
-        dateAxis.renderer.minGridDistance = isMobile ? 60 : 75;
-        dateAxis.renderer.grid.template.strokeOpacity = 0.15;
-        dateAxis.renderer.labels.template.fill = am4core.color('#dbdfe7');
-        dateAxis.renderer.labels.template.fontSize = isMobile ? 10 : 11;
-        dateAxis.renderer.labels.template.paddingTop = 6;
+        dateAxis.renderer.minGridDistance = isMobile ? 60 : 70;
+        dateAxis.baseInterval = { count: 1, timeUnit: 'hour' };
+        dateAxis.renderer.tooltipLocation = 0;
+        dateAxis.renderer.tooltipLocation2 = 0;
+        dateAxis.startLocation = -0.5;
+        dateAxis.renderer.line.strokeDasharray = '1,4';
+        dateAxis.renderer.line.strokeOpacity = 0.6;
+        dateAxis.tooltip.background.fillOpacity = 0.85;
+        dateAxis.tooltip.background.cornerRadius = 5;
+        dateAxis.tooltip.label.fill = new am4core.InterfaceColorSet().getFor('alternativeBackground');
+        dateAxis.tooltip.label.paddingTop = 7;
+
+        const labelTemplate = dateAxis.renderer.labels.template;
+        labelTemplate.verticalCenter = 'middle';
+        labelTemplate.fill = am4core.color('#dbdfe7');
+        labelTemplate.fillOpacity = 0.85;
+        labelTemplate.background.fill = am4core.color('#1e1f22');
+        labelTemplate.background.fillOpacity = 1;
+        labelTemplate.padding(6, 6, 6, 6);
         dateAxis.dateFormats.setKey('day', 'MMM d');
         dateAxis.periodChangeDateFormats.setKey('day', 'MMM d');
-        dateAxis.tooltip.disabled = true;
-
-        // "Now" marker line
-        const nowRange = dateAxis.axisRanges.create();
-        nowRange.date = now;
-        nowRange.grid.stroke = am4core.color('#ffc929');
-        nowRange.grid.strokeWidth = 2;
-        nowRange.grid.strokeOpacity = 0.9;
-        nowRange.grid.strokeDasharray = '4,3';
-        nowRange.label.text = 'Now';
-        nowRange.label.fill = am4core.color('#ffc929');
-        nowRange.label.fontWeight = 'bold';
-        nowRange.label.fontSize = isMobile ? 10 : 11;
-        nowRange.label.inside = true;
-        nowRange.label.verticalCenter = 'bottom';
 
         const series = chart.series.push(new am4plugins_timeline.CurveColumnSeries());
-        series.dataFields.categoryY = 'track';
+        series.columns.template.height = am4core.percent(isMobile ? 28 : 20);
+        series.columns.template.tooltipText = '[bold]{name}[/]\n{statusLabel} • {timerLabel}\n[opacity:0.85]{track}[/]';
+
         series.dataFields.openDateX = 'start';
         series.dataFields.dateX = 'end';
+        series.dataFields.categoryY = 'track';
         series.columns.template.propertyFields.fill = 'color';
         series.columns.template.propertyFields.stroke = 'color';
-        series.columns.template.fillOpacity = 0.88;
-        series.columns.template.strokeOpacity = 1;
-        series.columns.template.strokeWidth = 1;
-        series.columns.template.height = am4core.percent(isMobile ? 80 : 70);
+        series.columns.template.strokeOpacity = 0;
         series.columns.template.cursorOverStyle = am4core.MouseCursorStyle.pointer;
-        series.columns.template.tooltipText = '[bold]{name}[/]\n{statusLabel} • {timerLabel}\n[opacity:0.85]{track}[/]';
         series.tooltip.pointerOrientation = 'vertical';
         series.tooltip.label.wrap = true;
         series.tooltip.label.maxWidth = isMobile ? 220 : 300;
+
+        const startBullet = series.bullets.push(new am4charts.CircleBullet());
+        startBullet.circle.radius = 3;
+        startBullet.circle.strokeOpacity = 0;
+        startBullet.propertyFields.fill = 'color';
+        startBullet.locationX = 0;
+
+        const endBullet = series.bullets.push(new am4charts.CircleBullet());
+        endBullet.circle.radius = 3;
+        endBullet.circle.strokeOpacity = 0;
+        endBullet.propertyFields.fill = 'color';
+        endBullet.locationX = 1;
 
         series.columns.template.events.on('hit', (ev) => {
             const item = ev.target.dataItem && ev.target.dataItem.dataContext;
@@ -188,13 +206,39 @@ function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal
             }
         });
 
-        chart.cursor = new am4plugins_timeline.CurveCursor();
-        chart.cursor.lineY.disabled = true;
-        chart.cursor.xAxis = dateAxis;
-        chart.cursor.yAxis = categoryAxis;
+        // "NOW" FlagBullet on dedicated CurveLineSeries (per amCharts 4 Serpentine sample)
+        if (window.am4plugins_bullets && typeof window.am4plugins_bullets.FlagBullet === 'function') {
+            const eventSeries = chart.series.push(new am4plugins_timeline.CurveLineSeries());
+            eventSeries.dataFields.dateX = 'eventDate';
+            eventSeries.dataFields.categoryY = 'track';
+            eventSeries.data = [
+                { track: '', eventDate: now, letter: 'NOW', description: 'Current Time' }
+            ];
+            eventSeries.strokeOpacity = 0;
+
+            const flagBullet = eventSeries.bullets.push(new window.am4plugins_bullets.FlagBullet());
+            flagBullet.label.propertyFields.text = 'letter';
+            flagBullet.label.fill = am4core.color('#1d1d1d');
+            flagBullet.label.fontWeight = 'bold';
+            flagBullet.label.fontSize = isMobile ? 9 : 10;
+            flagBullet.background.fill = am4core.color('#ffc929');
+            flagBullet.background.stroke = am4core.color('#ffc929');
+            flagBullet.pole.stroke = am4core.color('#ffc929');
+            flagBullet.locationX = 0;
+            flagBullet.tooltipHTML = '<b>{description}</b>';
+        }
+
+        const cursor = new am4plugins_timeline.CurveCursor();
+        chart.cursor = cursor;
+        cursor.xAxis = dateAxis;
+        cursor.yAxis = categoryAxis;
+        cursor.lineY.disabled = true;
+        cursor.lineX.strokeDasharray = '1,4';
+        cursor.lineX.strokeOpacity = 1;
 
         chart.scrollbarX = new am4core.Scrollbar();
-        chart.scrollbarX.padding(0, 12, 0, 12);
+        chart.scrollbarX.align = 'center';
+        chart.scrollbarX.width = am4core.percent(85);
     });
 }
 
