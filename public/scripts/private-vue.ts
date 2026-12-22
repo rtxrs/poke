@@ -637,16 +637,38 @@ createApp({
                         }
                     });
                     const dlgNode = activeDialog && activeDialog[0] ? activeDialog[0] : activeDialog;
+                    if (dlgNode && dlgNode.style) {
+                        dlgNode.style.position = 'fixed';
+                        dlgNode.style.top = '0';
+                        dlgNode.style.right = '0';
+                        dlgNode.style.bottom = '0';
+                        dlgNode.style.left = '0';
+                        dlgNode.style.margin = 'auto';
+                        dlgNode.style.width = `min(${width}px, calc(100vw - 24px))`;
+                        dlgNode.style.maxWidth = 'calc(100vw - 24px)';
+                        dlgNode.style.height = 'fit-content';
+                        dlgNode.style.maxHeight = 'calc(100vh - 24px)';
+                        dlgNode.style.display = 'flex';
+                        dlgNode.style.flexDirection = 'column';
+                        dlgNode.style.overflow = 'hidden';
+
+                        const titleEl = dlgNode.querySelector('.dialog-title');
+                        if (titleEl) titleEl.style.flexShrink = '0';
+                        const actionsEl = dlgNode.querySelector('.dialog-actions');
+                        if (actionsEl) actionsEl.style.flexShrink = '0';
+                        const contentEl = dlgNode.querySelector('.dialog-content');
+                        if (contentEl) {
+                            contentEl.style.flex = '1 1 auto';
+                            contentEl.style.minHeight = '0';
+                            contentEl.style.overflowY = 'auto';
+                            contentEl.style.overflowX = 'hidden';
+                            contentEl.style.maxHeight = 'calc(100vh - 140px)';
+                        }
+                    }
                     const mountEl = dlgNode && dlgNode.querySelector ? dlgNode.querySelector('.poke-modal-mount') : null;
                     if (mountEl) {
                         mountEl.appendChild(el);
                     }
-                    try {
-                        const plugin = window.Metro.getPlugin && dlgNode ? window.Metro.getPlugin(dlgNode, 'dialog') : null;
-                        if (plugin && typeof plugin.setPosition === 'function') {
-                            plugin.setPosition();
-                        }
-                    } catch {}
                 } else if (activeDialog && window.Metro && window.Metro.dialog) {
                     const dlg = activeDialog;
                     activeDialog = null;

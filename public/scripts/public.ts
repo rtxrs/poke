@@ -212,11 +212,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             const details = await detailRes.json();
 
             openDialog(`
-                <div class="card-header d-flex flex-justify-between flex-align-center">
+                <div class="card-header d-flex flex-justify-between flex-align-center" style="flex-shrink: 0;">
                     <div class="text-bold h5 m-0">${renderPlayerBadge({ userId: details.userId, publicId: details.publicId })}</div>
-                    <button id="modal-close-btn" type="button" class="button square small flat-button" aria-label="Close"><span class="mif-cross"></span></button>
+                    <button id="modal-close-btn" type="button" class="button square small bg-steel fg-dark" style="width: 32px; height: 32px;" aria-label="Close"><span class="mif-cross"></span></button>
                 </div>
-                <div class="card-content d-block p-4" style="max-height: 75vh; overflow-y: auto;">
+                <div class="card-content d-block p-4" style="flex: 1 1 auto; min-height: 0; max-height: calc(100vh - 110px); overflow-y: auto;">
                     <div class="row mb-4">
                         <div class="cell-6 cell-md-3 mb-2">
                             <div class="p-3 border bd-default text-center">

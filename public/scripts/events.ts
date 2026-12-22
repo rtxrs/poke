@@ -420,7 +420,7 @@ function showEventDetailModal(event, color) {
     }
 
     modalContent.innerHTML = `
-        <div class="card-header d-flex flex-justify-between flex-align-center" style="border-top: 4px solid ${color};">
+        <div class="card-header d-flex flex-justify-between flex-align-center" style="border-top: 4px solid ${color}; flex-shrink: 0;">
             <div>
                 <span class="px-2 py-1 text-small fg-white d-inline-block mb-1" style="background-color: ${color}; border-radius: 4px;">${event.heading}</span>
                 <div class="text-bold h5 m-0">${event.name}</div>
@@ -429,7 +429,7 @@ function showEventDetailModal(event, color) {
                 <span class="mif-cross"></span>
             </button>
         </div>
-        <div class="card-content d-block p-4" style="max-height: 75vh; overflow-y: auto;">
+        <div class="card-content d-block p-4" style="flex: 1 1 auto; min-height: 0; max-height: calc(100vh - 140px); overflow-y: auto;">
             <div class="remark info mb-4">📅 ${timerText}</div>
             ${extraDataHtml}
             <div class="text-right mt-4">
