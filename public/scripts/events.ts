@@ -192,6 +192,15 @@ function showTimelineModal(eventColors) {
 
     if (!backdrop || !scrollContainer || !closeBtn) return;
 
+    const appbar = document.getElementById('main-appbar');
+    const topOffset = Math.ceil(appbar ? appbar.getBoundingClientRect().height : 52) + 12;
+    const maxH = `calc(100vh - ${topOffset + 12}px)`;
+    backdrop.style.top = `${topOffset}px`;
+    backdrop.style.bottom = '12px';
+    backdrop.style.maxHeight = maxH;
+    const timelineCard = document.getElementById('timeline-modal-content');
+    if (timelineCard) timelineCard.style.maxHeight = maxH;
+
     const closeModal = () => {
         if (backdrop.open) backdrop.close();
         if (expandBtn) expandBtn.setAttribute('aria-expanded', 'false');
@@ -285,6 +294,14 @@ function showEventDetailModal(event, color) {
     const modalBackdrop = document.getElementById('modal-backdrop') as HTMLDialogElement | null;
     const modalContent = document.getElementById('modal-content');
     if (!modalBackdrop || !modalContent) return;
+
+    const appbar = document.getElementById('main-appbar');
+    const topOffset = Math.ceil(appbar ? appbar.getBoundingClientRect().height : 52) + 12;
+    const maxH = `calc(100vh - ${topOffset + 12}px)`;
+    modalBackdrop.style.top = `${topOffset}px`;
+    modalBackdrop.style.bottom = '12px';
+    modalBackdrop.style.maxHeight = maxH;
+    modalContent.style.maxHeight = maxH;
 
     const isLiteMode = localStorage.getItem('liteMode') === 'enabled';
     const now = new Date();

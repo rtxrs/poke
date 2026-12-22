@@ -638,16 +638,23 @@ createApp({
                     });
                     const dlgNode = activeDialog && activeDialog[0] ? activeDialog[0] : activeDialog;
                     if (dlgNode && dlgNode.style) {
+                        const appbar = document.getElementById('main-appbar');
+                        const subheader = document.querySelector('.sub-header');
+                        const headerHeight = (appbar ? appbar.getBoundingClientRect().height : 52)
+                            + (subheader ? subheader.getBoundingClientRect().height : 0);
+                        const topOffset = Math.ceil(headerHeight) + 12;
+                        const maxModalHeight = `calc(100vh - ${topOffset + 12}px)`;
+
                         dlgNode.style.position = 'fixed';
-                        dlgNode.style.top = '0';
+                        dlgNode.style.top = `${topOffset}px`;
                         dlgNode.style.right = '0';
-                        dlgNode.style.bottom = '0';
+                        dlgNode.style.bottom = '12px';
                         dlgNode.style.left = '0';
                         dlgNode.style.margin = 'auto';
                         dlgNode.style.width = `min(${width}px, calc(100vw - 24px))`;
                         dlgNode.style.maxWidth = 'calc(100vw - 24px)';
                         dlgNode.style.height = 'fit-content';
-                        dlgNode.style.maxHeight = 'calc(100vh - 24px)';
+                        dlgNode.style.maxHeight = maxModalHeight;
                         dlgNode.style.display = 'flex';
                         dlgNode.style.flexDirection = 'column';
                         dlgNode.style.overflow = 'hidden';
@@ -662,7 +669,7 @@ createApp({
                             contentEl.style.minHeight = '0';
                             contentEl.style.overflowY = 'auto';
                             contentEl.style.overflowX = 'hidden';
-                            contentEl.style.maxHeight = 'calc(100vh - 140px)';
+                            contentEl.style.maxHeight = `calc(100vh - ${topOffset + 128}px)`;
                         }
                     }
                     const mountEl = dlgNode && dlgNode.querySelector ? dlgNode.querySelector('.poke-modal-mount') : null;

@@ -24,8 +24,23 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
+    function applyDialogHeaderOffset(dialogEl, cardEl) {
+        if (!dialogEl) return;
+        const appbar = document.getElementById('main-appbar');
+        const headerHeight = appbar ? appbar.getBoundingClientRect().height : 52;
+        const topOffset = Math.ceil(headerHeight) + 12;
+        const maxH = `calc(100vh - ${topOffset + 12}px)`;
+        dialogEl.style.top = `${topOffset}px`;
+        dialogEl.style.bottom = '12px';
+        dialogEl.style.maxHeight = maxH;
+        if (cardEl) {
+            cardEl.style.maxHeight = maxH;
+        }
+    }
+
     function openDialog(html) {
         if (!modalBackdrop || !modalContent) return;
+        applyDialogHeaderOffset(modalBackdrop, modalContent);
         modalContent.innerHTML = html;
         const closeBtn = document.getElementById('modal-close-btn');
         if (closeBtn) {
