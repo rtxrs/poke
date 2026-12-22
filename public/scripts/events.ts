@@ -33,11 +33,14 @@ function renderTimelineTable(scrollContainer, ordered, eventColors, closeModal) 
             <tbody>
                 ${ordered.map(({ event, isUpcoming }) => {
                     const color = eventColors[event.eventType] || eventColors['default'];
-                    const statusBadge = isUpcoming
-                        ? '<span class="px-2 py-1 text-small bg-blue fg-white" style="border-radius: 4px;">Upcoming</span>'
-                        : '<span class="px-2 py-1 text-small bg-green fg-dark text-bold" style="border-radius: 4px;">Ongoing</span>';
+                    const isPast = parseLocalDate(event.end) < new Date();
+                    const statusBadge = isPast
+                        ? '<span class="px-2 py-1 text-small bg-gray fg-white" style="border-radius: 4px;">Ended</span>'
+                        : (isUpcoming
+                            ? '<span class="px-2 py-1 text-small bg-blue fg-white" style="border-radius: 4px;">Upcoming</span>'
+                            : '<span class="px-2 py-1 text-small bg-green fg-dark text-bold" style="border-radius: 4px;">Ongoing</span>');
                     const timer = getTimeRemaining(isUpcoming ? event.start : event.end);
-                    const timerLabel = isUpcoming ? `Starts in ${timer}` : `Ends in ${timer}`;
+                    const timerLabel = isPast ? 'Ended' : (isUpcoming ? `Starts in ${timer}` : `Ends in ${timer}`);
                     return `
                         <tr class="c-pointer timeline-event-row" data-event-id="${event.eventID}">
                             <td>${statusBadge}</td>
@@ -111,13 +114,18 @@ function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal
         chart.fontSize = isMobile ? 10 : 11;
 
         const now = new Date();
+        const windowStart = new Date(now.getTime() - 5 * 86400000);
+        const windowEnd = new Date(now.getTime() + 30 * 86400000);
         const chartData = ordered.map(({ event, isUpcoming }) => {
-            const start = parseLocalDate(event.start);
-            let end = parseLocalDate(event.end);
+            const rawStart = parseLocalDate(event.start);
+            const rawEnd = parseLocalDate(event.end);
+            const start = rawStart < windowStart ? new Date(windowStart) : rawStart;
+            let end = rawEnd > windowEnd ? new Date(windowEnd) : rawEnd;
             // Guarantee a visible minimum duration for point/short events
             if (end.getTime() <= start.getTime() + 3600000) {
-                end = new Date(start.getTime() + 3600000 * 6);
+                end = new Date(Math.min(windowEnd.getTime(), start.getTime() + 3600000 * 6));
             }
+            const isPast = rawEnd < now;
             const timer = getTimeRemaining(isUpcoming ? event.start : event.end);
             const color = eventColors[event.eventType] || eventColors['default'];
             const track = event.heading || event.eventType || 'Event';
@@ -127,8 +135,8 @@ function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal
                 start,
                 end,
                 color,
-                statusLabel: isUpcoming ? 'Upcoming' : 'Ongoing',
-                timerLabel: isUpcoming ? `Starts in ${timer}` : `Ends in ${timer}`,
+                statusLabel: isPast ? 'Ended' : (isUpcoming ? 'Upcoming' : 'Ongoing'),
+                timerLabel: isPast ? 'Ended' : (isUpcoming ? `Starts in ${timer}` : `Ends in ${timer}`),
                 rawEvent: event
             };
         });
@@ -149,6 +157,9 @@ function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal
         categoryAxis.cursorTooltipEnabled = false;
 
         const dateAxis = chart.xAxes.push(new am4charts.DateAxis());
+        dateAxis.min = windowStart.getTime();
+        dateAxis.max = windowEnd.getTime();
+        dateAxis.strictMinMax = true;
         dateAxis.renderer.minGridDistance = isMobile ? 60 : 70;
         dateAxis.baseInterval = { count: 1, timeUnit: 'hour' };
         dateAxis.renderer.tooltipLocation = 0;
@@ -451,24 +462,32 @@ function showTimelineModal(eventColors) {
     };
 
     const now = new Date();
+    const windowStart = new Date(now.getTime() - 5 * 86400000);
+    const windowEnd = new Date(now.getTime() + 30 * 86400000);
+    const recentPast = [];
     const ongoing = [];
     const upcoming = [];
 
     cachedEvents.forEach(event => {
         const start = parseLocalDate(event.start);
         const end = parseLocalDate(event.end);
-        if (end < now) return;
-        if (start <= now && end >= now) {
+        // Only include events overlapping [-5 days, +30 days] around now
+        if (end < windowStart || start > windowEnd) return;
+        if (end < now) {
+            recentPast.push(event);
+        } else if (start <= now && end >= now) {
             ongoing.push(event);
         } else {
             upcoming.push(event);
         }
     });
 
+    recentPast.sort((a, b) => parseLocalDate(a.start) - parseLocalDate(b.start));
     ongoing.sort((a, b) => parseLocalDate(a.end) - parseLocalDate(b.end));
     upcoming.sort((a, b) => parseLocalDate(a.start) - parseLocalDate(b.start));
 
     const ordered = [
+        ...recentPast.map(e => ({ event: e, isUpcoming: false })),
         ...ongoing.map(e => ({ event: e, isUpcoming: false })),
         ...upcoming.map(e => ({ event: e, isUpcoming: true }))
     ];
