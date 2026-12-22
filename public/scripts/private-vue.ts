@@ -447,10 +447,10 @@ const RaidBossSelector = {
         };
     },
     template: `
-        <div class="w-100">
-            <div v-for="(bosses, level) in groupedBosses" :key="level" class="mb-3">
-                <div class="text-bold text-small text-upper fg-gray mb-2">{{ level.replace('_', ' ').toUpperCase() }}</div>
-                <div class="d-flex flex-nowrap flex-align-center gap-2 pb-2" style="overflow-x: auto; overflow-y: hidden;">
+        <div class="w-100 d-flex flex-nowrap flex-align-start gap-3 pb-2" style="overflow-x: auto; overflow-y: hidden;">
+            <div v-for="(bosses, level) in groupedBosses" :key="level" class="p-2 border bd-default border-radius-6" style="flex-shrink: 0;">
+                <div class="text-bold text-small text-upper fg-gray mb-2" style="white-space: nowrap;">{{ level.replace('_', ' ').toUpperCase() }}</div>
+                <div class="d-flex flex-nowrap flex-align-center gap-2">
                     <template v-for="boss in bosses" :key="boss.id">
                         <div v-if="!isLiteMode"
                              class="card m-0 p-1 c-pointer bg-dark border-radius-6"
@@ -506,10 +506,10 @@ const MaxBossSelector = {
         };
     },
     template: `
-        <div class="w-100">
-            <div v-for="(bosses, level) in groupedBosses" :key="level" class="mb-3">
-                <div class="text-bold text-small text-upper fg-gray mb-2">{{ level.replace('tier', 'TIER ') }}</div>
-                <div class="d-flex flex-nowrap flex-align-center gap-2 pb-2" style="overflow-x: auto; overflow-y: hidden;">
+        <div class="w-100 d-flex flex-nowrap flex-align-start gap-3 pb-2" style="overflow-x: auto; overflow-y: hidden;">
+            <div v-for="(bosses, level) in groupedBosses" :key="level" class="p-2 border bd-default border-radius-6" style="flex-shrink: 0;">
+                <div class="text-bold text-small text-upper fg-gray mb-2" style="white-space: nowrap;">{{ level.replace('tier', 'TIER ') }}</div>
+                <div class="d-flex flex-nowrap flex-align-center gap-2">
                     <template v-for="boss in bosses" :key="boss.id">
                         <div v-if="!isLiteMode"
                              class="card m-0 p-1 c-pointer bg-dark border-radius-6"

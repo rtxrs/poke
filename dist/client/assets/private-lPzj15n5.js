@@ -39,10 +39,10 @@ import"./loadHeader-Jf0om8dg.js";document.addEventListener("DOMContentLoaded",()
             </div>
         </div>
     `},Na={props:["raidBosses","selectedRaidBoss","createBackgroundStyle","isLiteMode"],emits:["boss-selected"],setup(n){return{groupedBosses:Vue.computed(()=>{const v={};n.raidBosses.forEach(m=>{v[m.level]||(v[m.level]=[]),v[m.level].push(m)});const w=["mega","shadow_lvl5","lvl5","shadow_lvl3","lvl3","shadow_lvl1","lvl1"],c={};return w.forEach(m=>{v[m]&&(c[m]=v[m])}),c}),getBossImage:v=>v.assets&&v.assets.image?v.assets.image:"https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Pokemon/pokemon_icon_000.png"}},template:`
-        <div class="w-100">
-            <div v-for="(bosses, level) in groupedBosses" :key="level" class="mb-3">
-                <div class="text-bold text-small text-upper fg-gray mb-2">{{ level.replace('_', ' ').toUpperCase() }}</div>
-                <div class="d-flex flex-nowrap flex-align-center gap-2 pb-2" style="overflow-x: auto; overflow-y: hidden;">
+        <div class="w-100 d-flex flex-nowrap flex-align-start gap-3 pb-2" style="overflow-x: auto; overflow-y: hidden;">
+            <div v-for="(bosses, level) in groupedBosses" :key="level" class="p-2 border bd-default border-radius-6" style="flex-shrink: 0;">
+                <div class="text-bold text-small text-upper fg-gray mb-2" style="white-space: nowrap;">{{ level.replace('_', ' ').toUpperCase() }}</div>
+                <div class="d-flex flex-nowrap flex-align-center gap-2">
                     <template v-for="boss in bosses" :key="boss.id">
                         <div v-if="!isLiteMode"
                              class="card m-0 p-1 c-pointer bg-dark border-radius-6"
@@ -64,10 +64,10 @@ import"./loadHeader-Jf0om8dg.js";document.addEventListener("DOMContentLoaded",()
             </div>
         </div>
     `},Ta={props:["maxBattles","selectedMaxBoss","createBackgroundStyle","isLiteMode"],emits:["boss-selected"],setup(n){return{groupedBosses:Vue.computed(()=>{const v={};n.maxBattles.forEach(m=>{v[m.level]||(v[m.level]=[]),v[m.level].push(m)});const w=Object.keys(v).sort().reverse(),c={};return w.forEach(m=>c[m]=v[m]),c}),getBossImage:v=>v.assets&&v.assets.image?v.assets.image:"https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Pokemon/pokemon_icon_000.png"}},template:`
-        <div class="w-100">
-            <div v-for="(bosses, level) in groupedBosses" :key="level" class="mb-3">
-                <div class="text-bold text-small text-upper fg-gray mb-2">{{ level.replace('tier', 'TIER ') }}</div>
-                <div class="d-flex flex-nowrap flex-align-center gap-2 pb-2" style="overflow-x: auto; overflow-y: hidden;">
+        <div class="w-100 d-flex flex-nowrap flex-align-start gap-3 pb-2" style="overflow-x: auto; overflow-y: hidden;">
+            <div v-for="(bosses, level) in groupedBosses" :key="level" class="p-2 border bd-default border-radius-6" style="flex-shrink: 0;">
+                <div class="text-bold text-small text-upper fg-gray mb-2" style="white-space: nowrap;">{{ level.replace('tier', 'TIER ') }}</div>
+                <div class="d-flex flex-nowrap flex-align-center gap-2">
                     <template v-for="boss in bosses" :key="boss.id">
                         <div v-if="!isLiteMode"
                              class="card m-0 p-1 c-pointer bg-dark border-radius-6"
