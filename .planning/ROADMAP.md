@@ -21,7 +21,7 @@ This 6-phase vertical-slice roadmap migrates the entire `poke` multi-page fronte
 - [x] **Phase 9: Header, Tabs & Modals Fixes** - Fix shared app-bar header/mobile menu, subheader active tabs, all Private & Public modals, and verify against production
 - [x] **Phase 10: Dark Mode Only & Contrast Optimization** - Remove light mode and `#theme-toggle`, enforce `.dark-side` across all 5 pages, and optimize text/background contrast everywhere using pure Metro UI v5
 - [x] **Phase 11: Layout Optimization** - Equal-height public 3-column grid (70%/30% Col 1), horizontal scrollable Raid/Max boss selectors, aligned header & centered tabs, and dark-mode button/layout audit
-- [ ] **Phase 12: Team Contrast, Pokédex Header & Type Colors** - Fix Instinct yellow header font contrast, move Pokédex toggle to upper-right header, and restore single-type & Pokédex element colors
+- [x] **Phase 12: Team Contrast, Pokédex Header & Type Colors** - Fix Instinct yellow header font contrast, move Pokédex toggle to upper-right header, and restore single-type & Pokédex element colors
 
 ## Phase Details
 
@@ -171,7 +171,10 @@ Plans:
 **Goal**: Fix Team Instinct header font contrast, place Pokédex Normal/Completionist toggle in upper-right header, and fix black single-type/Pokédex card backgrounds.
 **Depends on**: Phase 11
 **Requirements**: [POL-01]
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [x] 12-01 — Fix Team Instinct header/tab contrast, move Pokédex toggle to upper-right header, restore single-type & Pokédex element colors
 
 ## Progress
 
@@ -191,4 +194,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 9. Header, Tabs & Modals Fixes | 1/1 | Complete | 2026-12-21 |
 | 10. Dark Mode Only & Contrast Optimization | 1/1 | Complete | 2026-12-21 |
 | 11. Layout Optimization | 1/1 | Complete | 2026-12-21 |
-| 12. Team Contrast, Pokédex Header & Type Colors | 0/TBD | Not started | - |
+| 12. Team Contrast, Pokédex Header & Type Colors | 1/1 | Complete | 2026-12-22 |

@@ -213,19 +213,21 @@
 
             <!-- Pokedex Tab -->
             <section id="pokedex-section" v-show="activeTab === 'pokedex'" class="card w-100 mb-4 border-radius-6">
-                <div class="card-header d-flex flex-justify-between flex-align-center">
-                    <div class="text-bold h5 m-0"><span class="mif-database mr-2 fg-cyan"></span>Pokédex</div>
-                    <span class="px-2 py-0 text-small text-bold bg-cobalt fg-white border-radius-4">{{ pokedexDisplayData.length.toLocaleString() }}</span>
+                <div class="card-header d-flex flex-justify-between flex-align-center flex-wrap gap-2">
+                    <div class="d-flex flex-align-center gap-2">
+                        <div class="text-bold h5 m-0"><span class="mif-database mr-2 fg-cyan"></span>Pokédex</div>
+                        <span class="px-2 py-0 text-small text-bold bg-cobalt fg-white border-radius-4">{{ pokedexDisplayData.length.toLocaleString() }}</span>
+                    </div>
+                    <div class="d-flex flex-align-center gap-2">
+                        <span role="button" tabindex="0" class="px-3 py-1 text-small text-bold border-radius-4 c-pointer" :class="pokedexMode === 'normal' ? 'bg-cobalt fg-white' : 'bg-steel fg-dark'" @click="pokedexMode = 'normal'" @keydown.enter="pokedexMode = 'normal'">Normal</span>
+                        <span role="button" tabindex="0" class="px-3 py-1 text-small text-bold border-radius-4 c-pointer" :class="pokedexMode === 'completionist' ? 'bg-cobalt fg-white' : 'bg-steel fg-dark'" @click="pokedexMode = 'completionist'" @keydown.enter="pokedexMode = 'completionist'">Completionist</span>
+                    </div>
                 </div>
                 <div class="card-content d-block p-3">
-                    <div class="d-flex flex-justify-center flex-align-center gap-2 mb-3">
-                        <button type="button" :class="pokedexMode === 'normal' ? 'button small bg-cobalt fg-white' : 'button small bg-steel fg-dark'" @click="pokedexMode = 'normal'">Normal</button>
-                        <button type="button" :class="pokedexMode === 'completionist' ? 'button small bg-cobalt fg-white' : 'button small bg-steel fg-dark'" @click="pokedexMode = 'completionist'">Completionist</button>
-                    </div>
                     <div class="row">
                         <div v-for="entry in pokedexDisplayData" :key="entry.uniqueId" class="cell-6 cell-sm-4 cell-md-3 cell-lg-2 cell-xl-2 mb-3">
                             <div class="card w-100 h-100 m-0 border-radius-6 d-flex flex-column" :style="!entry.isCaught ? 'opacity: 0.45;' : ''">
-                                <div class="pos-relative p-2 text-center border-bottom bd-default bg-dark" :style="isLiteMode ? createBackgroundStyle(entry.typeColors) : createBackgroundStyle(entry.typeColors)">
+                                <div class="pos-relative p-2 text-center border-bottom bd-default" :class="entry.typeColors && entry.typeColors.length ? '' : 'bg-dark'" :style="createBackgroundStyle(entry.typeColors)">
                                     <span class="pos-absolute px-1 py-0 text-small bg-dark fg-white border-radius-4" style="top: 4px; right: 4px; opacity: 0.85;">#{{ entry.dexNr }}</span>
                                     <img v-if="!isLiteMode" :src="entry.sprite" :alt="entry.name" class="mx-auto d-block" style="width: 60px; height: 60px; object-fit: contain;" loading="lazy">
                                 </div>
@@ -649,7 +651,7 @@
             <!-- 1. Pokémon Detail Modal -->
             <div ref="pokemonModalRef" class="p-2" style="max-height: 75vh; overflow-y: auto;">
                 <template v-if="selectedPokemon">
-                <div class="d-flex flex-align-center gap-3 mb-4 p-3 border bd-default border-radius-6 bg-dark fg-white" :style="createBackgroundStyle(selectedPokemon.typeColors)">
+                <div class="d-flex flex-align-center gap-3 mb-4 p-3 border bd-default border-radius-6" :class="selectedPokemon.typeColors && selectedPokemon.typeColors.length ? 'fg-dark' : 'bg-dark fg-white'" :style="createBackgroundStyle(selectedPokemon.typeColors)">
                     <img v-if="!isLiteMode" :src="selectedPokemon.sprite" :alt="selectedPokemon.nickname || selectedPokemon.name" style="width: 72px; height: 72px; object-fit: contain;">
                     <div>
                         <div class="h5 text-bold m-0">{{ selectedPokemon.nickname || selectedPokemon.name }}</div>

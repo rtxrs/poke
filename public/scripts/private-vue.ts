@@ -374,7 +374,7 @@ const GridComponent = {
             <div class="row">
                 <div v-for="p in visiblePokemons" :key="p.id" class="cell-6 cell-sm-6 cell-md-4 cell-lg-3 cell-xl-2 mb-3">
                     <div class="card w-100 h-100 m-0 c-pointer border-radius-6 d-flex flex-column" @click="$emit('pokemon-clicked', p)">
-                        <div v-if="!isLiteMode && p.sprite" class="pos-relative p-3 text-center border-bottom bd-default bg-dark" :style="createBackgroundStyle(p.typeColors)">
+                        <div v-if="!isLiteMode && p.sprite" class="pos-relative p-3 text-center border-bottom bd-default" :class="p.typeColors && p.typeColors.length ? '' : 'bg-dark'" :style="createBackgroundStyle(p.typeColors)">
                             <span class="pos-absolute px-2 py-0 text-small text-bold bg-cobalt fg-white border-radius-4" style="top: 6px; right: 6px;">CP {{ p.cp }}</span>
                             <img :src="p.sprite" :alt="displayName(p)" class="mx-auto d-block" style="width: 72px; height: 72px; object-fit: contain;" loading="lazy" decoding="async" />
                         </div>
@@ -1873,13 +1873,25 @@ pokemons.sort((a, b) => {
             } else {
                 activeTab.value = 'character';
             }
-            // Update active class on subheader links
+            // Update active class on subheader links (team-aware contrast)
+            const team = account.value?.team || player.value?.team || 0;
             document.querySelectorAll('.sub-header a').forEach(link => {
                 const isActive = link.id === `nav-${activeTab.value}`;
-                link.classList.toggle('active', isActive);
-                link.classList.toggle('bg-cobalt', isActive);
-                link.classList.toggle('fg-white', isActive);
-                link.classList.toggle('text-bold', isActive);
+                link.classList.remove('active', 'bg-amber', 'bg-cobalt', 'bg-crimson', 'fg-dark', 'fg-white', 'text-bold');
+                link.style.color = '';
+                if (isActive) {
+                    link.classList.add('active', 'text-bold');
+                    if (team === 3) {
+                        link.classList.add('bg-amber', 'fg-dark');
+                        link.style.color = '#1d1d1d';
+                    } else if (team === 2) {
+                        link.classList.add('bg-crimson', 'fg-white');
+                        link.style.color = '#ffffff';
+                    } else {
+                        link.classList.add('bg-cobalt', 'fg-white');
+                        link.style.color = '#ffffff';
+                    }
+                }
             });
         };
 
@@ -1981,6 +1993,7 @@ pokemons.sort((a, b) => {
                                             dexNr: species.dexNr,
                                             name: species.names.English,
                                             sprite: spriteUrl,
+                                            typeColors: getPokemonTypeColors(species),
                                             isCaught: isCaught
                                         });
                     
@@ -2047,6 +2060,7 @@ pokemons.sort((a, b) => {
                                                     dexNr: species.dexNr,
                                                     name: fullName,
                                                     sprite: spriteUrl,
+                                                    typeColors: getPokemonTypeColors(species),
                                                     isCaught: isCaught
                                                 });
                 
@@ -2077,6 +2091,7 @@ pokemons.sort((a, b) => {
                                                                                                     dexNr: species.dexNr,
                                                                                                     name: `${fullName} ✨`,
                                                                                                     sprite: formEntry.shinyImage || getFallbackImage(species.dexNr, 'Shiny'),
+                                                                                                    typeColors: getPokemonTypeColors(species),
                                                                                                     isCaught: isCaughtShiny
                                                                                                 });                                                }
                                             });
@@ -2088,6 +2103,7 @@ pokemons.sort((a, b) => {
                                             dexNr: species.dexNr,
                                             name: species.names.English,
                                             sprite: species.assets?.image || getFallbackImage(species.dexNr, 'Normal'),
+                                            typeColors: getPokemonTypeColors(species),
                                             isCaught: isCaught
                                         });
                                     }

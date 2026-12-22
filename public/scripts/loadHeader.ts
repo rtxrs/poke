@@ -55,23 +55,39 @@ document.addEventListener('DOMContentLoaded', async () => {
             const path = window.location.pathname;
             const authStatus = await checkLoginStatus();
 
-            // Team color accenting on Metro UI app-bar only (body stays standard Metro light/dark)
+            // Team color accenting on Metro UI app-bar with guaranteed readable text contrast
             if (mainAppbar) {
-                mainAppbar.classList.remove('bg-blue', 'bg-red', 'bg-amber', 'fg-white', 'fg-dark');
+                mainAppbar.classList.remove('bg-blue', 'bg-cobalt', 'bg-red', 'bg-crimson', 'bg-amber', 'fg-white', 'fg-dark');
+                let appbarTextClass = '';
+                let appbarTextColor = '';
                 if (authStatus.loggedIn && authStatus.team) {
                     switch (authStatus.team) {
                         case 1: // Team Mystic
-                            mainAppbar.classList.add('bg-blue', 'fg-white');
+                            mainAppbar.classList.add('bg-cobalt', 'fg-white');
+                            appbarTextClass = 'fg-white';
+                            appbarTextColor = '#ffffff';
                             break;
                         case 2: // Team Valor
-                            mainAppbar.classList.add('bg-red', 'fg-white');
+                            mainAppbar.classList.add('bg-crimson', 'fg-white');
+                            appbarTextClass = 'fg-white';
+                            appbarTextColor = '#ffffff';
                             break;
-                        case 3: // Team Instinct
+                        case 3: // Team Instinct (yellow -> dark text for high contrast)
                             mainAppbar.classList.add('bg-amber', 'fg-dark');
+                            appbarTextClass = 'fg-dark';
+                            appbarTextColor = '#1d1d1d';
                             break;
                         default:
                             break;
                     }
+                }
+                if (appbarTextColor) {
+                    mainAppbar.style.color = appbarTextColor;
+                    mainAppbar.querySelectorAll('a, button, #main-title, #lite-mode-icon').forEach((el) => {
+                        el.classList.remove('fg-white', 'fg-dark', 'fg-inherit');
+                        el.classList.add(appbarTextClass);
+                        el.style.color = appbarTextColor;
+                    });
                 }
             }
 
@@ -126,10 +142,21 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const active = validTabs.includes(rawHash) ? rawHash : 'character';
                 subLinks.forEach((link) => {
                     const isActive = link.id === `nav-${active}`;
-                    link.classList.toggle('active', isActive);
-                    link.classList.toggle('bg-cobalt', isActive);
-                    link.classList.toggle('fg-white', isActive);
-                    link.classList.toggle('text-bold', isActive);
+                    link.classList.remove('bg-amber', 'bg-cobalt', 'bg-crimson', 'fg-dark', 'fg-white', 'text-bold', 'active');
+                    link.style.color = '';
+                    if (isActive) {
+                        link.classList.add('active', 'text-bold');
+                        if (authStatus.loggedIn && authStatus.team === 3) {
+                            link.classList.add('bg-amber', 'fg-dark');
+                            link.style.color = '#1d1d1d';
+                        } else if (authStatus.loggedIn && authStatus.team === 2) {
+                            link.classList.add('bg-crimson', 'fg-white');
+                            link.style.color = '#ffffff';
+                        } else {
+                            link.classList.add('bg-cobalt', 'fg-white');
+                            link.style.color = '#ffffff';
+                        }
+                    }
                 });
             };
             syncSubheaderActiveTab();

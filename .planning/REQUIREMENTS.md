@@ -51,6 +51,7 @@ Requirements for the Metro UI v5 frontend migration. Each maps to a roadmap phas
 - [x] **FIX-01**: Header app-bar, scrollable subheader active tabs, all 5 Private Dashboard `Metro.dialog.create()` modals, and Public `index.html` `<dialog>` modals work reliably across desktop and mobile with zero Vue/console errors.
 - [x] **DRK-01**: Entire application runs exclusively in Metro UI v5 dark mode (`.dark-side`) with `#theme-toggle` removed and crisp text/background contrast verified across all pages and modals.
 - [x] **OPT-01**: Public 3-column grid is equal-height on desktop with Column 1 split 70%/30%, Raid/Max boss lists scroll horizontally, header nav is uniformly aligned, subheader tabs are centered, and dark-mode buttons are high contrast.
+- [x] **POL-01**: Team-colored header/tab contrast is legible for Mystic, Valor, and Instinct; Pokédex `Normal`/`Completionist` toggle sits cleanly in the upper-right header; single-type and Pokédex cards display their element colors.
 
 ## v2 Requirements
 
@@ -99,6 +100,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FIX-01 | Phase 9 | Complete |
 | DRK-01 | Phase 10 | Complete |
 | OPT-01 | Phase 11 | Complete |
+| POL-01 | Phase 12 | Complete |
 
 **Coverage:**
 - v1 requirements: 19 total
