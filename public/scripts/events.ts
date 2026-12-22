@@ -88,6 +88,7 @@ function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal
             <span>${ordered.length} events</span>
         </div>
         <div id="serpentine-chart-container" class="w-100" style="${chartHeight}"></div>
+        <div id="serpentine-legend" class="d-flex flex-wrap gap-2 px-3 pt-1 pb-3"></div>
     `;
 
     const chartDiv = document.getElementById('serpentine-chart-container');
@@ -111,18 +112,21 @@ function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal
         chart.fontSize = isMobile ? 10 : 11;
 
         const now = new Date();
+        const windowEnd = new Date(now.getTime() + 30 * 86400000);
+        const trackMap = new Map();
         const chartData = ordered.map(({ event, isUpcoming }) => {
             const rawStart = parseLocalDate(event.start);
             const rawEnd = parseLocalDate(event.end);
             const start = rawStart < now ? new Date(now) : rawStart;
-            let end = rawEnd;
+            let end = rawEnd > windowEnd ? new Date(windowEnd) : rawEnd;
             // Guarantee a visible minimum duration for point/short events
             if (end.getTime() <= start.getTime() + 3600000) {
-                end = new Date(start.getTime() + 3600000 * 6);
+                end = new Date(Math.min(windowEnd.getTime(), start.getTime() + 3600000 * 6));
             }
             const timer = getTimeRemaining(isUpcoming ? event.start : event.end);
             const color = eventColors[event.eventType] || eventColors['default'];
             const track = event.heading || event.eventType || 'Event';
+            if (!trackMap.has(track)) trackMap.set(track, color);
             return {
                 track,
                 name: event.name,
@@ -139,19 +143,32 @@ function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal
         chartData.push({ track: '' });
         chart.data = chartData;
 
+        // Render uncapped legend pills for all distinct event categories
+        const legendHost = document.getElementById('serpentine-legend');
+        if (legendHost) {
+            legendHost.innerHTML = Array.from(trackMap.entries()).map(([label, color]) =>
+                `<span class="d-inline-flex flex-align-center px-2 py-1 text-small border-radius-4" style="background: rgba(255,255,255,0.06);">
+                    <span class="d-inline-block mr-1" style="width: 8px; height: 8px; border-radius: 50%; background-color: ${color}; flex-shrink: 0;"></span>
+                    <span>${label}</span>
+                </span>`
+            ).join('');
+        }
+
         const categoryAxis = chart.yAxes.push(new am4charts.CategoryAxis());
         categoryAxis.dataFields.category = 'track';
         categoryAxis.renderer.grid.template.disabled = true;
         categoryAxis.renderer.labels.template.disabled = isMobile;
         categoryAxis.renderer.labels.template.paddingRight = isMobile ? 8 : 25;
         categoryAxis.renderer.labels.template.fill = am4core.color('#dbdfe7');
-        categoryAxis.renderer.minGridDistance = 10;
+        categoryAxis.renderer.minGridDistance = 1;
         categoryAxis.renderer.innerRadius = isMobile ? -36 : -60;
         categoryAxis.renderer.radius = isMobile ? 36 : 60;
         categoryAxis.cursorTooltipEnabled = false;
 
         const dateAxis = chart.xAxes.push(new am4charts.DateAxis());
         dateAxis.min = now.getTime();
+        dateAxis.max = windowEnd.getTime();
+        dateAxis.strictMinMax = true;
         dateAxis.renderer.minGridDistance = isMobile ? 60 : 70;
         dateAxis.baseInterval = { count: 1, timeUnit: 'hour' };
         dateAxis.renderer.tooltipLocation = 0;
@@ -454,13 +471,15 @@ function showTimelineModal(eventColors) {
     };
 
     const now = new Date();
+    const windowEnd = new Date(now.getTime() + 30 * 86400000);
     const ongoing = [];
     const upcoming = [];
 
     cachedEvents.forEach(event => {
         const start = parseLocalDate(event.start);
         const end = parseLocalDate(event.end);
-        if (end < now) return;
+        // Only show events overlapping [now, now + 30 days]
+        if (end < now || start > windowEnd) return;
         if (start <= now && end >= now) {
             ongoing.push(event);
         } else {
