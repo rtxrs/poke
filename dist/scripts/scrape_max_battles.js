@@ -1,4 +1,3 @@
-import fetch from 'node-fetch';
 import fs from 'fs';
 import config from '../config.js';
 const POKEDEX_PATH = config.POKEDEX_FILE;

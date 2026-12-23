@@ -1,10 +1,10 @@
 import fs from 'fs/promises';
 import path from 'path';
+import crypto from 'node:crypto';
 import cron from 'node-cron';
 import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-let uuidv4;
 import { DATA_PATH, RANKINGS_FILE, DATA_DIR, PUBLIC_ID_MAP_FILE } from '../config.js';
 import pokedexService from './pokedexService.js';
 import pvpService from './pvpService.js';
@@ -18,10 +18,6 @@ const playerDataService = {
     async init() {
         if (this._initialized)
             return;
-        if (!uuidv4) {
-            const uuidModule = await import('uuid');
-            uuidv4 = uuidModule.v4;
-        }
         await fs.mkdir(DATA_DIR, { recursive: true });
         await fs.mkdir(path.join(DATA_DIR, 'private'), { recursive: true });
         await fs.mkdir(path.join(DATA_DIR, 'private/sessions'), { recursive: true });
@@ -45,7 +41,7 @@ const playerDataService = {
                 this.playerIdToPublicIdMap = new Map();
                 for (const user of users) {
                     if (user.playerId) {
-                        const newPublicId = uuidv4();
+                        const newPublicId = crypto.randomUUID();
                         this.publicIdMap.set(newPublicId, user.playerId);
                         this.playerIdToPublicIdMap.set(user.playerId, newPublicId);
                         mapUpdated = true;
@@ -98,7 +94,7 @@ const playerDataService = {
         if (this.playerIdToPublicIdMap.has(playerId)) {
             return this.playerIdToPublicIdMap.get(playerId);
         }
-        const newPublicId = uuidv4();
+        const newPublicId = crypto.randomUUID();
         this.publicIdMap.set(newPublicId, playerId);
         this.playerIdToPublicIdMap.set(playerId, newPublicId);
         await this.savePublicIdMap();

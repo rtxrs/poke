@@ -1,6 +1,5 @@
 import fs from 'fs/promises';
 import path from 'path';
-import fetch from 'node-fetch';
 import crypto from 'crypto';
 import cron from 'node-cron';
 import { exec } from 'child_process';
