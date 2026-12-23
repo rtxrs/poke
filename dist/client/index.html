@@ -11,7 +11,7 @@
     <link rel="shortcut icon" href="/assets/favicon-BR64d0U5.ico">
     <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/metro.css">
     <link rel="stylesheet" href="https://cdn.metroui.org.ua/current/icons.css">
-  <script type="module" crossorigin src="/assets/main-BwMInrvz.js"></script>
+  <script type="module" crossorigin src="/assets/main-BVXZcV_I.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/loadHeader-B8fXzNgD.js">
 </head>
 <body>
@@ -143,7 +143,11 @@
         <div id="timeline-modal-content" class="card w-100 m-0 border-radius-6 d-flex flex-column" style="max-height: calc(100vh - 24px); overflow: hidden;">
             <div class="card-header d-flex flex-justify-between flex-align-center flex-wrap gap-2" style="flex-shrink: 0;">
                 <div class="text-bold h5 m-0">Current & Upcoming Events</div>
-                <div class="d-flex flex-align-center gap-2">
+                <div class="d-flex flex-align-center flex-wrap gap-2">
+                    <div class="d-flex flex-align-center gap-1" role="group" aria-label="Timeline date range">
+                        <span id="timeline-range-30d" role="button" tabindex="0" class="px-3 py-1 text-small text-bold border-radius-4 c-pointer bg-cobalt fg-white" style="min-height: 32px; display: inline-flex; align-items: center;">+30d</span>
+                        <span id="timeline-range-all" role="button" tabindex="0" class="px-3 py-1 text-small text-bold border-radius-4 c-pointer bg-steel fg-dark" style="min-height: 32px; display: inline-flex; align-items: center;">Show All</span>
+                    </div>
                     <div class="d-flex flex-align-center gap-1" role="group" aria-label="Timeline view mode">
                         <span id="timeline-view-chart" role="button" tabindex="0" class="px-3 py-1 text-small text-bold border-radius-4 c-pointer bg-cobalt fg-white" style="min-height: 32px; display: inline-flex; align-items: center;">Chart</span>
                         <span id="timeline-view-list" role="button" tabindex="0" class="px-3 py-1 text-small text-bold border-radius-4 c-pointer bg-steel fg-dark" style="min-height: 32px; display: inline-flex; align-items: center;">List</span>
@@ -164,8 +168,6 @@
     <script src="https://cdn.metroui.org.ua/current/metro.js"></script>
     <script src="https://cdn.amcharts.com/lib/4/core.js"></script>
     <script src="https://cdn.amcharts.com/lib/4/charts.js"></script>
-    <script src="https://cdn.amcharts.com/lib/4/plugins/timeline.js"></script>
-    <script src="https://cdn.amcharts.com/lib/4/plugins/bullets.js"></script>
     <script src="https://cdn.amcharts.com/lib/4/themes/dark.js"></script>
     <script src="https://cdn.amcharts.com/lib/4/themes/animated.js"></script>
 </body>

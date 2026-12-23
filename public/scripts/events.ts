@@ -6,6 +6,13 @@ let cachedEvents = [];
 let showAllEvents = false;
 let activeTimelineChart = null;
 let timelineViewMode = 'chart';
+let timelineWindowMode = '30d';
+let timelineResizeHandler = null;
+let timelineResizeTimer = null;
+
+function isTimelineLandscape() {
+    return window.innerWidth >= 768 && window.innerWidth >= window.innerHeight;
+}
 
 function disposeTimelineChart() {
     if (activeTimelineChart) {
@@ -14,6 +21,26 @@ function disposeTimelineChart() {
         } catch {}
         activeTimelineChart = null;
     }
+}
+
+function renderTimelineLegend(host, trackMap) {
+    if (!host) return;
+    host.innerHTML = Array.from(trackMap.entries()).map(([label, color]) =>
+        `<span class="d-inline-flex flex-align-center px-2 py-1 text-small border-radius-4" style="background: rgba(255,255,255,0.06);">
+            <span class="d-inline-block mr-1" style="width: 8px; height: 8px; border-radius: 50%; background-color: ${color}; flex-shrink: 0;"></span>
+            <span>${label}</span>
+        </span>`
+    ).join('');
+}
+
+function buildTrackMap(ordered, eventColors) {
+    const trackMap = new Map();
+    ordered.forEach(({ event }) => {
+        const track = event.heading || event.eventType || 'Event';
+        const color = eventColors[event.eventType] || eventColors['default'];
+        if (!trackMap.has(track)) trackMap.set(track, color);
+    });
+    return trackMap;
 }
 
 function renderTimelineTable(scrollContainer, ordered, eventColors, closeModal) {
@@ -66,33 +93,37 @@ function renderTimelineTable(scrollContainer, ordered, eventColors, closeModal) 
     });
 }
 
-function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal) {
+function renderGanttChart(scrollContainer, ordered, eventColors, windowEnd, closeModal) {
     disposeTimelineChart();
 
     const am4core = window.am4core;
     const am4charts = window.am4charts;
-    const am4plugins_timeline = window.am4plugins_timeline;
 
-    if (!am4core || !am4charts || !am4plugins_timeline || typeof am4plugins_timeline.SerpentineChart !== 'function') {
-        scrollContainer.innerHTML = '<div class="p-3"><div class="remark warning mb-3">Interactive timeline chart could not be loaded. Showing chronological list instead.</div><div id="timeline-fallback-table"></div></div>';
+    if (!am4core || !am4charts || typeof am4charts.XYChart !== 'function') {
+        scrollContainer.innerHTML = '<div class="p-3"><div class="remark warning mb-3">Interactive Gantt chart could not be loaded. Showing chronological list instead.</div><div id="timeline-fallback-table"></div></div>';
         const fallback = document.getElementById('timeline-fallback-table');
         if (fallback) renderTimelineTable(fallback, ordered, eventColors, closeModal);
         return;
     }
 
-    const isMobile = window.innerWidth < 768;
-    const chartHeight = isMobile ? 'min-height: 460px; height: 64vh;' : 'min-height: 500px; height: 62vh;';
+    const rowHeightPx = 38;
+    const chartHeight = Math.max(360, ordered.length * rowHeightPx + 96);
+    const rangeLabel = windowEnd ? 'Next 30 days' : 'All upcoming events';
+
     scrollContainer.innerHTML = `
         <div class="px-3 pt-2 pb-1 text-small fg-gray d-flex flex-justify-between flex-align-center flex-wrap gap-1">
-            <span>Tap or click any event bar for details. Drag the scrollbar to zoom.</span>
-            <span>${ordered.length} events</span>
+            <span>Click any bar for event details. Drag the scrollbar or chart to zoom dates.</span>
+            <span>${ordered.length} events • ${rangeLabel}</span>
         </div>
-        <div id="serpentine-chart-container" class="w-100" style="${chartHeight}"></div>
-        <div id="serpentine-legend" class="d-flex flex-wrap gap-2 px-3 pt-1 pb-3"></div>
+        <div id="gantt-chart-container" class="w-100" style="height: ${chartHeight}px;"></div>
+        <div id="timeline-legend" class="d-flex flex-wrap gap-2 px-3 pt-1 pb-3"></div>
     `;
 
-    const chartDiv = document.getElementById('serpentine-chart-container');
+    const chartDiv = document.getElementById('gantt-chart-container');
     if (!chartDiv) return;
+
+    const trackMap = buildTrackMap(ordered, eventColors);
+    renderTimelineLegend(document.getElementById('timeline-legend'), trackMap);
 
     am4core.ready(() => {
         if (!document.body.contains(chartDiv)) return;
@@ -101,35 +132,31 @@ function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal
         if (window.am4themes_dark) am4core.useTheme(window.am4themes_dark);
         if (window.am4themes_animated) am4core.useTheme(window.am4themes_animated);
 
-        const chart = am4core.create(chartDiv, am4plugins_timeline.SerpentineChart);
+        const chart = am4core.create(chartDiv, am4charts.XYChart);
         activeTimelineChart = chart;
-
-        chart.curveContainer.padding(isMobile ? 36 : 50, isMobile ? 16 : 20, isMobile ? 36 : 50, isMobile ? 16 : 20);
-        chart.levelCount = isMobile ? 2 : 4;
-        chart.yAxisRadius = am4core.percent(25);
-        chart.yAxisInnerRadius = am4core.percent(-25);
-        chart.maskBullets = false;
-        chart.fontSize = isMobile ? 10 : 11;
+        chart.padding(10, 20, 12, 8);
+        chart.fontSize = 11;
 
         const now = new Date();
-        const windowEnd = new Date(now.getTime() + 30 * 86400000);
-        const trackMap = new Map();
-        const chartData = ordered.map(({ event, isUpcoming }) => {
+        const nameByKey = {};
+        const chartData = ordered.map(({ event, isUpcoming }, idx) => {
             const rawStart = parseLocalDate(event.start);
             const rawEnd = parseLocalDate(event.end);
             const start = rawStart < now ? new Date(now) : rawStart;
-            let end = rawEnd > windowEnd ? new Date(windowEnd) : rawEnd;
-            // Guarantee a visible minimum duration for point/short events
+            let end = (windowEnd && rawEnd > windowEnd) ? new Date(windowEnd) : rawEnd;
             if (end.getTime() <= start.getTime() + 3600000) {
-                end = new Date(Math.min(windowEnd.getTime(), start.getTime() + 3600000 * 6));
+                const bumped = start.getTime() + 3600000 * 6;
+                end = new Date(windowEnd ? Math.min(windowEnd.getTime(), bumped) : bumped);
             }
             const timer = getTimeRemaining(isUpcoming ? event.start : event.end);
             const color = eventColors[event.eventType] || eventColors['default'];
             const track = event.heading || event.eventType || 'Event';
-            if (!trackMap.has(track)) trackMap.set(track, color);
+            const rowKey = `${event.eventID || 'ev'}__${idx}`;
+            nameByKey[rowKey] = event.name;
             return {
-                track,
+                rowKey,
                 name: event.name,
+                track,
                 start,
                 end,
                 color,
@@ -139,102 +166,79 @@ function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal
             };
         });
 
-        const trackCount = Math.max(1, trackMap.size);
-        // Scale levels, radial band, container height, and bar thickness to track count so lanes & labels never overlap
-        const levelCount = isMobile ? 2 : (trackCount > 8 ? 3 : 4);
-        const bandPercent = Math.min(38, Math.max(24, Math.round(18 + trackCount * 1.4)));
-        const perTrackPx = isMobile ? 26 : 22;
-        const dynamicHeight = Math.min(isMobile ? 1100 : 1300, Math.max(isMobile ? 480 : 520, levelCount * (trackCount * perTrackPx + 64)));
-        const barThicknessPercent = Math.max(35, Math.min(72, Math.round(420 / Math.max(6, trackCount))));
-        const bulletRadius = trackCount > 10 ? 2 : 3;
-
-        chartDiv.style.height = `${dynamicHeight}px`;
-        chart.levelCount = levelCount;
-        chart.yAxisRadius = am4core.percent(bandPercent);
-        chart.yAxisInnerRadius = am4core.percent(-bandPercent);
-        chart.curveContainer.padding(isMobile ? 36 : 48, isMobile ? 16 : 24, isMobile ? 36 : 48, isMobile ? 16 : 24);
-        chart.fontSize = isMobile ? 10 : (trackCount > 8 ? 10 : 11);
-
-        // Empty lane so the "NOW" FlagBullet floats cleanly like the amCharts sample
-        chartData.push({ track: '' });
         chart.data = chartData;
 
-        // Render uncapped legend pills for all distinct event categories
-        const legendHost = document.getElementById('serpentine-legend');
-        if (legendHost) {
-            legendHost.innerHTML = Array.from(trackMap.entries()).map(([label, color]) =>
-                `<span class="d-inline-flex flex-align-center px-2 py-1 text-small border-radius-4" style="background: rgba(255,255,255,0.06);">
-                    <span class="d-inline-block mr-1" style="width: 8px; height: 8px; border-radius: 50%; background-color: ${color}; flex-shrink: 0;"></span>
-                    <span>${label}</span>
-                </span>`
-            ).join('');
-        }
-
         const categoryAxis = chart.yAxes.push(new am4charts.CategoryAxis());
-        categoryAxis.dataFields.category = 'track';
-        categoryAxis.renderer.grid.template.disabled = true;
-        // Hide curved inline labels when crowded; full uncapped #serpentine-legend below stays readable
-        categoryAxis.renderer.labels.template.disabled = isMobile || trackCount > 6;
-        categoryAxis.renderer.labels.template.paddingRight = isMobile ? 8 : 20;
-        categoryAxis.renderer.labels.template.fill = am4core.color('#dbdfe7');
-        categoryAxis.renderer.labels.template.fontSize = 10;
+        categoryAxis.dataFields.category = 'rowKey';
+        categoryAxis.renderer.inversed = true;
         categoryAxis.renderer.minGridDistance = 1;
-        categoryAxis.renderer.innerRadius = isMobile ? -36 : -Math.max(48, trackCount * 5);
-        categoryAxis.renderer.radius = isMobile ? 36 : Math.max(48, trackCount * 5);
-        categoryAxis.cursorTooltipEnabled = false;
+        categoryAxis.renderer.grid.template.location = 0;
+        categoryAxis.renderer.grid.template.strokeOpacity = 0.12;
+        categoryAxis.renderer.labels.template.fill = am4core.color('#dbdfe7');
+        categoryAxis.renderer.labels.template.fontSize = 11;
+        categoryAxis.renderer.labels.template.truncate = true;
+        categoryAxis.renderer.labels.template.maxWidth = 220;
+        categoryAxis.renderer.labels.template.adapter.add('textOutput', (text) => {
+            return (text && nameByKey[text]) ? nameByKey[text] : text;
+        });
+        categoryAxis.tooltip.disabled = true;
 
         const dateAxis = chart.xAxes.push(new am4charts.DateAxis());
         dateAxis.min = now.getTime();
-        dateAxis.max = windowEnd.getTime();
-        dateAxis.strictMinMax = true;
-        dateAxis.renderer.minGridDistance = isMobile ? 60 : 70;
+        if (windowEnd) {
+            dateAxis.max = windowEnd.getTime();
+            dateAxis.strictMinMax = true;
+        }
         dateAxis.baseInterval = { count: 1, timeUnit: 'hour' };
-        dateAxis.renderer.tooltipLocation = 0;
-        dateAxis.renderer.tooltipLocation2 = 0;
-        dateAxis.startLocation = -0.5;
-        dateAxis.renderer.line.strokeDasharray = '1,4';
-        dateAxis.renderer.line.strokeOpacity = 0.6;
-        dateAxis.tooltip.background.fillOpacity = 0.85;
-        dateAxis.tooltip.background.cornerRadius = 5;
-        dateAxis.tooltip.label.fill = new am4core.InterfaceColorSet().getFor('alternativeBackground');
-        dateAxis.tooltip.label.paddingTop = 7;
-
-        const labelTemplate = dateAxis.renderer.labels.template;
-        labelTemplate.verticalCenter = 'middle';
-        labelTemplate.fill = am4core.color('#dbdfe7');
-        labelTemplate.fillOpacity = 0.85;
-        labelTemplate.background.fill = am4core.color('#1e1f22');
-        labelTemplate.background.fillOpacity = 1;
-        labelTemplate.padding(6, 6, 6, 6);
+        dateAxis.renderer.minGridDistance = 65;
+        dateAxis.renderer.grid.template.strokeOpacity = 0.15;
+        dateAxis.renderer.labels.template.fill = am4core.color('#dbdfe7');
         dateAxis.dateFormats.setKey('day', 'MMM d');
         dateAxis.periodChangeDateFormats.setKey('day', 'MMM d');
+        dateAxis.tooltip.background.fillOpacity = 0.9;
 
-        const series = chart.series.push(new am4plugins_timeline.CurveColumnSeries());
-        series.columns.template.height = am4core.percent(barThicknessPercent);
-        series.columns.template.tooltipText = '[bold]{name}[/]\n{statusLabel} • {timerLabel}\n[opacity:0.85]{track}[/]';
+        // Vertical dashed amber "NOW" marker
+        const nowRange = dateAxis.axisRanges.create();
+        nowRange.date = now;
+        nowRange.grid.stroke = am4core.color('#ffc929');
+        nowRange.grid.strokeWidth = 2;
+        nowRange.grid.strokeOpacity = 0.95;
+        nowRange.grid.strokeDasharray = '4,3';
+        nowRange.label.text = 'NOW';
+        nowRange.label.fill = am4core.color('#ffc929');
+        nowRange.label.fontWeight = 'bold';
+        nowRange.label.fontSize = 10;
+        nowRange.label.verticalCenter = 'bottom';
+        nowRange.label.horizontalCenter = 'left';
 
+        const series = chart.series.push(new am4charts.ColumnSeries());
+        series.dataFields.categoryY = 'rowKey';
         series.dataFields.openDateX = 'start';
         series.dataFields.dateX = 'end';
-        series.dataFields.categoryY = 'track';
+        series.columns.template.height = am4core.percent(62);
         series.columns.template.propertyFields.fill = 'color';
         series.columns.template.propertyFields.stroke = 'color';
-        series.columns.template.strokeOpacity = 0;
+        series.columns.template.fillOpacity = 0.9;
+        series.columns.template.strokeOpacity = 1;
+        series.columns.template.cornerRadiusTopLeft = 4;
+        series.columns.template.cornerRadiusBottomLeft = 4;
+        series.columns.template.cornerRadiusTopRight = 4;
+        series.columns.template.cornerRadiusBottomRight = 4;
         series.columns.template.cursorOverStyle = am4core.MouseCursorStyle.pointer;
-        series.tooltip.pointerOrientation = 'vertical';
+        series.columns.template.tooltipText = '[bold]{name}[/]\n{statusLabel} • {timerLabel}\n[opacity:0.85]{track}[/]';
         series.tooltip.label.wrap = true;
-        series.tooltip.label.maxWidth = isMobile ? 220 : 300;
+        series.tooltip.label.maxWidth = 300;
 
-        const startBullet = series.bullets.push(new am4charts.CircleBullet());
-        startBullet.circle.radius = bulletRadius;
-        startBullet.circle.strokeOpacity = 0;
-        startBullet.propertyFields.fill = 'color';
-        startBullet.locationX = 0;
-
-        const endBullet = series.bullets.push(new am4charts.CircleBullet());
-        endBullet.circle.radius = bulletRadius;
-        endBullet.circle.strokeOpacity = 0;
-        endBullet.propertyFields.fill = 'color';
-        endBullet.locationX = 1;
+        // Inline countdown label beside each bar
+        const labelBullet = series.bullets.push(new am4charts.LabelBullet());
+        labelBullet.label.text = '{timerLabel}';
+        labelBullet.label.fill = am4core.color('#dbdfe7');
+        labelBullet.label.fontSize = 10;
+        labelBullet.label.horizontalCenter = 'left';
+        labelBullet.label.dx = 6;
+        labelBullet.label.hideOversized = false;
+        labelBullet.label.truncate = false;
+        labelBullet.locationX = 1;
 
         series.columns.template.events.on('hit', (ev) => {
             const item = ev.target.dataItem && ev.target.dataItem.dataContext;
@@ -244,39 +248,94 @@ function renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal
             }
         });
 
-        // "NOW" FlagBullet on dedicated CurveLineSeries (per amCharts 4 Serpentine sample)
-        if (window.am4plugins_bullets && typeof window.am4plugins_bullets.FlagBullet === 'function') {
-            const eventSeries = chart.series.push(new am4plugins_timeline.CurveLineSeries());
-            eventSeries.dataFields.dateX = 'eventDate';
-            eventSeries.dataFields.categoryY = 'track';
-            eventSeries.data = [
-                { track: '', eventDate: now, letter: 'NOW', description: 'Current Time' }
-            ];
-            eventSeries.strokeOpacity = 0;
-
-            const flagBullet = eventSeries.bullets.push(new window.am4plugins_bullets.FlagBullet());
-            flagBullet.label.propertyFields.text = 'letter';
-            flagBullet.label.fill = am4core.color('#1d1d1d');
-            flagBullet.label.fontWeight = 'bold';
-            flagBullet.label.fontSize = isMobile ? 9 : 10;
-            flagBullet.background.fill = am4core.color('#ffc929');
-            flagBullet.background.stroke = am4core.color('#ffc929');
-            flagBullet.pole.stroke = am4core.color('#ffc929');
-            flagBullet.locationX = 0;
-            flagBullet.tooltipHTML = '<b>{description}</b>';
-        }
-
-        const cursor = new am4plugins_timeline.CurveCursor();
-        chart.cursor = cursor;
+        const cursor = new am4charts.XYCursor();
+        cursor.behavior = 'zoomX';
+        cursor.lineY.disabled = true;
         cursor.xAxis = dateAxis;
         cursor.yAxis = categoryAxis;
-        cursor.lineY.disabled = true;
-        cursor.lineX.strokeDasharray = '1,4';
-        cursor.lineX.strokeOpacity = 1;
+        chart.cursor = cursor;
 
         chart.scrollbarX = new am4core.Scrollbar();
-        chart.scrollbarX.align = 'center';
-        chart.scrollbarX.width = am4core.percent(85);
+        chart.scrollbarX.marginBottom = 8;
+    });
+}
+
+function renderVerticalTimeline(scrollContainer, ordered, eventColors, windowEnd, closeModal) {
+    disposeTimelineChart();
+    const fmt = (d) => parseLocalDate(d).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const nowMs = Date.now();
+    const ongoing = ordered.filter(o => !o.isUpcoming);
+    const upcoming = ordered.filter(o => o.isUpcoming);
+    const trackMap = buildTrackMap(ordered, eventColors);
+    const rangeLabel = windowEnd ? 'Next 30 days' : 'All upcoming events';
+
+    const renderCard = ({ event, isUpcoming }) => {
+        const color = eventColors[event.eventType] || eventColors['default'];
+        const track = event.heading || event.eventType || 'Event';
+        const timer = getTimeRemaining(isUpcoming ? event.start : event.end);
+        const timerLabel = isUpcoming ? `Starts in ${timer}` : `Ends in ${timer}`;
+        const badgeClass = isUpcoming ? 'bg-blue fg-white' : 'bg-green fg-dark text-bold';
+        let progressHtml = '';
+        if (!isUpcoming) {
+            const s = parseLocalDate(event.start).getTime();
+            const e = parseLocalDate(event.end).getTime();
+            const pct = e > s ? Math.max(2, Math.min(100, Math.round(((nowMs - s) / (e - s)) * 100))) : 100;
+            progressHtml = `
+                <div class="progress-component w-100 mt-2" style="height: 6px;">
+                    <div class="progress" data-role="progress" data-value="${pct}">
+                        <div class="bar" style="width: ${pct}%; background-color: ${color};"></div>
+                    </div>
+                </div>
+            `;
+        }
+        return `
+            <div class="vertical-timeline-card card w-100 m-0 mb-2 p-3 c-pointer border-radius-6"
+                 role="button" tabindex="0"
+                 data-event-id="${event.eventID}"
+                 style="border-left: 4px solid ${color};">
+                <div class="d-flex flex-justify-between flex-align-start gap-2 mb-1">
+                    <div class="text-bold" style="line-height: 1.25;">${event.name}</div>
+                    <span class="px-2 py-1 text-small ${badgeClass}" style="border-radius: 4px; white-space: nowrap; flex-shrink: 0;">${timerLabel}</span>
+                </div>
+                <div class="d-flex flex-wrap flex-align-center gap-2 text-small fg-gray">
+                    <span class="px-2 py-0 text-small fg-white border-radius-4" style="background-color: ${color};">${track}</span>
+                    <span>${fmt(event.start)} → ${fmt(event.end)}</span>
+                </div>
+                ${progressHtml}
+            </div>
+        `;
+    };
+
+    scrollContainer.innerHTML = `
+        <div class="p-3">
+            <div class="d-flex flex-justify-between flex-align-center text-small fg-gray mb-2">
+                <span>Tap any event card for full details</span>
+                <span>${ordered.length} events • ${rangeLabel}</span>
+            </div>
+            <div id="timeline-legend" class="d-flex flex-wrap gap-2 mb-3"></div>
+            ${ongoing.length > 0 ? `<div class="text-bold text-upper text-small fg-gray mb-2">Ongoing (${ongoing.length})</div>${ongoing.map(renderCard).join('')}` : ''}
+            ${upcoming.length > 0 ? `<div class="text-bold text-upper text-small fg-gray mt-3 mb-2">Upcoming (${upcoming.length})</div>${upcoming.map(renderCard).join('')}` : ''}
+        </div>
+    `;
+
+    renderTimelineLegend(document.getElementById('timeline-legend'), trackMap);
+
+    scrollContainer.querySelectorAll('.vertical-timeline-card').forEach(card => {
+        const open = () => {
+            const eventId = card.getAttribute('data-event-id');
+            const ev = cachedEvents.find(e => e.eventID === eventId);
+            if (ev) {
+                closeModal();
+                showEventDetailModal(ev, eventColors[ev.eventType] || eventColors['default']);
+            }
+        };
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                open();
+            }
+        });
     });
 }
 
@@ -476,86 +535,131 @@ function showTimelineModal(eventColors) {
     const timelineCard = document.getElementById('timeline-modal-content');
     if (timelineCard) timelineCard.style.maxHeight = maxH;
 
+    const cleanupResize = () => {
+        if (timelineResizeTimer) {
+            clearTimeout(timelineResizeTimer);
+            timelineResizeTimer = null;
+        }
+        if (timelineResizeHandler) {
+            window.removeEventListener('resize', timelineResizeHandler);
+            window.removeEventListener('orientationchange', timelineResizeHandler);
+            timelineResizeHandler = null;
+        }
+    };
+
     const closeModal = () => {
+        cleanupResize();
         disposeTimelineChart();
         if (backdrop.open) backdrop.close();
         if (expandBtn) expandBtn.setAttribute('aria-expanded', 'false');
     };
 
     closeBtn.onclick = closeModal;
-    backdrop.onclose = () => disposeTimelineChart();
+    backdrop.onclose = () => {
+        cleanupResize();
+        disposeTimelineChart();
+    };
     backdrop.onclick = (e) => {
         if (e.target === backdrop) closeModal();
     };
 
-    const now = new Date();
-    const windowEnd = new Date(now.getTime() + 30 * 86400000);
-    const ongoing = [];
-    const upcoming = [];
+    const getTimelineEvents = () => {
+        const now = new Date();
+        const windowEnd = timelineWindowMode === '30d' ? new Date(now.getTime() + 30 * 86400000) : null;
+        const ongoing = [];
+        const upcoming = [];
 
-    cachedEvents.forEach(event => {
-        const start = parseLocalDate(event.start);
-        const end = parseLocalDate(event.end);
-        // Only show events overlapping [now, now + 30 days]
-        if (end < now || start > windowEnd) return;
-        if (start <= now && end >= now) {
-            ongoing.push(event);
-        } else {
-            upcoming.push(event);
-        }
-    });
+        cachedEvents.forEach(event => {
+            const start = parseLocalDate(event.start);
+            const end = parseLocalDate(event.end);
+            if (end < now) return;
+            if (windowEnd && start > windowEnd) return;
+            if (start <= now && end >= now) {
+                ongoing.push(event);
+            } else {
+                upcoming.push(event);
+            }
+        });
 
-    ongoing.sort((a, b) => parseLocalDate(a.end) - parseLocalDate(b.end));
-    upcoming.sort((a, b) => parseLocalDate(a.start) - parseLocalDate(b.start));
+        ongoing.sort((a, b) => parseLocalDate(a.end) - parseLocalDate(b.end));
+        upcoming.sort((a, b) => parseLocalDate(a.start) - parseLocalDate(b.start));
 
-    const ordered = [
-        ...ongoing.map(e => ({ event: e, isUpcoming: false })),
-        ...upcoming.map(e => ({ event: e, isUpcoming: true }))
-    ];
+        return {
+            ordered: [
+                ...ongoing.map(e => ({ event: e, isUpcoming: false })),
+                ...upcoming.map(e => ({ event: e, isUpcoming: true }))
+            ],
+            windowEnd
+        };
+    };
 
+    const range30dBtn = document.getElementById('timeline-range-30d');
+    const rangeAllBtn = document.getElementById('timeline-range-all');
     const chartToggleBtn = document.getElementById('timeline-view-chart');
     const listToggleBtn = document.getElementById('timeline-view-list');
 
+    const setActivePill = (el, active) => {
+        if (!el) return;
+        el.classList.toggle('bg-cobalt', active);
+        el.classList.toggle('fg-white', active);
+        el.classList.toggle('bg-steel', !active);
+        el.classList.toggle('fg-dark', !active);
+    };
+
     const syncToggleButtons = () => {
         const isChart = timelineViewMode === 'chart';
-        if (chartToggleBtn) {
-            chartToggleBtn.classList.toggle('bg-cobalt', isChart);
-            chartToggleBtn.classList.toggle('fg-white', isChart);
-            chartToggleBtn.classList.toggle('bg-steel', !isChart);
-            chartToggleBtn.classList.toggle('fg-dark', !isChart);
-        }
-        if (listToggleBtn) {
-            listToggleBtn.classList.toggle('bg-cobalt', !isChart);
-            listToggleBtn.classList.toggle('fg-white', !isChart);
-            listToggleBtn.classList.toggle('bg-steel', isChart);
-            listToggleBtn.classList.toggle('fg-dark', isChart);
-        }
+        const is30d = timelineWindowMode === '30d';
+        setActivePill(chartToggleBtn, isChart);
+        setActivePill(listToggleBtn, !isChart);
+        setActivePill(range30dBtn, is30d);
+        setActivePill(rangeAllBtn, !is30d);
     };
 
     const renderActiveView = () => {
         disposeTimelineChart();
         syncToggleButtons();
+        const { ordered, windowEnd } = getTimelineEvents();
         if (ordered.length === 0) {
-            scrollContainer.innerHTML = '<div class="p-4"><div class="remark info">No ongoing or upcoming events.</div></div>';
+            scrollContainer.innerHTML = '<div class="p-4"><div class="remark info">No ongoing or upcoming events in this range.</div></div>';
             return;
         }
         if (timelineViewMode === 'chart') {
-            renderSerpentineChart(scrollContainer, ordered, eventColors, closeModal);
+            if (isTimelineLandscape()) {
+                renderGanttChart(scrollContainer, ordered, eventColors, windowEnd, closeModal);
+            } else {
+                renderVerticalTimeline(scrollContainer, ordered, eventColors, windowEnd, closeModal);
+            }
         } else {
             renderTimelineTable(scrollContainer, ordered, eventColors, closeModal);
         }
     };
 
-    if (chartToggleBtn) {
-        const toChart = () => { timelineViewMode = 'chart'; renderActiveView(); };
-        chartToggleBtn.onclick = toChart;
-        chartToggleBtn.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toChart(); } };
-    }
-    if (listToggleBtn) {
-        const toList = () => { timelineViewMode = 'list'; renderActiveView(); };
-        listToggleBtn.onclick = toList;
-        listToggleBtn.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toList(); } };
-    }
+    const wirePill = (btn, action) => {
+        if (!btn) return;
+        btn.onclick = action;
+        btn.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); action(); } };
+    };
+
+    wirePill(chartToggleBtn, () => { timelineViewMode = 'chart'; renderActiveView(); });
+    wirePill(listToggleBtn, () => { timelineViewMode = 'list'; renderActiveView(); });
+    wirePill(range30dBtn, () => { timelineWindowMode = '30d'; renderActiveView(); });
+    wirePill(rangeAllBtn, () => { timelineWindowMode = 'all'; renderActiveView(); });
+
+    cleanupResize();
+    let lastLandscape = isTimelineLandscape();
+    timelineResizeHandler = () => {
+        if (!backdrop.open || timelineViewMode !== 'chart') return;
+        if (timelineResizeTimer) clearTimeout(timelineResizeTimer);
+        timelineResizeTimer = setTimeout(() => {
+            const nowLandscape = isTimelineLandscape();
+            if (nowLandscape !== lastLandscape) {
+                lastLandscape = nowLandscape;
+                renderActiveView();
+            }
+        }, 200);
+    };
+    window.addEventListener('resize', timelineResizeHandler);
+    window.addEventListener('orientationchange', timelineResizeHandler);
 
     backdrop.showModal();
     if (expandBtn) expandBtn.setAttribute('aria-expanded', 'true');

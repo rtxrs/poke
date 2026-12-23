@@ -24,6 +24,7 @@ This 6-phase vertical-slice roadmap migrates the entire `poke` multi-page fronte
 - [x] **Phase 12: Team Contrast, Pokédex Header & Type Colors** - Fix Instinct yellow header font contrast, move Pokédex toggle to upper-right header, and restore single-type & Pokédex element colors
 - [x] **Phase 13: UX & Accessibility Polish** - Fix WCAG AA contrast, form labels/autocomplete, 32px+ touch targets, reactive Lite Mode toggle (no reload), heading/copy consistency, and keyboard accessibility
 - [x] **Phase 14: amCharts 4 Serpentine Events Timeline** - Replace expanded events table with a dark-themed, mobile-friendly amCharts 4 Serpentine Timeline Chart (with Chart/List toggle and click-to-detail)
+- [x] **Phase 15: Adaptive Events Timeline (Gantt + Vertical Timeline)** - Replace SerpentineChart with an adaptive Horizontal Gantt (`am4charts.XYChart`, landscape) + Vertical Timeline cards (portrait), one row per event, `+30d` / `Show All` toggle, and complete inline details
 
 ## Phase Details
 
@@ -196,6 +197,15 @@ Plans:
 Plans:
 - [x] 14-01-PLAN.md — CSP & amCharts 4 CDN, Chart/List toggle, SerpentineChart implementation, mobile sizing & cleanup
 
+### Phase 15: Adaptive Events Timeline (Gantt + Vertical Timeline)
+**Goal**: Replace the cramped SerpentineChart with an adaptive Horizontal Gantt (`am4charts.XYChart`) in landscape and Vertical Chronological Timeline cards in portrait, one row per event, inline details, and `+30d` / `Show All` window toggle.
+**Depends on**: Phase 14
+**Requirements**: [EVT-02]
+**Plans**: 1 plan
+
+Plans:
+- [x] 15-01-PLAN.md — Drop unused plugins, add `+30d`/`Show All` toggle, adaptive Gantt (`XYChart`) + Vertical Timeline cards, Playwright verify
+
 ## Progress
 
 **Execution Order:**
@@ -217,3 +227,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 12. Team Contrast, Pokédex Header & Type Colors | 1/1 | Complete | 2026-12-22 |
 | 13. UX & Accessibility Polish | 1/1 | Complete | 2026-12-22 |
 | 14. amCharts 4 Serpentine Events Timeline | 1/1 | Complete | 2026-12-22 |
+| 15. Adaptive Events Timeline (Gantt + Vertical Timeline) | 1/1 | Complete | 2026-12-23 |
